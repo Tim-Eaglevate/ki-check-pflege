@@ -31,13 +31,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
 h1 span, h2 span { color: var(--grau); }
 
-.kopfzeile { border-bottom: 1px solid var(--linie); background: var(--flaeche); }
-.kopfzeile div { max-width: var(--breite); margin: 0 auto; padding: 16px var(--rand); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.wort { font-size: 22px; font-weight: 600; letter-spacing: -.04em; display: inline-flex; align-items: center; gap: 8px; }
-.wort i { width: 9px; height: 9px; border-radius: 50%; background: var(--blau); }
-.kopfzeile small { color: var(--grau); font-size: 14px; }
 
-.rahmen { max-width: var(--breite); margin: 0 auto; padding: clamp(40px, 6vw, 88px) var(--rand); border-left: 1px solid var(--linie); border-right: 1px solid var(--linie); min-height: 80vh; }
 .zelle { position: relative; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-s); }
 .zelle::after { content: ""; position: absolute; inset: -1px; pointer-events: none; border-radius: var(--r-s);
   --e: 14px; --s: 1.5px; --f: var(--tinte);
@@ -58,58 +52,14 @@ h1 span, h2 span { color: var(--grau); }
 .textknopf:hover { color: var(--tinte); }
 
 /* Start */
-.start { display: grid; gap: 30px; max-width: 980px; padding-top: 28px; justify-items: start; }
-.start .versprechen { font-size: clamp(19px, 1.8vw, 22px); color: var(--tinte-2); max-width: 52ch; }
-.start .hinweis { color: var(--grau); font-size: 15px; }
-.start .klein-text { max-width: 62ch; font-size: 14.5px; }
-.start .zwei { font-size: 17px; color: var(--tinte); max-width: 62ch; }
-.kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
-.kachel { text-align: left; padding: 26px 24px 22px; background: var(--flaeche); border: 1px solid var(--linie-2); border-radius: 18px; display: grid; gap: 10px; align-content: start; min-height: 250px; transition: border-color .15s, transform .15s var(--kurve); }
-.kachel:hover { border-color: var(--tinte); }
-.kachel:active { transform: scale(.985); }
-.kachel .buch { font-size: 14px; font-weight: 500; color: var(--blau-text); }
-.kachel h3 { font-size: 26px; letter-spacing: -.03em; }
-.kachel p { color: var(--tinte-2); font-size: 16px; }
-.kachel .dauer { font-size: 14px; color: var(--grau); align-self: end; }
-.kachel .stand { align-self: end; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--grau); }
-.kachel.fertig { background: var(--blau-hell); border-color: var(--blau-rand); }
 .pille { display: inline-block; padding: 3px 12px; border-radius: 100px; font-size: 13px; font-weight: 500; background: var(--tinte); color: #fff; }
-.pille.blau { background: var(--blau); color: #06080C; }
-.start .klein-reihe { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
-.abschluss { width: 100%; max-width: 900px; padding: clamp(22px, 2.6vw, 34px); display: grid; gap: 18px; }
-.abschluss p { color: var(--tinte-2); font-size: 15.5px; }
-.abschluss .tag { font-size: 13px; font-weight: 500; color: var(--blau-text); }
 .fuss { max-width: var(--breite); margin: 0 auto; padding: 22px var(--rand) 40px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--grau); }
 .fuss a { color: var(--grau); text-underline-offset: 3px; }
 .fuss a:hover { color: var(--tinte); }
 
 /* Check */
-.kopf-f { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .zurueck { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--tinte-2); font-size: 15px; padding: 8px 4px; }
 .zurueck:hover { color: var(--tinte); }
-.zaehler { color: var(--tinte-2); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
-.fortschritt { display: flex; gap: 4px; margin-bottom: clamp(36px, 7vw, 84px); }
-.fortschritt i { height: 4px; border-radius: 4px; background: var(--linie); transition: background .3s; flex: 1; }
-.fortschritt i.da { background: var(--tinte); }
-.fortschritt i.jetzt { background: var(--blau); }
-.frage { max-width: 980px; transition: opacity .18s ease, transform .18s ease; }
-.frage.raus { opacity: 0; transform: translateX(-28px); }
-.frage.rein { animation: rein .38s var(--kurve); }
-@keyframes rein { from { opacity: 0; transform: translateX(40px); } }
-.vorgabe { padding: 14px 18px; border-radius: 12px; background: var(--blau-hell); border: 1px solid var(--blau-rand); font-size: 16px; color: var(--tinte-2); max-width: 66ch; margin-bottom: 26px; }
-.frage .dach { font-size: 15px; font-weight: 500; color: var(--blau-text); margin-bottom: 12px; }
-.frage h2 { font-size: clamp(26px, 3.4vw, 42px); max-width: 30ch; letter-spacing: -.03em; }
-.frage .hilfe { margin-top: 14px; color: var(--grau); font-size: 16px; max-width: 60ch; }
-.antw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(32px, 5vw, 56px); }
-.antw.c2 { grid-template-columns: repeat(2, 1fr); max-width: 720px; }
-.antw button { min-height: 104px; padding: 18px 20px; background: var(--flaeche); border: 1px solid var(--linie-2); border-radius: 14px; font-size: clamp(18px, 1.7vw, 22px); font-weight: 400; letter-spacing: -.015em; text-align: center; display: grid; place-items: center; transition: border-color .15s, background .15s, transform .15s var(--kurve); }
-.antw button:hover { border-color: var(--tinte); }
-.antw button:active { transform: scale(.98); }
-.antw button[aria-pressed="true"] { border-color: var(--blau); background: var(--blau-hell); }
-.klein-w { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; }
-.klein-w button { background: none; border: 0; color: var(--grau); font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; padding: 8px 2px; }
-.klein-w button:hover { color: var(--tinte); }
-.klein-w button[aria-pressed="true"] { color: var(--blau-text); font-weight: 500; }
 
 /* Bericht */
 .kopf-b { display: grid; gap: 16px; margin-bottom: 36px; max-width: 880px; }
@@ -185,16 +135,12 @@ h1 span, h2 span { color: var(--grau); }
 .klein-hinweis { font-size: 14px; color: var(--grau); }
 
 @media (max-width: 960px) {
-  .karten, .kacheln { grid-template-columns: minmax(0, 1fr); }
+  .karten { grid-template-columns: minmax(0, 1fr); }
   .zahlen { grid-template-columns: 1fr 1fr; }
-  .kachel { min-height: 0; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .rahmen, .karte, .gut, .test, .zahl, .abschluss { min-width: 0; overflow-wrap: anywhere; }
-  .kopfzeile small { display: none; }
-  .antw, .antw.c2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .antw button { min-height: 66px; }
   .zeilen li { grid-template-columns: 1fr; gap: 6px; }
   .zahlen { grid-template-columns: minmax(0, 1fr); }
   .karte .z span { font-size: 15px; }
@@ -209,7 +155,7 @@ h1 span, h2 span { color: var(--grau); }
   html { scroll-behavior: auto; }
 }
 @media print {
-  .kopfzeile small, #start, #check, .test, .oben, .aktionen, .fuss, .zurueck { display: none !important; }
+  #start, #check, .test, .oben, .aktionen, .fuss, .zurueck { display: none !important; }
   body { background: #fff; }
   .rahmen { border: 0; padding: 0 !important; max-width: none; min-height: 0; }
   #bericht { display: block !important; }
@@ -219,45 +165,8 @@ h1 span, h2 span { color: var(--grau); }
 }
 
 /* Runde 2: Eingaben */
-.einstieg { width: 100%; max-width: 980px; padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 12px; }
-.einstieg .tag { font-size: 13px; font-weight: 500; color: var(--blau-text); }
-.einstieg p { color: var(--tinte-2); font-size: 15.5px; }
-.einstieg .stand-zeile { font-size: 17px; color: var(--tinte); }
-.eingabe { display: grid; gap: 34px; margin-top: clamp(28px, 4vw, 44px); max-width: 700px; }
 .feld > .fl { display: block; font-weight: 500; margin-bottom: 12px; font-size: 17px; }
-.regler-block { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 20px; background: #fff; border: 1px solid var(--linie); border-radius: 22px; padding: 20px 22px 16px; transition: border-color .2s ease; }
-.regler-block:has(.regler:active), .regler-block:has(.regler:focus-visible) { border-color: var(--blau-rand); }
-.regler-block > span { color: var(--tinte); font-size: 16px; font-weight: 500; }
-.regler-block small { display: block; color: var(--grau); font-size: 14px; font-weight: 400; margin-top: 3px; }
-.regler-block b { font-size: 34px; font-weight: 300; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .15s ease; }
-.regler-block:has(.regler:active) b { color: var(--blau-text); }
-.regler-block input[type=range] { grid-column: 1 / -1; }
-.regler { --p: 0; --fill: calc(20px + (100% - 24px) * var(--p)); -webkit-appearance: none; appearance: none; width: 100%; height: 52px; margin: 12px 0 0; background: transparent; cursor: grab; touch-action: pan-y; }
-.regler:active { cursor: grabbing; }
-.regler:focus { outline: none; }
-.regler::-webkit-slider-runnable-track { height: 52px; border-radius: 16px; background: linear-gradient(90deg, var(--blau) 0 var(--fill), #EEEEE9 var(--fill) 100%); }
-.regler::-moz-range-track { height: 52px; border-radius: 16px; background: #EEEEE9; }
-.regler::-moz-range-progress { height: 52px; border-radius: 16px; background: var(--blau); }
-.regler::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 52px; border: 0; border-radius: 16px; background: linear-gradient(#fff, #fff) center / 4px 22px no-repeat; transition: background-size .18s cubic-bezier(.23,1,.32,1); }
-.regler::-moz-range-thumb { width: 24px; height: 52px; border: 0; border-radius: 16px; background: linear-gradient(#fff, #fff) center / 4px 22px no-repeat; }
-.regler:active::-webkit-slider-thumb { background-size: 4px 32px; }
-.regler:active::-moz-range-thumb { background-size: 4px 32px; }
-@media (hover: hover) and (pointer: fine) { .regler:hover::-webkit-slider-thumb { background-size: 4px 28px; } }
-.regler-block .regler-skala span { font-size: 13px; color: var(--grau); font-weight: 400; }
-.regler-skala { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.stepper { display: flex; align-items: center; gap: 14px; }
-.stepper button { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--linie-2); background: var(--flaeche); font-size: 26px; line-height: 1; display: grid; place-items: center; }
-.stepper button:hover { border-color: var(--tinte); }
-.stepper b { min-width: 74px; text-align: center; font-size: 34px; font-weight: 300; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .hinweis-klein { margin-top: 8px; font-size: 14.5px; color: var(--grau); max-width: 62ch; }
-.wahl { display: flex; flex-wrap: wrap; gap: 10px; }
-.wahl button { min-height: 52px; padding: 8px 20px; border-radius: 100px; border: 1px solid var(--linie-2); background: var(--flaeche); font-size: 17px; text-align: left; transition: border-color .15s, background .15s; }
-.wahl button:hover { border-color: var(--tinte); }
-.wahl button[aria-pressed="true"] { border-color: var(--blau); background: var(--blau-hell); }
-.wahl button.nichts { border-style: dashed; color: var(--tinte-2); }
-.r2 { display: grid; gap: 40px; margin-top: clamp(28px, 4vw, 44px); max-width: 700px; }
-.r2 .bsp { color: var(--grau); font-size: 14.5px; margin-top: 4px; display: block; }
-.weiter-reihe { margin-top: clamp(28px, 4vw, 44px); display: flex; gap: 14px; align-items: center; }
 
 /* Runde 2: Ergebnis */
 .kopf2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
@@ -373,781 +282,316 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
   details.rechnung .innen { display: grid !important; }
   details.rechnung summary { list-style: none; font-weight: 600; }
 }
-.person-feld { display: grid; gap: 8px; max-width: 420px; width: 100%; }
-.person-feld label { font-weight: 500; font-size: 17px; }
-.person-feld input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--flaeche); font-size: 17px; }
-.person-feld input:focus { outline: 2px solid var(--blau); outline-offset: 1px; }
-.person-feld .fehler { color: var(--rot); font-size: 15px; }
 .sendstatus { font-size: 15px; font-weight: 500; }
 .sendebox { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 18px; }
 .dsh { max-width: 62ch; font-size: 14.5px; color: var(--tinte-2); display: grid; gap: 6px; }
 .dsh b { color: var(--tinte); }
 .sendstatus.ok { color: var(--gruen); }
 .sendstatus.fehler { color: var(--rot); }
+/* Runde 3: ecomno-Look. Dunkler Grund mit Licht (seide.js), weiße Kästen, ecomno-Blau.
+   Bericht bleibt hell und druckbar, der Grund erscheint dort nur als Kopfband. */
+:root { --rand: clamp(20px, 3.4vw, 48px); --sel: #1E6FD9; }
+html { background: #05070B; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #05070B; }
+body[data-ansicht="bericht"] { background: var(--grund); }
+
+.seide-flaeche { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05070B; pointer-events: none; }
+.seide { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--kurve); filter: brightness(.36); }
+.seide.an { opacity: 1; }
+body[data-stand="nach"][data-ansicht="start"] .seide { filter: brightness(.55); }
+body[data-ansicht="bericht"] .seide-flaeche { position: absolute; inset: 0 0 auto 0; height: 72px; }
+body[data-ansicht="bericht"] .seide { filter: brightness(.5); }
+
+.kopfzeile { position: relative; z-index: 1; width: 100%; }
+.kopfzeile div { max-width: 1240px; height: 72px; margin: 0 auto; padding: 0 var(--rand); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.kopfzeile .logo { height: 22px; width: auto; display: block; }
+.kopfzeile .wort { font-size: 13.5px; color: #C9CED6; }
+
+.rahmen { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; width: 100%; }
+body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite); margin: 0 auto; padding: clamp(40px, 6vw, 88px) var(--rand); border-left: 1px solid var(--linie); border-right: 1px solid var(--linie); min-height: 80vh; }
+
+.knopf.gross { height: 56px; padding: 0 30px; font-size: 16.5px; }
+.knopf.pfeil::after { content: ""; width: 18px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306080C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pille.blau { background: var(--blau); color: #06080C; }
+
+/* Start */
+.start { flex: 1; display: flex; flex-direction: column; width: 100%; }
+.s-kopf { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; align-content: center; }
+.s-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+.s-pille { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid #3A4A63; border-radius: 100px; background: #0B1220; font-size: 14px; color: #E6EAF0; }
+.s-pille i { width: 8px; height: 8px; border-radius: 50%; background: var(--blau); display: block; }
+.start h1 { font-size: clamp(44px, 6vw, 84px); font-weight: 600; letter-spacing: -.05em; line-height: 1; color: #fff; }
+.start h1 span { color: #AEB6C2; }
+.versprechen { max-width: 38ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #E6EAF0; }
+.zwei { max-width: 46ch; font-size: 16px; line-height: 1.5; color: #C9CED6; }
+.s-karte { flex: 1 1 380px; max-width: 440px; min-width: 0; background: #fff; color: var(--tinte); border-radius: 18px; padding: 28px; display: grid; gap: 22px; }
+.trenner { height: 1px; background: var(--linie); }
+.person-feld { display: grid; gap: 10px; }
+.person-feld label { font-size: 15px; font-weight: 500; }
+.person-feld input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--linie-2); border-radius: 12px; background: #fff; font-size: 17px; }
+.person-feld input:focus { outline: 2px solid var(--blau); outline-offset: -1px; border-color: var(--blau); }
+.person-feld .hinweis-klein { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--grau); max-width: none; }
+.person-feld .fehler { color: var(--rot); font-size: 15px; }
+.einstieg { display: grid; gap: 10px; }
+.einstieg .tag { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--blau-text); }
+.einstieg h3 { font-size: 21px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.einstieg p { font-size: 15px; line-height: 1.5; color: var(--tinte-2); }
+.einstieg .stand-zeile { font-size: 16px; color: var(--tinte); }
+.einstieg > div { margin-top: 12px; }
+.einstieg .knopf { width: 100%; }
+.einstieg p .textknopf { display: inline; padding: 0; font-size: inherit; color: var(--tinte-2); }
+.einstieg p .textknopf:hover { color: var(--tinte); }
+
+.s-unten { position: relative; z-index: 1; }
+.s-innen { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); }
+.klein-text { margin: 0; padding: 22px 0 30px; border-top: 1px solid #26324A; font-size: 12.5px; line-height: 1.6; color: #9AA3B0; }
+.s-label { margin: 0 0 18px; font-size: 13px; font-weight: 600; color: var(--blau-text); }
+.klein-reihe { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding-bottom: 24px; }
+.klein-reihe .textknopf { color: #C9CED6; padding-left: 0; padding-right: 0; }
+.klein-reihe .textknopf:hover { color: #fff; }
+.start:not(.eingestiegen) .s-label, .start:not(.eingestiegen) #neuePerson { display: none; }
+.start:not(.eingestiegen) .klein-reihe:not(:has(button:not([hidden]))) { display: none; }
+
+.start.eingestiegen .s-kopf { flex: none; gap: 32px 72px; padding-top: 40px; padding-bottom: 56px; align-content: normal; }
+.start.eingestiegen .s-text { flex-basis: 420px; }
+.start.eingestiegen h1 { font-size: clamp(40px, 4.6vw, 64px); }
+.start.eingestiegen .s-pille, .start.eingestiegen .versprechen, .start.eingestiegen .zwei, .start.eingestiegen .person-feld, .start.eingestiegen .trenner { display: none; }
+.start.eingestiegen .s-karte { max-width: 480px; padding: 24px 26px; gap: 10px; }
+.start.eingestiegen .s-unten { flex: 1; background: var(--grund); padding: 64px 0 40px; }
+.start.eingestiegen .klein-text { margin-top: 40px; padding: 0; border: 0; max-width: 92ch; font-size: 13.5px; color: var(--grau); }
+.start.eingestiegen .klein-reihe { margin-top: 18px; padding-bottom: 0; }
+.start.eingestiegen .klein-reihe .textknopf { color: var(--tinte-2); }
+.start.eingestiegen .klein-reihe .textknopf:hover { color: var(--tinte); }
+
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fff; border: 1px solid var(--linie); border-radius: 18px; overflow: hidden; }
+.kachel { text-align: left; padding: 30px 30px 26px; background: none; border: 0; color: var(--tinte); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.kachel + .kachel { border-left: 1px solid var(--linie); }
+.kachel:focus-visible { outline-offset: -4px; }
+.kachel .buch { font-size: 13px; font-weight: 600; color: var(--blau-text); }
+.kachel h3 { font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; transition: color .15s; }
+.kachel p { font-size: 15.5px; line-height: 1.5; color: var(--tinte-2); }
+.kachel .dauer, .kachel .stand { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grau); }
+.kachel svg { margin-left: auto; flex: none; transition: transform .2s var(--kurve); }
+.kachel:hover h3 { color: var(--blau-text); }
+.kachel:hover svg { transform: translateX(4px); }
+.abschluss { width: 100%; max-width: 900px; margin-top: 24px; padding: clamp(22px, 2.6vw, 34px); display: grid; gap: 18px; background: #fff; border: 1px solid var(--linie); border-radius: 18px; }
+.abschluss p { color: var(--tinte-2); font-size: 15.5px; }
+.abschluss .tag { font-size: 13px; font-weight: 500; color: var(--blau-text); }
+
+/* Check: mittige Spalte */
+#check { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vh, 56px) var(--rand) 40px; display: flex; flex-direction: column; justify-content: flex-start; gap: 28px; }
+.kopf-f { display: block; }
+.kopf-f .zurueck { display: none; }
+.f-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; white-space: nowrap; }
+.zaehler { font-size: 15px; font-weight: 500; color: #E6EAF0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fz { font-size: 13px; color: #AEB6C2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fortschritt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; height: 6px; }
+.fortschritt i { position: relative; display: block; height: 6px; border-radius: 6px; background: #2A3650; overflow: hidden; }
+.fortschritt i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--f, 0%); border-radius: 6px; background: #AEB6C2; transition: width .3s var(--kurve); }
+.fortschritt i.jetzt::after { background: var(--blau); }
+.frage { display: flex; flex-direction: column; gap: 28px; transition: opacity .18s ease, transform .18s ease; }
+.frage.raus { opacity: 0; transform: translateX(-28px); }
+.frage.rein { animation: rein .38s var(--kurve); }
+@keyframes rein { from { opacity: 0; transform: translateX(40px); } }
+.frage h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; color: #fff; }
+.frage .hilfe { margin-top: -14px; font-size: 16px; line-height: 1.5; color: #C9CED6; max-width: 60ch; }
+
+.antw { display: grid; gap: 10px; }
+.antw button { width: 100%; min-height: 68px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; background: #fff; border: 2px solid #fff; border-radius: 14px; color: var(--tinte); font-size: 17.5px; line-height: 1.35; text-align: left; transition: border-color .15s; }
+.antw button::before { content: ""; flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C4C4BC; }
+.antw button:hover { border-color: #8FA6C4; }
+.antw button[aria-pressed="true"] { border-color: var(--sel); }
+.antw button[aria-pressed="true"]::before { border: 7px solid var(--sel); }
+.klein-w { margin-top: -14px; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.klein-w button { background: none; border: 0; color: #C9CED6; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; padding: 8px 2px; }
+.klein-w button:hover, .klein-w button[aria-pressed="true"] { color: #fff; }
+
+.eingabe { display: block; }
+.eingabe > .wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.eingabe > .wahl button { min-height: 60px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid #fff; border-radius: 14px; color: var(--tinte); font-size: 16px; line-height: 1.35; text-align: left; transition: border-color .15s; }
+.eingabe > .wahl button::before { content: ""; flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 6px; border: 2px solid #C4C4BC; background: #fff center / 14px no-repeat; }
+.eingabe > .wahl button:hover { border-color: #8FA6C4; }
+.eingabe > .wahl button[aria-pressed="true"] { border-color: var(--sel); }
+.eingabe > .wahl button[aria-pressed="true"]::before { border-color: var(--sel); background-color: var(--sel); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.eingabe > .wahl button.nichts { grid-column: 1 / -1; justify-self: start; min-height: 0; padding: 8px 2px; background: none; border: 0; color: #C9CED6; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; }
+.eingabe > .wahl button.nichts::before { display: none; }
+.eingabe > .wahl button.nichts:hover, .eingabe > .wahl button.nichts[aria-pressed="true"] { color: #fff; border: 0; }
+
+.kasten { background: #fff; border-radius: 18px; color: var(--tinte); }
+.kasten > .feld { padding: 26px 28px 28px; display: grid; gap: 14px; }
+.kasten > .feld + .feld { border-top: 1px solid var(--linie); }
+.feld > .fl { display: block; margin: 0; line-height: 1.3; font-size: 17px; font-weight: 500; max-width: 26ch; }
+.feld .hinweis-klein { margin: 0; max-width: none; font-size: 14px; line-height: 1.5; color: var(--grau); }
+.feld:has(.stepper) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 16px; }
+.feld:has(.stepper) .hinweis-klein { grid-column: 1 / -1; }
+.feld > .wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.feld > .wahl button { min-height: 50px; padding: 10px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; border: 1px solid var(--linie-2); border-radius: 12px; font-size: 15.5px; font-weight: 500; transition: border-color .15s, background .15s; }
+.feld > .wahl button:last-child { grid-column: 1 / -1; }
+.feld > .wahl button:hover { border-color: #8FA6C4; }
+.feld > .wahl button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #fff; }
+
+.regler-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 16px; }
+.regler-block > span { font-size: 17px; font-weight: 500; line-height: 1.3; }
+.regler-block small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--grau); }
+.regler-block b { display: flex; align-items: flex-end; justify-content: flex-end; min-width: 150px; height: 46px; font-size: 44px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.regler-block .regler { grid-column: 1 / -1; }
+.regler-skala { grid-column: 1 / -1; position: relative; height: 18px; margin: -10px 13px 0; white-space: nowrap; font-size: 12.5px; color: var(--grau); font-variant-numeric: tabular-nums; }
+.regler-skala span { position: absolute; transform: translateX(-50%); }
+.regler { --p: 0; --fill: calc(13px + (100% - 26px) * var(--p)); -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.regler:focus { outline: none; }
+.regler:focus-visible { outline: 2px solid var(--blau); outline-offset: 6px; border-radius: 8px; }
+.regler::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--sel) 0 var(--fill), #E1E1DB var(--fill) 100%); }
+.regler::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2px solid var(--sel); transition: transform .15s; }
+.regler:active::-webkit-slider-thumb { transform: scale(1.12); }
+.regler::-moz-range-track { height: 6px; border-radius: 6px; background: #E1E1DB; }
+.regler::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--sel); }
+.regler::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--sel); }
+.stepper { display: flex; align-items: stretch; height: 52px; border: 1px solid var(--linie-2); border-radius: 12px; overflow: hidden; background: #fff; }
+.stepper button { width: 52px; border: 0; background: #fff; display: grid; place-items: center; font-size: 22px; line-height: 1; color: var(--tinte); }
+.stepper button:hover { background: #F0F0EC; }
+.stepper button:focus-visible { outline-offset: -4px; }
+.stepper b { min-width: 76px; display: grid; place-items: center; border-left: 1px solid var(--linie); border-right: 1px solid var(--linie); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 54px; }
+.nav .zurueck { color: #C9CED6; font-size: 15px; padding: 10px 4px; }
+.nav .zurueck:hover { color: #fff; }
+.nav .knopf { margin-left: auto; }
+
+@media (max-width: 960px) {
+  .kacheln { grid-template-columns: minmax(0, 1fr); }
+  .kachel + .kachel { border-left: 0; border-top: 1px solid var(--linie); }
+}
+@media (max-width: 700px) {
+  .kopfzeile .logo { height: 18px; }
+  .kopfzeile .wort { font-size: 13px; }
+  .s-kopf { gap: 36px; }
+  .start.eingestiegen .s-kopf { padding-top: 28px; padding-bottom: 40px; }
+  .start.eingestiegen .s-unten { padding-top: 40px; }
+  .kachel { padding: 24px 22px 22px; }
+  .s-karte { padding: 24px 22px; }
+  .frage h2 { font-size: 30px; }
+  .antw button { min-height: 64px; font-size: 16.5px; padding: 14px 16px; }
+  .eingabe > .wahl { grid-template-columns: minmax(0, 1fr); }
+  .feld > .wahl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kasten > .feld { padding: 22px 20px 24px; }
+  .regler-block b { font-size: 36px; height: 46px; min-width: 120px; }
+  .nav .knopf.gross { height: 54px; min-height: 0; padding: 0 26px; white-space: nowrap; }
+  .feld:has(.stepper) { grid-template-columns: 1fr; }
+  .feld > .fl { max-width: none; }
+}
+@media print {
+  .seide-flaeche { display: none !important; }
+  body, body[data-ansicht] { display: block; background: #fff; }
+  .kopfzeile div { height: auto; padding: 0; }
+  .kopfzeile .logo { display: none; }
+  .kopfzeile .wort { color: var(--tinte); font-size: 12px; }
+  body[data-ansicht="bericht"] .rahmen { border: 0; min-height: 0; }
+}
+/* Runde 3b: Danke-Seite */
+#danke { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 20px var(--rand) 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+#danke h1 { font-size: clamp(34px, 4.6vw, 52px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; color: #fff; }
+.d-kasten { padding: 28px; }
+.d-kasten:has(#sendebox:empty) { display: none; }
+.d-kasten .sendebox { margin: 0; }
+.d-kasten .sendstatus { font-size: 18px; }
+#danke .nav .zurueck { color: #C9CED6; }
+#danke .nav .zurueck:hover { color: #fff; }
+@media print { #danke { display: none !important; } }
+/* Runde 4: ein Bogen */
+.antw.kompakt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.antw.kompakt button { min-height: 58px; padding: 12px 16px; font-size: 16px; }
+.regler.leer::-webkit-slider-runnable-track { background: #E1E1DB; }
+.regler.leer::-webkit-slider-thumb { border-color: #B5B8BF; }
+.regler.leer::-moz-range-progress { background: transparent; }
+.regler.leer::-moz-range-thumb { border-color: #B5B8BF; }
+.regler-block b.leer { font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: 1.15; text-align: right; color: var(--grau); white-space: normal; }
+.textlink { justify-self: start; background: none; border: 0; padding: 2px 0; color: var(--grau); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.textlink:hover { color: var(--tinte); }
+.textlink[aria-pressed="true"] { color: var(--blau-text); font-weight: 500; }
+.mrow > .fl { max-width: none; }
+.mx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mx button { min-height: 50px; padding: 10px 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; border: 1px solid var(--linie-2); border-radius: 12px; font-size: 15.5px; font-weight: 500; transition: border-color .15s, background .15s; }
+.mx button:hover { border-color: #8FA6C4; }
+.mx button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #fff; }
+@media (max-width: 700px) {
+  .antw.kompakt { grid-template-columns: minmax(0, 1fr); }
+  .mx { grid-template-columns: minmax(0, 1fr); }
+  .fortschritt { gap: 4px; }
+  .zaehler { font-size: 14px; }
+  .fz { font-size: 12.5px; }
+  .frage h2 { }
+}
+/* Runde 5: drei Längen */
+.s-text { flex: 1 1 100%; }
+.v-reihe { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.v-neu { flex: 1 1 100%; margin: -24px 0 0; }
+.v-neu .textknopf { color: #C9CED6; padding-left: 0; }
+.v-neu .textknopf:hover { color: #fff; }
+.v-karte { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; background: #fff; color: var(--tinte); border: 2px solid #fff; border-radius: 18px; padding: 24px 26px; transition: border-color .15s; }
+.v-karte:hover { border-color: #8FA6C4; }
+.v-tag { font-size: 13px; font-weight: 600; color: var(--blau-text); }
+.v-name { font-size: 28px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.v-fragen { font-size: 16px; font-weight: 500; }
+.v-text { font-size: 15px; line-height: 1.5; color: var(--tinte-2); flex: 1; }
+.v-go { margin-top: 12px; width: 100%; }
+@media (max-width: 960px) {
+  .v-reihe { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .v-karte { padding: 20px 22px; }
+  .v-name { font-size: 24px; }
+  .v-neu { margin-top: -12px; }
+}
 </style>
 <style>
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 </style>
 </head>
-<body>
-<header class="kopfzeile"><div><span class="wort">KI-Check Pflegedienst</span><small>Testfassung mit drei Ansätzen</small></div></header>
+<body data-ansicht="start">
+<div class="seide-flaeche" id="hintergrund" aria-hidden="true"><canvas class="seide"></canvas></div>
+
+<header class="kopfzeile"><div><img class="logo" src="marke/logo.svg" alt="ecomno IT Solutions"><span class="wort">KI-Check Pflegedienst</span></div></header>
 
 <main class="rahmen">
 
 <section id="start" class="start" hidden>
-  <h1>Drei Ansätze, <span>je drei Minuten.</span></h1>
-  <p class="versprechen">Drei kurze Checks schauen aus drei Richtungen auf Ihren Pflegedienst. Danach sehen Sie, wo es heute hakt und wie Ihr Betrieb mit digitalen Mitarbeitern laufen kann.</p>
-  <p class="zwei">Am besten machen zwei Personen aus Ihrem Dienst den Test, zum Beispiel Leitung und Büro.</p>
-  <div class="person-feld"><label for="person">Ihr Vorname oder Ihre Rolle</label><input id="person" type="text" maxlength="60" autocomplete="off" placeholder="zum Beispiel Leitung oder Büro" aria-describedby="person-hilfe"><p class="hinweis-klein" id="person-hilfe">Pflichtfeld, damit wir die Rückmeldungen von zwei Personen auseinanderhalten. Kein Nachname, keine Mailadresse nötig.</p><p class="fehler" id="person-fehler" role="alert" hidden>Bitte tragen Sie zuerst Ihren Vornamen oder Ihre Rolle ein.</p></div>
-  <div class="einstieg zelle" id="einstieg"></div>
-  <div class="kacheln" id="kacheln"></div>
-  <p class="hinweis klein-text">Das ist eine Testfassung. Vorab kommt ein kurzer Einstieg (etwa eine Minute), dann dauert jeder Check etwa 3 Minuten, nur tippen und schieben. Sagen Sie uns am Ende jedes Berichts, ob der Check Ihren Alltag getroffen hat und welche Fragen Sinn ergeben. Gefragt wird nach Abläufen, nicht nach Klienten: Es werden keine Patientendaten abgefragt. Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen.</p>
-  <div class="abschluss zelle" id="abschluss" hidden></div>
-  <div class="klein-reihe">
-    <button class="textknopf" id="loeschen" type="button" hidden>Alle Antworten löschen</button>
-    <button class="textknopf" id="neuePerson" type="button">Neue Person starten</button>
+  <div class="s-kopf">
+    <div class="s-text">
+      <p class="s-pille"><i></i>Testfassung</p>
+      <h1>KI-Check<span style="display:block">Pflegedienst.</span></h1>
+      <p class="versprechen">Wählen Sie, wie viel Zeit Sie haben. Es geht um Abläufe in Ihrem Büro, nicht um Klienten.</p>
+    </div>
+    <div class="v-reihe" id="varianten"></div>
+    <p class="v-neu"><button class="textknopf" id="neustart" type="button" hidden>Neu beginnen</button></p>
   </div>
+  <div class="s-unten"><div class="s-innen">
+    <p class="klein-text">Das ist eine Testfassung. Es wird nur getippt und geschoben. Gefragt wird nach Abläufen, nicht nach Klienten: Es werden keine Patientendaten abgefragt. Ihre Antworten werden nach jedem Teil an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen.</p>
+  </div></div>
 </section>
 
 <section id="check" hidden>
-  <div class="kopf-f">
-    <button class="zurueck" id="zurueck" type="button">&larr; Zurück</button>
-    <span class="zaehler" id="zaehler"></span>
-  </div>
-  <div class="fortschritt" id="fortschritt" aria-hidden="true"></div>
+  <div class="kopf-f"><div class="f-zeile"><span class="zaehler" id="zaehler"></span><span class="fz" id="fz"></span></div>
+  <div class="fortschritt" id="fortschritt" aria-hidden="true"></div></div>
   <div class="frage" id="frage" aria-live="polite"></div>
 </section>
 
-<section id="bericht" hidden></section>
+<section id="danke" hidden>
+  <h1 id="danke-titel" tabindex="-1">Vielen Dank fürs Ausfüllen.</h1>
+  <div class="kasten d-kasten"><div class="sendebox" id="sendebox"></div></div>
+  <div class="nav">
+    <button type="button" class="zurueck" data-akt="aendern">Antworten ändern</button>
+    <button type="button" class="knopf knopf-blau gross pfeil" data-akt="start">Zur Startseite</button>
+  </div>
+</section>
 
 </main>
 
-
-
+<script src="seide.js"></script>
 <script>
 (function () {
   "use strict";
 
-  /* ---------- Inhalte ---------- */
-
-  var MITTE = [0, 2, 7, 15, 20];          // Stunden in vier Wochen je Antwort (Mitte der Spanne, 20 als "mindestens 20")
-  var ANTEIL = [0.35, 0.60];              // übernehmbarer Anteil je Ablauf, Spanne
-  var FAKTOR = [0.5, 0.85];               // Abzug für Kontrolle und Nacharbeit, Spanne
-  var STELLE = 152;                       // 38 Stunden mal 4 Wochen
-  var JAHR = 11.5;                        // 46 Arbeitswochen geteilt durch 4
-
-  var ZIEL = {
-    anfragen: { name: "Anfragen und Aufnahme", team: "Anfragen und Aufnahme",
-      text: "Rückmeldung binnen 24 Stunden an Werktagen: Eine Anfrage bekommt eine Antwort mit nächstem Schritt. Wer warten muss, steht auf einer Warteliste und wird bei freiem Platz gemeldet.",
-      wie: "Anfragen werden gelesen, beantwortet oder mit nächstem Schritt an die zuständige Person gegeben. Die Aufnahme entscheidet Ihr Dienst." },
-    ausfall: { name: "Ausfall am Einsatztag", team: "Touren und Ausfall",
-      text: "Ersatzanfragen an Ihre Liste gehen Minuten nach der Krankmeldung raus. Die Leitung bestätigt nur noch.",
-      wie: "Das Team verschickt die Anfragen an eine von Ihnen vorgegebene Liste und sammelt die Antworten. Über den Ersatz entscheidet Ihre Leitung." },
-    klienten: { name: "Klienten und Angehörige", team: "Kunden- und Angehörigenservice",
-      text: "Änderungen erreichen Klienten und Angehörige, bevor sie anrufen. Mails an Ihren Dienst bekommen an Werktagen binnen 24 Stunden eine Rückmeldung.",
-      wie: "Nach Freigabe der Leitung informiert das Team schriftlich. Mails werden gelesen, beantwortet oder an die zuständige Person gegeben." },
-    abrechnung: { name: "Abrechnung und Nachweise", team: "Abrechnung und Nachweise",
-      text: "Fehlende Nachweise werden vor dem Monatsende gemeldet, damit der Rechnungsversand zum Termin möglich wird.",
-      wie: "Das Team listet vor dem Monatslauf auf, was fehlt, und erinnert die Betroffenen. Nachweise unterschreibt das Team nie. Über den Monatslauf entscheidet Ihre Abrechnungskraft." },
-    verordnung: { name: "Verordnungen und Fristen", team: "Fristen und Nachfassen",
-      text: "Verordnungen laufen nicht unbemerkt aus. Offene Praxen werden nachgefasst.",
-      wie: "Das Team führt offene Rückläufe aus einer freigegebenen Liste und fasst nach. Bei drohender Unterbrechung entscheidet Ihre Pflegefachkraft." },
-    post: { name: "Eingangspost", team: "Post und Dokumente",
-      text: "Eingänge sind am selben Tag der richtigen Akte und Person zugeordnet vorgeschlagen.",
-      wie: "Das Team sortiert Eingänge vor (Art, Klient, zuständige Person) und meldet sie als Vorschlag. Die Zuordnung bestätigt Ihr Büro." },
-    pruefung: { name: "Prüfung des Medizinischen Dienstes", team: "Qualität und Personalnachweise",
-      text: "Nachweise und Schulungen sind laufend im Blick. Die Prüfung ist ein normaler Tag.",
-      wie: "Das Team sammelt Nachweise je Person und meldet Lücken. Wie viele Stunden gelten, richtet sich nach Ihrer Landesregel." },
-    wissen: { name: "Wissen und Vertretung", team: "Wissen und Übergaben",
-      text: "Abläufe sind beschrieben, sodass eine Vertretung den Monatslauf mit Anleitung durchführen kann.",
-      wie: "Das Team hält Abläufe als Anleitung fest. Ihr Büro prüft sie und gibt sie frei." },
-    leitung: { name: "Leitung", team: "Persönlicher Assistent",
-      text: "Die Leitung beginnt den Tag mit einer fertigen Liste statt mit Zetteln.",
-      wie: "Ein persönlicher Assistent sammelt offene Vorgänge und Rückfragen. Die Leitung entscheidet." },
-    uebergabe: { name: "Rückkehr aus dem Krankenhaus", team: "Wissen und Übergaben",
-      text: "Vor der Rückkehr eines Klienten liegen die nötigen Unterlagen bei der zuständigen Pflegekraft bereit.",
-      wie: "Das Team fragt rechtzeitig nach, was fehlt, und legt es der zuständigen Pflegekraft vor. Was gilt, entscheidet Ihr Dienst." },
-    haushalt: { name: "Pause in der Hauswirtschaft", team: "Touren und Ausfall",
-      text: "Pausiert ein Haushalt die Hilfe, werden Einsatzplan und Abrechnung aus derselben Meldung vorbereitet.",
-      wie: "Eine Meldung wird erfasst und als Änderung für Plan und Abrechnung vorbereitet. Die Leitung bestätigt." },
-    tourinfo: { name: "Informationen zur Tour", team: "Touren und Ausfall",
-      text: "Pflegekräfte finden Hinweise zu Schlüssel und Zugang vor dem Besuch in ihrer Tour.",
-      wie: "Das Team gleicht Änderungen vor dem Tourstart ab und meldet Lücken an die Leitung." },
-    kosten: { name: "Kosteninformation bei Änderungen", team: "Kunden- und Angehörigenservice",
-      text: "Familien kennen die voraussichtlichen Kosten einer Leistungsänderung, bevor sie beginnt.",
-      wie: "Das Team stellt die Kosteninformation zur Prüfung zusammen. Was verschickt wird, gibt Ihr Dienst frei." },
-    start: { name: "Start einer neuen Pflegekraft", team: "Einarbeitungs-Team",
-      text: "Zugänge, Ansprechperson und erster Dienst stehen vor dem ersten Arbeitstag.",
-      wie: "Das Team fragt vor dem Start nach fehlenden Unterlagen und Zugängen. Das Konzept steht, im Betrieb läuft es noch bei keinem Kunden. Über Start und Plan entscheiden Sie." }
-  };
-
-  var GUT = {
-    kim: "Für ambulante Leistungen nach SGB XI und die häusliche Krankenpflege nach SGB V läuft die vollelektronische Abrechnung ab 1. Oktober 2027 im Regelverfahren über KIM.",
-    nachweis: "Bei ambulanten Pflegesachleistungen bestätigt die pflegebedürftige oder eine vertretungsberechtigte Person den elektronischen Leistungsnachweis im Regelfall einmal im Monat. Wird ein unterschriebener Nachweis korrigiert, wird er erneut unterschrieben.",
-    foerder: "Für Digitalisierung gibt es je zugelassener Einrichtung bis zu 40 Prozent Zuschuss, höchstens 12.000 Euro, Anträge bis 31.12.2030. Klären Sie mit Ihrer Pflegekasse, was förderfähig ist.",
-    md: "Regelprüfungen werden grundsätzlich zwei Arbeitstage vorher angekündigt, Anlassprüfungen sollen unangemeldet stattfinden.",
-    testab: "Vereinbaren Sie für die KIM-Umstellung früh eine Testabrechnung mit einer Pflegekasse.",
-    kosten: "Bei wesentlichen Leistungsänderungen informieren Sie die pflegebedürftige Person in der Regel schriftlich über die voraussichtlichen Kosten (§ 120 Abs. 3 SGB XI).",
-    soft: "Ihre Pflegesoftware kann oft mehr, als genutzt wird (Wiedervorlage für Folgeverordnungen, KIM-Anfrage, Familienportal). Der erste Schritt ist oft Einrichten, nicht Kaufen."
-  };
-
-  var DATENHINWEIS = "Vor einem Einsatz mit Gesundheitsdaten prüfen wir den gesamten Datenweg, die Voraussetzungen nach Art. 6 und 9 DSGVO und bei Auftragsverarbeitung die Anforderungen nach Art. 28. Soll ein Cloud-Dienst Gesundheitsdaten oder Sozialdaten verarbeiten, prüfen wir, ob § 393 SGB V greift. Der Betrieb auf einem Rechner in Ihrer Einrichtung ist geplant.";
-  var ZIELSTATUS = "Diese Abläufe bauen wir mit Ihnen im Pilot auf. Ob ein Ziel erreicht wird, messen wir gemeinsam. Ihre Leitung entscheidet mit.";
-  var QUELLEN = "Stand: Dezember 2026. Quellen: § 8, § 114a und § 120 SGB XI, Technische Anlagen des GKV-Datenaustauschs, Förderrichtlinie des GKV-Spitzenverbands.";
-
-  var AN = {};
-  /* ----- B · Alltag ----- */
-  function bf(kurz, frage, antw, team, ablauf, ist1, ist2, soft, bleibt, ziel, na) {
-    return { kurz: kurz, frage: frage, antw: antw, stufe: [0, 1, 2], team: team, ablauf: ablauf, ist: ["", ist1, ist2], soft: soft, bleibt: bleibt, ziel: ziel, na: na || null };
-  }
-  AN.b = { id: "b", buch: "B · Alltag", name: "Alltag", titel: "Was passiert bei Ihnen, wenn …?",
-    frage: "Welchen Ablauf würden Sie zuerst verbessern?",
-    kachel: "Neun Situationen aus dem Büroalltag. Sie sagen, wie es bei Ihnen dann läuft. Sie sehen Ihre zwei größten Engpässe.",
-    dauer: "9 Fragen · etwa 2 Minuten",
-    gut: ["soft", "nachweis", "kim"],
-    fragen: [
-      bf("Krankmeldung um 5 Uhr", "Krankmeldung um 5 Uhr. Wie startet die Tour?",
-        ["Vertretung steht vor dem ersten Besuch", "Nach einer Stunde Telefonieren sind alle Besuche abgedeckt", "Besuche bleiben offen und müssen verschoben werden"],
-        "Touren und Ausfall", "Krankmeldung am frühen Morgen",
-        "Nach einer Krankmeldung dauert es eine Stunde Telefonieren, bis alle Besuche abgedeckt sind.",
-        "Nach einer Krankmeldung bleiben Besuche offen und müssen verschoben werden.",
-        "Viele Pflegeprogramme können Touren nach einem Ausfall neu berechnen. Prüfen Sie zuerst, ob das bei Ihnen eingerichtet ist.",
-        "Ersatz anfragen, Rückmeldungen sammeln, entscheiden, wer übernimmt. Den Plan ändert die Leitung in der Software.", "ausfall"),
-      bf("Familie fragt nach Pflegeplatz", "Freitag, 15 Uhr. Eine Familie fragt nach einem Pflegeplatz. Wann weiß sie, wie es weitergeht?",
-        ["Noch am Freitag, auch bei einer Absage", "Erst am Montag", "Erst wenn sie selbst nachfragt"],
-        "Anfragen und Aufnahme", "Anfrage am Freitagnachmittag",
-        "Eine Familie erfährt nach einer Anfrage am Freitagnachmittag erst am Montag, wie es weitergeht.",
-        "Eine Familie erfährt erst etwas, wenn sie selbst nachfragt.",
-        "Viele Pflegeprogramme zeigen Touren und Leistungen. Prüfen Sie zuerst, ob Sie dort Gebiet, freie Zeit und Leistung für eine neue Anfrage schnell zusammen sehen.",
-        "Die Anfrage beantworten, Termin und Unterlagen klären. Die Aufnahme entscheidet Ihr Dienst.", "anfragen"),
-      bf("Zwei Tage bis zum Versand", "Zwei Arbeitstage bis zum Abrechnungsversand. Wie weit sind die Leistungsnachweise?",
-        ["Alles liegt zur Freigabe bereit", "Das Büro sucht einen halben Tag nach, der Termin hält", "Wegen fehlender Nachweise verschiebt sich der Versand"],
-        "Abrechnung und Nachweise", "Leistungsnachweise vor dem Versand",
-        "Zwei Tage vor dem Versand sucht das Büro einen halben Tag nach Leistungsnachweisen.",
-        "Wegen fehlender Nachweise verschiebt sich der Rechnungsversand.",
-        "Viele Pflegeprogramme erfassen Leistungen mobil, mit Unterschrift am Gerät. Prüfen Sie zuerst, ob alle Touren so arbeiten.",
-        "Fehlende Nachweise und Unterschriften klären. Zuständig ist, wer bei Ihnen die Abrechnung vorbereitet.", "abrechnung"),
-      bf("Rückkehr aus dem Krankenhaus", "Ein Klient kommt morgen aus dem Krankenhaus zurück. Wie läuft die Übergabe?",
-        ["Die zuständige Pflegekraft hat alles vor Tourbeginn", "Das Büro holt die Unterlagen am Morgen nach", "Der erste Besuch muss neu abgestimmt werden"],
-        "Wissen und Übergaben", "Rückkehr aus dem Krankenhaus",
-        "Nach der Krankenhausentlassung holt das Büro die Unterlagen erst am Morgen nach.",
-        "Nach der Krankenhausentlassung muss der erste Besuch neu abgestimmt werden.",
-        "Prüfen Sie zuerst, ob Ihr Pflegeprogramm Änderungen in der Klientenakte so zeigt, dass die zuständige Pflegekraft sie vor der Tour sieht.",
-        "Klären, was sich geändert hat, und die zuständige Pflegekraft einweisen. Pflegefachliche Entscheidungen bleiben bei Ihrer Pflegefachkraft.", "uebergabe"),
-      bf("Folgeverordnung fehlt", "Die Verordnung endet Freitag. Mittwoch fehlt die Folgeverordnung. Was passiert?",
-        ["Der Vorgang ist zugeteilt, die Praxis wird heute kontaktiert", "Das Büro sucht den Stand zusammen und fasst am Freitag nach", "Erst beim nächsten Einsatz fällt die Lücke auf"],
-        "Fristen und Nachfassen", "Auslaufende Verordnung",
-        "Bei einer auslaufenden Verordnung sucht das Büro erst den Stand zusammen und fasst am Freitag nach.",
-        "Eine fehlende Folgeverordnung fällt erst beim nächsten Einsatz auf.",
-        "Viele Pflegeprogramme zeigen auslaufende Verordnungen, manche fragen die Verlängerung per KIM an. Prüfen Sie zuerst, was bei Ihnen eingerichtet ist.",
-        "Nachhalten, wenn die Praxis nicht antwortet, und die Genehmigung verfolgen. Bei drohender Unterbrechung entscheidet die Pflegefachkraft.", "verordnung"),
-      bf("Rechnung zurückgewiesen", "Die Kasse weist eine Rechnung zurück. Wie kommt sie wieder in die Bearbeitung?",
-        ["Grund, Beleg und Zuständigkeit sind sofort klar", "Das Büro braucht einen halben Tag zum Klären", "Beim nächsten Monatslauf ist die Zahlung noch offen"],
-        "Abrechnung und Nachweise", "Zurückgewiesene Rechnung",
-        "Eine zurückgewiesene Rechnung braucht einen halben Tag zum Klären.",
-        "Eine zurückgewiesene Rechnung ist beim nächsten Monatslauf noch offen.",
-        "Viele Pflegeprogramme rechnen mit den Kassen ab. Prüfen Sie zuerst, ob Rückläufer und Absetzungen bei Ihnen im Programm sichtbar werden.",
-        "Rückfragen der Kassen klären, Korrekturen freigeben. Zuständig ist, wer bei Ihnen abrechnet.", "abrechnung"),
-      bf("Eingangspost zuordnen", "Wie lange bindet das Zuordnen der Eingangspost an einem üblichen Tag Ihr Büro?",
-        ["Etwa zehn Minuten", "Rund eine Stunde", "Einen halben Arbeitstag"],
-        "Post und Dokumente", "Eingangspost",
-        "Das Zuordnen der Eingangspost bindet Ihr Büro täglich rund eine Stunde.",
-        "Das Zuordnen der Eingangspost bindet Ihr Büro täglich einen halben Arbeitstag.",
-        "Viele Pflegeprogramme können KIM nutzen. Prüfen Sie zuerst, ob KIM bei Ihnen eingerichtet ist und wer das Postfach liest.",
-        "Die Zuordnung bestätigen. Zuständig ist, wer bei Ihnen die Post verteilt.", "post"),
-      bf("Besuch verschiebt sich", "Ein Besuch verschiebt sich um eine Stunde. Was macht das Büro?",
-        ["Zeit ändern, die Info geht direkt raus", "Zeit ändern und alle Beteiligten einzeln anrufen", "Die Rückfragen landen über den Vormittag verteilt im Büro"],
-        "Kunden- und Angehörigenservice", "Verschobene Besuchszeit",
-        "Bei einer verschobenen Besuchszeit ruft das Büro alle Beteiligten einzeln an.",
-        "Bei einer verschobenen Besuchszeit landen die Rückfragen über den Vormittag verteilt im Büro.",
-        "Manche Pflegeprogramme haben ein Portal für Angehörige mit Terminen. Prüfen Sie zuerst, ob Zeitänderungen dort ankommen.",
-        "Den Plan ändert die Leitung. Was verschickt wird, gibt Ihre Leitung frei.", "klienten"),
-      bf("Haushalt pausiert die Hilfe", "Ein Haushalt pausiert die Hilfe ab morgen. Was passiert mit Einsatzplan und Abrechnung?",
-        ["Beides wird aus derselben Meldung angepasst", "Das Büro gibt die Änderung einzeln weiter", "Die Abrechnung muss nachträglich korrigiert werden"],
-        "Touren und Ausfall", "Pause in der Hauswirtschaft",
-        "Bei einer Pause der Hilfe gibt das Büro die Änderung einzeln weiter.",
-        "Bei einer Pause der Hilfe muss die Abrechnung nachträglich korrigiert werden.",
-        "Prüfen Sie zuerst, ob Ihr Pflegeprogramm Einsatzplan und Abrechnung aus derselben Änderung ableitet.",
-        "Die Meldung prüfen und freigeben. Über den Plan entscheidet die Leitung.", "haushalt", "Wir bieten keine Hauswirtschaft an")
-    ] };
-
-  /* ----- C · Wirkung ----- */
-  function cf(kurz, frage, antw, blick, ziel, s0, s1, s2, schritt) {
-    return { kurz: kurz, frage: frage, antw: antw, stufe: [0, 1, 2], blick: blick, ziel: ziel, satz: [s0, s1, s2], schritt: schritt };
-  }
-  var BLICKE = ["Klienten", "Mitarbeitende", "Leitung", "Wachstum", "Sicherheit und Zukunft"];
-  AN.c = { id: "c", buch: "C · Wirkung", name: "Wirkung", titel: "Wie erleben Klienten, Team und Leitung Ihren Dienst?",
-    frage: "Was würden Klienten, Mitarbeitende und Leitung davon merken?",
-    kachel: "Neun Fragen zu Klienten, Mitarbeitenden, Leitung, Wachstum und Sicherheit. Sie sehen, was jeweils spürbar wäre.",
-    dauer: "9 Fragen · etwa 2 Minuten",
-    gut: ["md", "kosten", "foerder"],
-    fragen: [
-      cf("Organisatorische Frage eines Angehörigen", "Ein Angehöriger schreibt mit einer organisatorischen Frage. Wann kennt er den nächsten Schritt?",
-        ["Am selben Bürotag", "Zwei bis drei Bürotage später", "Erst nach eigener Nachfrage"], 0, "klienten",
-        "Angehörige kennen den nächsten Schritt am selben Bürotag.",
-        "Angehörige warten zwei bis drei Bürotage auf den nächsten Schritt und fragen oft nach.",
-        "Angehörige müssen selbst nachfragen und erleben Ihren Dienst als schwer erreichbar.",
-        "Legen Sie fest, wer organisatorische Fragen liest und bis wann geantwortet wird."),
-      cf("Leistungen ändern, neue Kosten", "Eine Familie möchte die vereinbarten Leistungen ändern. Wann kennt sie die neuen Kosten?",
-        ["Bevor die Änderung beginnt", "Erst nachdem sie angelaufen ist", "Erst mit der Rechnung"], 0, "kosten",
-        "Familien kennen die neuen Kosten, bevor die Änderung beginnt.",
-        "Familien erfahren die neuen Kosten erst, nachdem die Änderung angelaufen ist.",
-        "Familien erfahren die neuen Kosten erst mit der Rechnung, und es kommt zu Rückfragen.",
-        "Prüfen Sie, wer die Kosteninformation bei Leistungsänderungen vor Beginn schriftlich erstellt (siehe Gut zu wissen)."),
-      cf("Schlüsselinfo fehlt beim Besuch", "Beim Besuch fehlt die Info zum Schlüssel. Was merkt die Tour?",
-        ["Die Pflegekraft findet die Info direkt", "Sie wartet auf den Rückruf und kommt später weiter", "Der Besuch muss neu eingeplant werden"], 1, "tourinfo",
-        "Pflegekräfte finden Infos zu Schlüssel und Zugang direkt.",
-        "Pflegekräfte warten auf den Rückruf aus dem Büro und kommen später weiter.",
-        "Der Besuch muss neu eingeplant werden, die ganze Tour verschiebt sich.",
-        "Prüfen Sie, wo Schlüssel- und Zugangsinfos stehen und ob die Pflegekraft sie unterwegs sieht."),
-      cf("Vormittag für Personalgespräche", "Die Leitung hat einen Vormittag für Personalgespräche reserviert. Was passiert?",
-        ["Die Gespräche finden wie geplant statt", "Ein Gespräch rutscht wegen Büroanfragen", "Der Vormittag fällt aus, weil Vorgänge auf die Leitung warten"], 2, "leitung",
-        "Die Leitung hat Zeit für Führung und Gespräche.",
-        "Ein Personalgespräch rutscht wegen Büroanfragen.",
-        "Der Vormittag fällt aus, weil Vorgänge auf die Leitung warten.",
-        "Sammeln Sie, welche Vorgänge nur die Leitung entscheiden kann und was das Büro allein klären darf."),
-      cf("Freier Platz auf der Tour", "Auf der Tour ist ein Platz frei. Eine passende Anfrage kommt rein. Wie schnell startet die Aufnahme?",
-        ["Rückmeldung und Ersttermin stehen am nächsten Bürotag", "Das Büro braucht mehrere Tage für die Unterlagen", "Der Platz bleibt vorerst frei, weil die Aufnahme hängen bleibt"], 3, "anfragen",
-        "Rückmeldung und Ersttermin stehen am nächsten Bürotag.",
-        "Das Büro braucht mehrere Tage für die Unterlagen, die Familie wartet.",
-        "Der Platz bleibt vorerst frei, weil die Aufnahme hängen bleibt.",
-        "Prüfen Sie, welcher Schritt zwischen Anfrage und Ersttermin die meiste Zeit kostet."),
-      cf("Regelprüfung angekündigt", "Der Medizinische Dienst kündigt eine Regelprüfung an. Was bindet die Vorbereitung?",
-        ["Wir sehen die vorhandenen Unterlagen kurz durch", "Eine Person sucht einen halben Tag zusammen", "Andere Büroaufgaben bleiben bis zur Prüfung liegen"], 4, "pruefung",
-        "Die Unterlagen liegen bereit und werden kurz durchgesehen.",
-        "Eine Person sucht einen halben Tag Unterlagen zusammen.",
-        "Andere Büroaufgaben bleiben bis zur Prüfung liegen.",
-        "Legen Sie fest, wo Nachweise je Person und Klient liegen, und prüfen Sie sie regelmäßig auf Lücken."),
-      cf("Abrechnung über KIM", "Wie steht Ihre Abrechnung über KIM?",
-        ["Läuft bereits im Monatsabschluss", "Eingerichtet, der Probelauf steht aus", "Einrichtung oder Zuständigkeit ist noch offen"], 4, "abrechnung",
-        "Die Abrechnung über KIM läuft bereits im Monatsabschluss.",
-        "KIM ist eingerichtet, der Probelauf steht noch aus.",
-        "Bei der KIM-Einrichtung oder der Zuständigkeit ist noch etwas offen.",
-        "Vereinbaren Sie früh eine Testabrechnung mit einer Pflegekasse und benennen Sie, wer zuständig ist."),
-      cf("Vertretung der Abrechnungskraft", "Ihre Abrechnungskraft hat Urlaub. Was kann die Vertretung erledigen?",
-        ["Sie führt den Monatslauf mit Anleitung durch", "Sie bereitet vor, der Versand wartet auf die Rückkehr", "Der ganze Monatslauf wartet"], 4, "wissen",
-        "Die Vertretung führt den Monatslauf mit Anleitung durch.",
-        "Die Vertretung bereitet vor, der Versand wartet auf die Rückkehr.",
-        "Der ganze Monatslauf wartet auf die Rückkehr.",
-        "Schreiben Sie die Schritte des Monatslaufs so auf, dass eine zweite Person sie nachvollziehen kann."),
-      cf("Neue Pflegekraft startet", "Eine neue Pflegekraft startet am Montag. Wie läuft der Einstieg?",
-        ["Zugänge, Ansprechperson und erster Dienst stehen", "Die Leitung organisiert den Start nebenbei", "Der erste Einsatz muss verschoben werden"], 1, "start",
-        "Zugänge, Ansprechperson und erster Dienst stehen.",
-        "Die Leitung organisiert den Start nebenbei.",
-        "Der erste Einsatz muss verschoben werden.",
-        "Halten Sie fest, was vor dem ersten Tag stehen muss: Zugänge, Ansprechperson, erster Dienst.")
-    ] };
-
-
-  /* ---------- Bereiche, Stundenwerte, neue Eingaben (Runde 2) ---------- */
-
-  var WOCHE = 38;                          // Stunden je Stelle und Woche
-  var MONAT = 4.33;                        // Wochen je Monat
-  var STD_MONAT = WOCHE * MONAT;           // Stunden je Stelle und Monat
-  var KAPPE = 0.85;                        // Routine höchstens 85 Prozent der Bürostunden
-  var AUSLASTUNG = 0.7;                    // ab 70 Prozent Routine ist die Zeitlast in der Einstufung voll ausgeschöpft
-
-  // Bereiche, in denen Bürozeit steckt. "nicht" ist als Ziel formuliert ("soll nicht mehr passieren").
-  var BER = {
-    klienten:   { name: "Rückfragen von Klienten und Angehörigen", ziel: "klienten", nicht: "Angehörige müssen nicht mehr nachfragen, um den nächsten Schritt zu erfahren." },
-    anfragen:   { name: "Neuanfragen und Aufnahme", ziel: "anfragen", nicht: "Anfragen liegen nicht mehr über das Wochenende und bleiben nicht mehr unbeantwortet." },
-    ausfall:    { name: "Ausfälle am Einsatztag", ziel: "ausfall", nicht: "Besuche bleiben nach einer Krankmeldung nicht mehr offen." },
-    abrechnung: { name: "Nachweise und Abrechnung", ziel: "abrechnung", nicht: "Der Rechnungsversand verschiebt sich nicht mehr wegen fehlender Nachweise." },
-    verordnung: { name: "Verordnungen und Genehmigungen", ziel: "verordnung", nicht: "Verordnungen laufen nicht mehr unbemerkt aus." },
-    rueckl:     { name: "Kürzungen und offene Zahlungen", ziel: "abrechnung", nicht: "Zurückgewiesene Rechnungen bleiben nicht mehr bis zum nächsten Monatslauf offen." },
-    post:       { name: "Eingangspost", ziel: "post", nicht: "Post wartet nicht mehr darauf, dass jemand sie einer Akte zuordnet." },
-    dienst:     { name: "Dienstplan, Urlaub, Zeitkonten", ziel: null, nicht: "Urlaub und Stunden müssen nicht mehr von Hand zusammengesucht werden." },
-    uebergabe:  { name: "Übergaben nach dem Krankenhaus", ziel: "uebergabe", nicht: "Der erste Besuch nach dem Krankenhaus muss nicht mehr neu abgestimmt werden." },
-    haushalt:   { name: "Pausen in der Hauswirtschaft", ziel: "haushalt", nicht: "Eine Pause der Hilfe muss nicht mehr einzeln in Plan und Abrechnung nachgetragen werden." },
-    kosten:     { name: "Kosteninformation bei Änderungen", ziel: "kosten", nicht: "Familien erfahren neue Kosten nicht mehr erst mit der Rechnung." },
-    tourinfo:   { name: "Informationen zur Tour", ziel: "tourinfo", nicht: "Pflegekräfte warten nicht mehr auf Rückrufe, weil Infos zur Tour fehlen." },
-    leitung:    { name: "Vorgänge, die auf die Leitung warten", ziel: "leitung", nicht: "Personalgespräche fallen nicht mehr aus, weil Vorgänge auf die Leitung warten." },
-    pruefung:   { name: "Vorbereitung auf Prüfungen", ziel: "pruefung", nicht: "Die Prüfvorbereitung legt nicht mehr andere Büroaufgaben lahm." },
-    wissen:     { name: "Vertretung und Wissen", ziel: "wissen", nicht: "Der Monatslauf wartet nicht mehr, wenn eine Person fehlt." },
-    start:      { name: "Start neuer Pflegekräfte", ziel: "start", nicht: "Der Start einer neuen Pflegekraft wird nicht mehr nebenbei organisiert." },
-    nachfassen: { name: "Nachfassen und Hinterhertelefonieren", ziel: "verordnung", nicht: "Das Büro läuft Rückmeldungen nicht mehr hinterher." }
-  };
-
-  /* Hinterlegte Stundenwerte der Szenenantworten: Stunden Büroarbeit je Monat und je 100 Klienten,
-     Reihenfolge [gute, mittlere, schlechte Antwort], skaliert mit der Klientenzahl.
-     ANNAHMEN, nicht gemessen. Größenordnung gewählt, damit lauter schlechte Antworten bei 100 Klienten
-     rund 150 bis 210 Stunden im Monat ergeben (etwa 1 bis 1,3 Bürostellen), lauter mittlere etwa 55 bis 90.
-     Die gute Antwort steht bei 0, weil dort kein vermeidbarer Aufwand entsteht. Im Pilot zu messen. */
-  var BERB = ["ausfall", "anfragen", "abrechnung", "uebergabe", "verordnung", "rueckl", "post", "klienten", "haushalt"];
-  var WB = [[0, 10, 28], [0, 8, 20], [0, 14, 32], [0, 6, 15], [0, 10, 24], [0, 8, 22], [0, 18, 40], [0, 8, 20], [0, 4, 10]];
-  var BERC = ["klienten", "kosten", "tourinfo", "leitung", "anfragen", "pruefung", "abrechnung", "wissen", "start"];
-  var WC = [[0, 6, 16], [0, 4, 10], [0, 8, 20], [0, 10, 24], [0, 8, 20], [0, 6, 18], [0, 4, 12], [0, 5, 14], [0, 4, 12]];
-  AN.b.fragen.forEach(function (f, i) { f.typ = "szene"; f.ber = BERB[i]; f.w = WB[i]; });
-  AN.c.fragen.forEach(function (f, i) { f.typ = "szene"; f.ber = BERC[i]; f.w = WC[i]; });
-  // Ausnahme: Die Postfrage nennt eine absolute Zeit pro Tag ("rund eine Stunde", "einen halben Arbeitstag"), keine Menge je Klient.
-  // Umrechnung: ein Arbeitstag im Büro hat rund 8 Stunden, ein halber also 4, mal rund 21 Arbeitstage im Monat = 84; eine Stunde täglich = 21.
-  // Deshalb hier feste Stunden je Monat (abs), nicht mit der Klientenzahl skaliert.
-  AN.b.fragen.forEach(function (f) { if (f.ber === "post") { f.w = [0, 21, 84]; f.abs = true; } });
-
-  // Mehrfachauswahl B: Vorfälle des letzten Monats. h = zusätzliche Stunden je Monat und je 100 Klienten (Annahme, siehe oben).
-  var B_CHIPS = {
-    typ: "multi", kurz: "Was im letzten Monat passiert ist", frage: "Was ist Ihnen im letzten Monat passiert?",
-    hilfe: "Mehrfach möglich. Tippen Sie alles an, was zutrifft.",
-    chips: [
-      { id: "b_ausfall", t: "Ein Besuch fiel wegen Ausfall aus", ber: "ausfall", h: 6 },
-      { id: "b_verord", t: "Eine Verordnung lief unbemerkt aus", ber: "verordnung", h: 5 },
-      { id: "b_rech", t: "Eine Rechnung kam zurück", ber: "rueckl", h: 5 },
-      { id: "b_angeh", t: "Ein Angehöriger beschwerte sich über fehlende Rückmeldung", ber: "klienten", h: 4 },
-      { id: "b_abr", t: "Die Abrechnung verschob sich", ber: "abrechnung", h: 6 }
-    ], keine: "Nichts davon" };
-  var B_REGLER = { typ: "regler", kurz: "Stunden fürs Nachfassen", frage: "Wie viele Stunden pro Woche geht im Büro fürs Nachtelefonieren und Nachfassen drauf?",
-    hilfe: "Telefon, Fax und Mail zusammen, bei Praxen, Kassen, Angehörigen und Pflegekräften. Schätzen reicht.",
-    einheit: " Std.", min: 0, max: 40, start: 8, ber: "nachfassen",
-    // Überschneidung: Nachfassen steckt zur Hälfte schon in den Szenen dieser Bereiche, die Hälfte wird abgezogen.
-    ueber: ["verordnung", "rueckl", "abrechnung", "klienten"], uf: 0.5 };
-  AN.b.fragen.splice(4, 0, B_CHIPS);
-  AN.b.fragen.push(B_REGLER);
-  AN.b.kachel = "Neun Situationen und zwei Schätzfragen aus dem Büroalltag. Sie sehen Ihre größten Engpässe und was frei werden kann.";
-  AN.b.dauer = "11 Fragen · etwa 3 Minuten";
-
-  var C_REGLER = { typ: "regler", kurz: "Rückfragen von Pflegekräften", frage: "Wie viele Stunden pro Woche gehen im Büro für Rückfragen von Pflegekräften unterwegs drauf?",
-    hilfe: "Anrufe wegen Änderungen, Schlüssel, Touren, Material. Schätzen reicht.",
-    einheit: " Std.", min: 0, max: 30, start: 5, ber: "tourinfo",
-    // Überschneidung: Die Szene "Informationen zur Tour" misst denselben Aufwand, er wird nicht doppelt gezählt.
-    ueber: ["tourinfo"], uf: 1 };
-  var C_CHIPS = { typ: "multi", kurz: "Wofür die Leitung mehr Zeit will", frage: "Wofür hätte die Leitung gern mehr Zeit?",
-    hilfe: "Mehrfach möglich. Wir zeigen im Ergebnis, was frei werdende Leitungszeit dafür bedeuten kann.", leitung: true,
-    chips: [
-      { id: "c_pers", t: "Personalgespräche" }, { id: "c_einarb", t: "Einarbeitung" }, { id: "c_qual", t: "Qualität und Pflegevisiten" },
-      { id: "c_neu", t: "Neue Klienten" }, { id: "c_koop", t: "Kooperationen" }, { id: "c_feier", t: "Feierabend" }
-    ] };
-  AN.c.fragen.splice(5, 0, C_REGLER);
-  AN.c.fragen.push(C_CHIPS);
-  AN.c.kachel = "Neun Fragen und zwei Schätzfragen zu Klienten, Mitarbeitenden, Leitung und Wachstum. Sie sehen, was jeweils spürbar wäre.";
-  AN.c.dauer = "11 Fragen · etwa 3 Minuten";
-
-  /* ----- A · Zeit (neu: Stunden je Ablauf per Regler, nach Klickfassung 2) ----- */
-  function ab(ber, name, bsp) { return { ber: ber, name: name, bsp: bsp }; }
-  var A_R2 = [
-    [ab("klienten", "Allgemeine Rückfragen von Klienten und Angehörigen", "Eine Tochter fragt, wann die Pflegekraft kommt, oder warum die Rechnung höher ist."),
-     ab("anfragen", "Neuanfragen bis zur Aufnahmeentscheidung", "Eine Familie fragt nach einem Platz. Sie klären Gebiet, Leistung und Termin und entscheiden.")],
-    [ab("ausfall", "Kurzfristige Ausfälle am Einsatztag", "Krankmeldung um fünf Uhr, Ersatz anfragen, Besuche neu verteilen."),
-     ab("abrechnung", "Fehlende Nachweise bis zum Rechnungsversand", "Unterschriften und Einträge nachfordern, bis die Rechnung raus kann.")],
-    [ab("verordnung", "Verordnungen und Genehmigungen", "Folgeverordnung bei der Praxis anfordern, bei der Kasse nach der Genehmigung fragen."),
-     ab("rueckl", "Kürzungen und offene Zahlungen nach dem Versand", "Die Kasse kürzt eine Position, Sie klären und korrigieren.")],
-    [ab("post", "Eingangspost bis zur Zuordnung", "Fax, Mail, KIM, Klinikbrief lesen und der richtigen Akte zuordnen."),
-     ab("dienst", "Dienstplan, Urlaub, Zeitkonten", "Urlaub eintragen, Stunden führen, Wünsche abstimmen.")]
-  ];
-  var aFragen = A_R2.map(function (p, n) {
-    return { typ: "r2", kurz: "A" + (n * 2 + 1) + " und A" + (n * 2 + 2), frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?",
-      hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Schätzen reicht.", items: p, max: 40, start: 5 };
-  });
-  aFragen.push({ typ: "multi", papier: true, kurz: "Papier, Fax oder Zettel", frage: "Was läuft bei Ihnen noch über Papier, Fax oder Zettel?",
-    hilfe: "Mehrfach möglich. Tippen Sie alles an, was zutrifft.",
-    chips: [
-      { id: "p_nachweis", t: "Leistungsnachweise auf Papier", pruef: "Prüfen Sie, ob Ihre Software die Unterschrift am Gerät schon kann." },
-      { id: "p_fax", t: "Verordnungen und Anfragen per Fax", pruef: "Prüfen Sie, ob Praxen und Kliniken Ihnen Verordnungen und Anfragen schon digital schicken können (zum Beispiel per KIM) und ob Ihre Software sie dann direkt ablegt." },
-      { id: "p_plan", t: "Dienstplan auf Zettel oder in Excel", pruef: "Prüfen Sie, ob der Dienstplan Ihrer Software Urlaub und Zeitkonten schon führen kann, bevor Excel weiterläuft." },
-      { id: "p_post", t: "Post wird ausgedruckt und abgeheftet", pruef: "Prüfen Sie, ob eingehende Post als Datei direkt in der Akte landen kann, statt ausgedruckt zu werden." },
-      { id: "p_notiz", t: "Anfragen landen auf Notizzetteln", pruef: "Prüfen Sie, ob alle Anfragen in einem gemeinsamen Eingang landen können (ein Formular oder eine feste Adresse), statt auf Zetteln." },
-      { id: "p_excel", t: "Rückläufer und offene Posten in Excel", pruef: "Prüfen Sie, ob Ihre Abrechnungssoftware offene Posten und Rückläufer selbst als Liste führt." }
-    ], keine: "Nichts davon" });
-  AN.a = { id: "a", buch: "A · Zeit", name: "Zeit", titel: "Wo steckt Ihre Bürozeit?",
-    frage: "Wo bindet Büroarbeit die meiste Zeit?",
-    kachel: "Sie schätzen per Regler, wie viele Stunden acht typische Abläufe pro Woche kosten. Sie erhalten Stunden, Stellen und Euro.",
-    dauer: "5 Bildschirme · etwa 2 Minuten", fragen: aFragen,
-    gut: ["kim", "testab", "foerder"] };
-
-  /* ----- Einstieg (gilt für alle drei Ansätze) ----- */
-  AN.e = { id: "e", buch: "Einstieg", name: "Einstieg", titel: "Ihr Dienst in Zahlen", frage: "", gut: [],
-    fragen: [
-      { typ: "e1", kurz: "Klienten und Büro", frage: "Wie groß ist Ihr Dienst?" },
-      { typ: "e2", kurz: "Software und Stundensatz", frage: "Welche Software nutzen Sie, und was kostet eine Bürostunde?" },
-      { typ: "e3", kurz: "Leitung am Schreibtisch", frage: "Wie viele Stunden pro Woche sitzt die Leitung an Büroarbeit?" }
-    ] };
-  var SOFT = [["medifox", "MEDIFOX"], ["vivendi", "Vivendi"], ["snap", ".snap"], ["andere", "Andere"], ["keine", "Keine, wir arbeiten mit Papier und Excel"]];
-  var SOFTNAME = { medifox: "MEDIFOX", vivendi: "Vivendi", snap: ".snap", andere: "einer anderen Software", keine: "Papier und Excel" };
-
-
-  /* ---------- Zustand ---------- */
-
-  var SPEICHER = "ecomno-ki-check-pflege-online-v1";
+  /* ---------- Versand: HOOK und sendeAn unverändert ---------- */
   var HOOK = "https://curaflow.srv1929723.hstgr.cloud/webhook/ki-check-pflege-6de9ed1f34e7e1ab1c7878f1";
-  var STATUS = {};
-  var SEND = {};     // Sendestand der automatischen Übermittlung je Ansatz: "laeuft" | "ok" | "fehler"   // Sendestand je Block ("test", "abschluss")
-  var params = new URLSearchParams(location.search);
-  var DEMO = params.get("demo") === "1";
-  function neueSid() { var a = new Uint8Array(9); (window.crypto || window.msCrypto).getRandomValues(a); return "s" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
-  var IDS = ["a", "b", "c"];
-  var ALLE = ["e", "a", "b", "c"];
-  var S;
-  var cur = "a";
-  var schritt = 0;
-  var sperre = false;
-  var wartend = null;   // Ansatz, der nach dem Einstieg geöffnet wird
-
-  function neuerAnsatz(id) {
-    var a = [];
-    for (var i = 0; i < AN[id].fragen.length; i++) a.push(null);
-    return { ant: a, entw: {}, dau: {}, tr: null, best: "", fehlt: "", fertig: false };
-  }
-  function leer() { S = { e: neuerAnsatz("e"), a: neuerAnsatz("a"), b: neuerAnsatz("b"), c: neuerAnsatz("c"), satzOv: null, weiter: null, vorgang: "", person: "", sid: neueSid(), sent: {} }; }
-  function speichern() {
-    if (DEMO) return;
-    try { sessionStorage.setItem(SPEICHER, JSON.stringify(S)); } catch (e) { /* kein Speicher, kein Problem */ }
-  }
-  function laden() {
-    try {
-      var t = sessionStorage.getItem(SPEICHER);
-      if (!t) return null;
-      var o = JSON.parse(t);
-      if (o && ALLE.every(function (id) { return o[id] && Array.isArray(o[id].ant) && o[id].ant.length === AN[id].fragen.length; })) { ALLE.forEach(function (id) { o[id].entw = o[id].entw || {}; }); o.person = o.person || ""; o.sid = o.sid || neueSid(); o.sent = o.sent || {}; return o; }
-    } catch (e) { /* ignorieren */ }
-    return null;
-  }
-  function loeschen() { try { sessionStorage.removeItem(SPEICHER); } catch (e) { /* ignorieren */ } }
-  function hatAntworten(o) { return ALLE.some(function (id) { return o[id].ant.some(function (x) { return x !== null; }); }); }
-
-  // Demoantworten je Profil (gut, mittel, schlecht), für ?demo=1&ansatz=a|b|c&profil=...
-  var PROFIL_R2 = { gut: [[3, 2], [2, 3], [3, 2], [3, 3]], mittel: [[6, 8], [5, 7], [6, 5], [7, 6]], schlecht: [[16, 18], [14, 15], [16, 12], [18, 14]] };
-  var PROFIL_REGLER = { gut: 2, mittel: 8, schlecht: 20, "null": 0, weiss: 0 };
-  PROFIL_R2["null"] = PROFIL_R2.weiss = [[0, 0], [0, 0], [0, 0], [0, 0]];   // Randfälle für die Prüfung: alles 0, alles "Weiß ich nicht"
-  function demoWerte(id, profil) {
-    var lev = { gut: 0, mittel: 1, schlecht: 2, "null": 0, weiss: "w" }[profil], out = [], r2n = 0;
-    AN[id].fragen.forEach(function (f) {
-      if (f.typ === "szene") out.push(lev);
-      else if (f.typ === "r2") out.push(PROFIL_R2[profil][r2n++]);
-      else if (f.typ === "regler") out.push(Math.min(f.max, PROFIL_REGLER[profil]));
-      else if (f.typ === "multi") {
-        var ids = f.chips.map(function (c) { return c.id; });
-        if (f.leitung) out.push(["c_pers", "c_qual", "c_feier"]);
-        else if (profil === "weiss") out.push([]);
-        else if (profil === "gut" || profil === "null") out.push(["nichts"]);
-        else if (profil === "mittel") out.push(ids.slice(0, Math.ceil(ids.length / 2)));
-        else out.push(ids);
-      }
-    });
-    return out;
-  }
-  function demoFuellen(id, profil) {
-    var kl = parseInt(params.get("kl"), 10), bu = parseFloat(params.get("bu"));
-    S.e.ant = [[kl >= 20 && kl <= 400 ? kl : 120, bu >= 0.5 && bu <= 30 ? bu : 3.5], ["medifox", 38], 12];
-    S.e.fertig = true;
-    S[id].ant = demoWerte(id, profil);
-    S[id].fertig = true;
-    S[id].dau = { 0: "u", 2: "u", 3: "d" };
-    S[id].tr = "teil";
-    S[id].best = "Die Frage zum Freitagnachmittag.";
-    S[id].fehlt = "";
-  }
-
-  /* ---------- Hilfen ---------- */
-
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function zeigen(id) { ["start", "check", "bericht"].forEach(function (x) { $(x).hidden = x !== id; }); }
-  function reduziert() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  function nf(x, d) { return x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function zahl(v) { return typeof v === "number"; }
-  function euro100(x) { return nf(Math.round(x / 100) * 100, 0) + " €"; }
-  function halb(x) { return nf(x, x % 1 ? 1 : 0); }
-  var DAUMEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
-
-  // Angaben aus dem Einstieg, mit Vorgaben
-  function E() {
-    var a = S.e.ant, e1 = Array.isArray(a[0]) ? a[0] : [100, 3], e2 = Array.isArray(a[1]) ? a[1] : [null, 38];
-    var lmax = Math.min(60, Math.round(e1[1] * 40));   // Die Leitung sitzt höchstens so viele Stunden im Büro, wie das Büro hat (Personen mal 40)
-    return { klienten: e1[0], buero: e1[1], sw: e2[0], satz: S.satzOv || e2[1], leitung: Math.min(zahl(a[2]) ? a[2] : 12, lmax), fertig: S.e.fertig };
-  }
-  function leitMax() {
-    var a = S.e.ant;
-    return Math.min(60, Math.round((Array.isArray(a[0]) ? a[0][1] : 3) * 40));
-  }
-
-  function stufe(id, i) {
-    var f = AN[id].fragen[i], v = S[id].ant[i];
-    if (f.typ !== "szene" || !zahl(v)) return null;
-    return f.stufe[v];
-  }
-
-  /* ---------- Modell: gemeinsame Rechnung für alle drei Ansätze ---------- */
-
-  // Stufe eines Bereichs aus Stunden im Monat je 100 Klienten (für Regler und Vorfälle)
-  function stufeJe100(h100) { return h100 < 10 ? 0 : h100 < 25 ? 1 : 2; }
-
-  function modell(id) {
-    var e = E(), k100 = e.klienten / 100, s = S[id], a = AN[id], B = {}, papier = 0, chips = [];
-    function add(key, h, st) {
-      if (!B[key]) B[key] = { key: key, h: 0, st: -1 };
-      B[key].h += h;
-      if (st > B[key].st) B[key].st = st;
-    }
-    var nsz = 0, nok = 0;   // Szenenfragen insgesamt und davon auswertbar ("Weiß ich nicht" zählt nicht, "trifft nicht zu" nimmt die Frage aus der Zählung)
-    a.fragen.forEach(function (f, i) {
-      var v = s.ant[i];
-      if (f.typ === "szene") {
-        if (v !== "n") nsz++;
-        if (zahl(v)) { nok++; add(f.ber, f.abs ? f.w[v] : f.w[v] * k100, f.stufe[v]); }
-      }
-      else if (f.typ === "r2") {
-        if (Array.isArray(v)) f.items.forEach(function (it, j) { var h = v[j] * MONAT; add(it.ber, h, stufeJe100(h / k100)); });
-      } else if (f.typ === "multi" && Array.isArray(v)) {
-        if (f.papier) papier = v.filter(function (x) { return x !== "nichts"; }).length;
-        else if (!f.leitung) v.forEach(function (cid) {
-          f.chips.forEach(function (c) { if (c.id === cid && c.ber) { add(c.ber, c.h * k100, 1); chips.push(c); } });
-        });
-      }
-    });
-    // Schätzfragen mit Überschneidung: erst nach den Szenen, abzüglich dessen, was dort schon gezählt ist
-    a.fragen.forEach(function (f, i) {
-      var v = s.ant[i];
-      if (f.typ !== "regler" || !zahl(v)) return;
-      var h = v * MONAT, ab = 0;
-      (f.ueber || []).forEach(function (k) { if (B[k]) ab += B[k].h * (f.uf || 1); });
-      h = Math.max(0, h - ab);
-      add(f.ber, h, stufeJe100(h / k100));
-    });
-    var gesamt = e.buero * WOCHE * MONAT;
-    var liste = Object.keys(B).map(function (k) { return B[k]; });
-    var roh = liste.reduce(function (t, x) { return t + x.h; }, 0);
-    var faktor = roh > gesamt * KAPPE ? gesamt * KAPPE / roh : 1;
-    liste.forEach(function (x) { x.h *= faktor; });
-    var routine = roh * faktor;
-    var ratio = gesamt ? routine / gesamt : 0;
-    var score = 100 - 100 * Math.min(1, ratio / AUSLASTUNG) - Math.min(6, papier) * 3 - (e.sw === "keine" ? 8 : 0);
-    score = Math.max(0, Math.min(100, Math.round(score)));
-    liste.sort(function (p, q) { return q.h - p.h; });
-    var einst = nsz === 0 ? roh > 0 : nok / nsz >= 0.5;   // A: ohne eine einzige genannte Stunde keine Einstufung   // Einstufung nur, wenn mindestens die Hälfte der Szenen auswertbar ist
-    return { e: e, B: liste, roh: roh, faktor: faktor, routine: routine, gesamt: gesamt, ratio: ratio, score: score, einst: einst, id: id, nsz: nsz, nok: nok, zuviel: roh > gesamt,
-      papier: papier, chips: chips,
-      lo: routine * ANTEIL[0] * FAKTOR[0], hi: routine * ANTEIL[1] * FAKTOR[1] };
-  }
-
-  function einstufung(score) {
-    return score < 30 ? "Viel Handarbeit" : score < 55 ? "Teilweise digital" : score < 80 ? "Gut organisiert" : "Weit vorne";
-  }
-
-  /* ---------- Eingabebildschirme ---------- */
-
-  function setzeRegler(el) {
-    var mn = +el.min, mx = +el.max, v = +el.value;
-    el.style.setProperty("--p", ((v - mn) / (mx - mn)).toFixed(4));
-    var w = document.getElementById("w-" + el.getAttribute("data-r"));
-    if (w) w.textContent = halb(v) + el.getAttribute("data-einheit");
-  }
-  function reglerHtml(k, label, sub, mn, mx, wert, einheit, step, hinweis) {
-    return '<div class="feld"><div class="regler-block"><span>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><b id="w-' + k + '">' + halb(wert) + einheit + '</b>' +
-      '<input class="regler" type="range" data-r="' + k + '" data-einheit="' + einheit + '" min="' + mn + '" max="' + mx + '" step="' + step + '" value="' + wert + '" aria-label="' + esc(label) + '"><div class="regler-skala"><span>' + halb(mn) + einheit + '</span><span>' + halb(mx) + einheit + '</span></div></div>' +
-      (hinweis ? '<p class="hinweis-klein">' + esc(hinweis) + '</p>' : '') + '</div>';
-  }
-  function weiterZeile(text) {
-    return '<div class="weiter-reihe"><button type="button" class="knopf knopf-blau gross" data-weiter-btn>' + esc(text || "Weiter") + '</button></div>';
-  }
-
-  function eingabeHtml(f, v) {
-    var h = "";
-    if (f.typ === "e1") {
-      var d = Array.isArray(v) ? v : [100, 3];
-      h += '<div class="eingabe">' + reglerHtml("kl", "Klienten", "Wie viele Menschen betreuen Sie?", 20, 400, d[0], "", 5, "Schätzen reicht.");
-      h += '<div class="feld"><span class="fl">Personen im Büro, Leitung anteilig mitgezählt</span><div class="stepper"><button type="button" data-step="-0.5" aria-label="Weniger">&minus;</button><b id="st-b" data-val="' + d[1] + '">' + halb(d[1]) + '</b><button type="button" data-step="0.5" aria-label="Mehr">+</button></div>' +
-        '<p class="hinweis-klein">Zwei halbe Stellen zählen als eine Person. Die Leitung zählt mit dem Anteil, den sie im Büro sitzt.</p></div></div>';
-    } else if (f.typ === "e2") {
-      var g = Array.isArray(v) ? v : [null, 38];
-      h += '<div class="eingabe"><div class="feld"><span class="fl">Pflegesoftware</span><div class="wahl" role="group" aria-label="Pflegesoftware">';
-      SOFT.forEach(function (o) { h += '<button type="button" data-sw="' + o[0] + '" aria-pressed="' + (g[0] === o[0]) + '">' + esc(o[1]) + '</button>'; });
-      h += '</div></div>' + reglerHtml("satz", "Stundensatz einer Bürokraft", "mit Arbeitgeberkosten", 20, 90, g[1], " €", 1, "Vorschlag: 38 €, inklusive Sozialabgaben, Urlaub und Krankheit. Sie können den Wert später im Ergebnis ändern.") + '</div>';
-    } else if (f.typ === "e3") {
-      var lm = leitMax();
-      h += '<div class="eingabe">' + reglerHtml("lt", "Büroarbeit der Leitung", "Stunden pro Woche am Schreibtisch statt in Führung und Pflege", 0, lm, Math.min(zahl(v) ? v : 12, lm), " Std.", 1, "Schätzen reicht. Höchstens so viele Stunden, wie Ihr Büro hat. Diese Stunden zählen wir im Ergebnis für den Weg „Leitung entlasten“.") + '</div>';
-    } else if (f.typ === "r2") {
-      var w = Array.isArray(v) ? v : [f.start, f.start];
-      h += '<div class="r2">';
-      f.items.forEach(function (it, j) {
-        h += reglerHtml("r" + j, it.name, it.bsp, 0, f.max, w[j], " Std.", 1, "");
-      });
-      h += '</div>';
-    } else if (f.typ === "regler") {
-      h += '<div class="eingabe">' + reglerHtml("rg", f.frage, "", f.min, f.max, zahl(v) ? v : f.start, f.einheit, 1, f.hilfe) + '</div>';
-    } else if (f.typ === "multi") {
-      var sel = Array.isArray(v) ? v : [];
-      h += '<div class="eingabe"><div class="wahl" role="group" aria-label="' + esc(f.frage) + '">';
-      f.chips.forEach(function (c) { h += '<button type="button" data-id="' + c.id + '" aria-pressed="' + (sel.indexOf(c.id) >= 0) + '">' + esc(c.t) + '</button>'; });
-      if (f.keine) h += '<button type="button" class="nichts" data-id="nichts" aria-pressed="' + (sel.indexOf("nichts") >= 0) + '">' + esc(f.keine) + '</button>';
-      h += '</div></div>';
-    }
-    return h;
-  }
-
-  function lese(f) {
-    var el = $("frage");
-    var r = function (k) { var x = el.querySelector('[data-r="' + k + '"]'); return x ? +x.value : 0; };
-    if (f.typ === "e1") return [r("kl"), +el.querySelector("#st-b").getAttribute("data-val")];
-    if (f.typ === "e2") { var b = el.querySelector("[data-sw][aria-pressed=true]"); return [b ? b.getAttribute("data-sw") : null, r("satz")]; }
-    if (f.typ === "e3") return r("lt");
-    if (f.typ === "r2") return [r("r0"), r("r1")];
-    if (f.typ === "regler") return r("rg");
-    if (f.typ === "multi") {
-      var out = [], l = el.querySelectorAll("[data-id][aria-pressed=true]");
-      for (var i = 0; i < l.length; i++) out.push(l[i].getAttribute("data-id"));
-      return out;
-    }
-    return null;
-  }
-
-  // Jede Änderung an Reglern, Zahlen und Chips sofort sichern, damit "Zurück" nichts verwirft
-  function entwurf() {
-    var f = AN[cur].fragen[schritt];
-    if (!f || f.typ === "szene") return;
-    S[cur].entw[schritt] = lese(f);
-    speichern();
-  }
-
-  /* ---------- Fragen ---------- */
-
-  function fortschrittZeichnen() {
-    var n = AN[cur].fragen.length, h = "";
-    for (var i = 0; i < n; i++) h += '<i class="' + (i < schritt ? "da" : i === schritt ? "jetzt" : "") + '"></i>';
-    $("fortschritt").innerHTML = h;
-    $("zaehler").textContent = AN[cur].buch + " · " + (schritt + 1) + " von " + n;
-  }
-
-  function frageZeichnen() {
-    var f = AN[cur].fragen[schritt];
-    var v = S[cur].ant[schritt];
-    if (v === null && S[cur].entw[schritt] !== undefined) v = S[cur].entw[schritt];   // zuletzt gesehener Stand, auch wenn noch nicht bestätigt
-    var h = "";
-    var mehr = f.typ !== "szene";
-    h += '<h2 id="frage-titel" tabindex="-1">' + esc(f.frage) + '</h2>';
-    if (f.hilfe && f.typ !== "regler") h += '<p class="hilfe">' + esc(f.hilfe) + '</p>';
-    if (f.typ === "szene") {
-      h += '<div class="antw' + (f.antw.length === 2 || f.antw.length === 4 ? " c2" : "") + '" role="group" aria-labelledby="frage-titel">';
-      f.antw.forEach(function (t, i) { h += '<button type="button" data-w="' + i + '" aria-pressed="' + (v === i) + '">' + esc(t) + '</button>'; });
-      h += '</div><div class="klein-w"><button type="button" data-w="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button>';
-      if (f.na) h += '<button type="button" data-w="n" aria-pressed="' + (v === "n") + '">' + esc(f.na) + '</button>';
-      h += '</div>';
-    } else {
-      h += eingabeHtml(f, v);
-      var letzte = schritt === AN[cur].fragen.length - 1;
-      h += weiterZeile(cur === "e" ? (letzte ? "Fertig" : "Weiter") : (letzte ? "Zum Ergebnis" : "Weiter"));
-    }
-    var el = $("frage");
-    el.innerHTML = h;
-    el.className = "frage" + (reduziert() ? "" : " rein");
-    el.querySelectorAll("input[type=range]").forEach(setzeRegler);
-    fortschrittZeichnen();
-    var t = $("frage-titel");
-    if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
-  }
-
-  function wechseln(nach) {
-    if (sperre) return;
-    sperre = true;
-    var t0 = Date.now();
-    var el = $("frage");
-    var los = function () {
-      if (nach === "ende") {
-        sperre = false;
-        if (cur === "e") { var w = wartend; wartend = null; if (w) ansatzOeffnen(w); else startZeigen(); }
-        else berichtZeigen();
-        return;
-      }
-      schritt = nach;
-      frageZeichnen();
-      // Neue Antworten erst frei, wenn seit dem Tippen mindestens 420 ms vergangen sind (schützt vor Doppeltipp)
-      setTimeout(function () { sperre = false; }, Math.max(0, 420 - (Date.now() - t0)));
-    };
-    if (reduziert()) { setTimeout(los, 0); return; }
-    el.classList.remove("rein");
-    el.classList.add("raus");
-    setTimeout(los, 190);
-  }
-
-  function abschliessen(v) {
-    S[cur].ant[schritt] = v;
-    S[cur].fertig = S[cur].ant.every(function (x) { return x !== null; });
-    speichern();
-    wechseln(schritt < AN[cur].fragen.length - 1 ? schritt + 1 : "ende");
-  }
-
-  function antworten(w) {
-    if (sperre) return;
-    var v = (w === "w" || w === "n") ? w : parseInt(w, 10);
-    var knoepfe = $("frage").querySelectorAll("button[data-w]");
-    for (var i = 0; i < knoepfe.length; i++) knoepfe[i].setAttribute("aria-pressed", String(knoepfe[i].getAttribute("data-w") === String(w)));
-    abschliessen(v);
-  }
-
-  function weiterKnopf() {
-    if (sperre) return;
-    abschliessen(lese(AN[cur].fragen[schritt]));
-  }
-
-  function starten(id, ab) {
-    cur = id;
-    schritt = ab || 0;
-    zeigen("check");
-    frageZeichnen();
-    window.scrollTo(0, 0);
-  }
-
-  function ansatzOeffnen(id) {
-    if (!S.e.fertig) { wartend = id; starten("e", 0); return; }
-    cur = id;
-    if (S[id].fertig) { berichtZeigen(); return; }
-    var n = 0;
-    while (n < S[id].ant.length && S[id].ant[n] !== null) n++;
-    starten(id, n >= S[id].ant.length ? 0 : n);
-  }
-
-
-  /* ---------- Senden ---------- */
-
-  var TRT = { ja: "Ja", teil: "Teilweise", nein: "Nein" };
-  function antwortText(id, i) {
-    var f = AN[id].fragen[i], v = S[id].ant[i];
-    if (v === null || v === undefined) return "keine Antwort";
-    if (f.typ === "szene") return v === "w" ? "Weiß ich nicht" : v === "n" ? (f.na || "trifft nicht zu") : f.antw[v];
-    if (f.typ === "r2") return f.items.map(function (it, j) { return it.name + ": " + v[j] + " Std."; }).join("; ");
-    if (f.typ === "regler") return v + (f.einheit || "");
-    if (f.typ === "multi") {
-      if (!v.length) return "nichts gewählt";
-      return v.map(function (cid) { if (cid === "nichts") return f.keine || "nichts davon"; var t = cid; f.chips.forEach(function (c) { if (c.id === cid) t = c.t; }); return t; }).join("; ");
-    }
-    return JSON.stringify(v);
-  }
-  function einstiegText() {
-    var e = E();
-    return e.klienten + " Klienten, " + halb(e.buero) + " Personen im Büro, Software: " + (e.sw ? SOFTNAME[e.sw] : "offen") + ", Stundensatz " + e.satz + " €, Leitung " + e.leitung + " Std. pro Woche am Schreibtisch";
-  }
-  function bauePaket(id, phase) {
-    var p = { sid: S.sid, person: (S.person || "").trim(), ansatz: id, phase: phase, einstieg: S.e.ant, antworten: id === "gesamt" ? {} : S[id].ant };
-    var z = ["Person/Rolle: " + p.person, "Einstieg: " + einstiegText(), ""];
-    var ids = id === "gesamt" ? IDS : [id];
-    ids.forEach(function (x) {
-      var s = S[x], up = [], down = [];
-      z.push(AN[x].buch + (s.fertig ? "" : " (nicht gemacht)"));
-      if (id !== "gesamt") {
-        var M = modell(x);
-        p.einstufung = M.einst ? einstufung(M.score) + " (" + M.score + " von 100)" : "keine Einstufung";
-        p.potenzial = nf(M.lo, 0) + " bis " + nf(M.hi, 0) + " Stunden im Monat";
-        z.push("Einstufung: " + p.einstufung, "Potenzial: " + p.potenzial, "");
-        AN[x].fragen.forEach(function (f, i) { z.push((i + 1) + ". " + f.frage, "   Antwort: " + antwortText(x, i)); });
-        z.push("");
-      }
-      AN[x].fragen.forEach(function (f, i) { if (s.dau[i] === "u") up.push(i + 1); if (s.dau[i] === "d") down.push(i + 1); });
-      if (phase !== "antworten" || id === "gesamt") {
-        z.push("Hat den Alltag getroffen: " + (s.tr ? TRT[s.tr] : "keine Angabe"));
-        z.push("Daumen hoch bei Frage: " + (up.length ? up.join(", ") : "keine"));
-        z.push("Daumen runter bei Frage: " + (down.length ? down.join(", ") : "keine"));
-        z.push("Traf den Alltag am besten: " + (s.best || "keine Angabe"));
-        z.push("Hier fehlte eine passende Antwort: " + (s.fehlt || "keine Angabe"), "");
-      }
-      if (id !== "gesamt") { p.daumen = { hoch: up, runter: down }; p.tr = s.tr; p.best = s.best; p.fehlt = s.fehlt; }
-    });
-    if (phase !== "antworten") {
-      p.weiter = S.weiter; p.vorgang = S.vorgang;
-      z.push("Diesen Bericht würde ich einer Kollegin weiterleiten: " + (S.weiter ? AN[S.weiter].buch : "keine Angabe"));
-      z.push("Dieser wichtige Vorgang kam gar nicht vor: " + (S.vorgang || "keine Angabe"));
-    }
-    p.lesbar = z.join("\n");
-    return p;
-  }
   function sendeAn(paket) {
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
@@ -1155,94 +599,317 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
       .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error("Status " + r.status); return r.json(); })
       .then(function (j) { if (!j || j.ok !== true) throw new Error("Antwort"); return true; });
   }
-  function personOk() { return DEMO || (S.person || "").trim().length >= 2; }
-  // Antworten gehen automatisch raus, sobald ein Bericht erscheint (einmal je Stand der Antworten, bei "Antworten ändern" erneut)
-  function hatFeedback(id) { var s = S[id]; return !!(s.tr || s.best || s.fehlt || Object.keys(s.dau).length); }
-  function sendeboxZeigen(id) {
-    var el = $("sendebox");
-    if (!el || id !== cur) return;
-    var st = SEND[id];
-    if (DEMO || !st) { el.innerHTML = ""; return; }
-    if (st === "ok") el.innerHTML = '<span class="sendstatus ok" role="status">Ihre Antworten sind bei uns angekommen.</span>';
-    else if (st === "laeuft") el.innerHTML = '<span class="sendstatus" role="status">Ihre Antworten werden gesendet …</span>';
-    else el.innerHTML = '<span class="sendstatus fehler" role="alert">Senden hat nicht geklappt.</span><button class="knopf knopf-blau" type="button" data-erneut="1">Erneut senden</button><span class="klein-hinweis">Rückfall: „Rückmeldung kopieren“ und uns den Text schicken.</span>';
-  }
-  function autoSenden(id, erzwingen) {
-    if (DEMO || !personOk() || !S[id].fertig) return;
-    var p = bauePaket(id, erzwingen && hatFeedback(id) ? "rueckmeldung" : "antworten");
-    var h = JSON.stringify([p.einstieg, p.antworten]);
-    if (!erzwingen && S.sent[id] === h) { SEND[id] = "ok"; sendeboxZeigen(id); return; }
-    SEND[id] = "laeuft"; sendeboxZeigen(id);
-    sendeAn(p).then(function () { S.sent[id] = h; speichern(); SEND[id] = "ok"; sendeboxZeigen(id); }, function () { SEND[id] = "fehler"; sendeboxZeigen(id); });
-  }
-  var FEHLERTEXT = "Das Senden hat nicht geklappt. Bitte tippen Sie auf „Rückmeldung kopieren“ und schicken Sie uns den Text.";
-  function sendeKnopf(knopf) {
-    var art0 = knopf.getAttribute("data-senden"), art = art0 === "test" ? "test-" + cur : art0;
-    if (DEMO) { STATUS[art] = ["ok", "Demo-Modus: es wird nichts gesendet."]; statusZeigen(art); return; }
-    if (!personOk()) { STATUS[art] = ["fehler", "Bitte tragen Sie auf der Startseite zuerst Ihren Vornamen oder Ihre Rolle ein."]; statusZeigen(art); return; }
-    var p = art0 === "abschluss" ? bauePaket("gesamt", "abschluss") : bauePaket(cur, "rueckmeldung");
-    knopf.disabled = true;
-    STATUS[art] = ["", "Wird gesendet …"]; statusZeigen(art);
-    sendeAn(p).then(function () {
-      STATUS[art] = ["ok", "Danke, angekommen."];
-    }, function () {
-      STATUS[art] = ["fehler", FEHLERTEXT];
-    }).then(function () { knopf.disabled = false; statusZeigen(art); });
-  }
-  function statusLoeschen(art) { delete STATUS[art]; var el = $("status-" + art); if (el) { el.className = "sendstatus"; el.textContent = ""; } }
-  function statusHtml(art0) {
-    var art = art0 === "test" ? "test-" + cur : art0, st = STATUS[art];
-    return '<p class="sendstatus ' + (st ? st[0] : "") + '" id="status-' + art + '" role="status" aria-live="polite">' + (st ? esc(st[1]) : "") + '</p>';
-  }
-  function statusZeigen(art) {
-    var el = $("status-" + art), st = STATUS[art];
-    if (el && st) { el.className = "sendstatus " + st[0]; el.textContent = st[1]; }
-  }
 
-  /* ---------- Mail ---------- */
+  var VERSION = "bogen-1";
+  var SPEICHER = "ecomno-ki-check-pflege-bogen-v2";
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get("demo") === "1";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nf(x, d) { return x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function halb(x) { return nf(x, x % 1 ? 1 : 0); }
+  function neueSid() { var a = new Uint8Array(9); (window.crypto || window.msCrypto).getRandomValues(a); return "s" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function reduziert() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
-  function mailText(kurz) {
-    var z = ["Guten Tag,", "", "Person/Rolle: " + (S.person || "keine Angabe"), "", "hier meine Rückmeldung zu den drei Ansätzen des KI-Checks. Genannt sind nur Fragennummern und meine eigenen Worte, keine Patientendaten.", ""];
-    var TR = { ja: "Ja", teil: "Teilweise", nein: "Nein" };
-    IDS.forEach(function (id) {
-      var s = S[id], up = [], down = [];
-      AN[id].fragen.forEach(function (f, i) {
-        if (s.dau[i] === "u") up.push(i + 1);
-        if (s.dau[i] === "d") down.push(i + 1);
-      });
-      z.push(AN[id].buch + (s.fertig ? "" : " (nicht gemacht)"));
-      if (s.fertig || up.length || down.length || s.tr) {
-        z.push("Hat den Alltag getroffen: " + (s.tr ? TR[s.tr] : "keine Angabe"));
-        z.push("Daumen hoch bei Frage: " + (up.length ? up.join(", ") : "keine"));
-        z.push("Daumen runter bei Frage: " + (down.length ? down.join(", ") : "keine"));
-        z.push("Diese Frage traf meinen Alltag am besten: " + (s.best || "keine Angabe"));
-        z.push("Hier fehlte eine passende Antwort: " + (s.fehlt || "keine Angabe"));
+  var TEILE = [null, "Ihr Dienst", "Ihr Alltag", "Ihr Schwerpunkt", "Ihre Werkzeuge", "Blick nach vorn"];
+
+  /* ---------- Fragen ---------- */
+  function O(l) { return l.map(function (x) { return { id: x[0], t: x[1] }; }); }
+  function szene(id, kurz, frage, a, b, c, extra) {
+    var q = { id: id, teil: 2, typ: "szene", kurz: kurz, frage: frage, antw: [a, b, c] };
+    for (var k in (extra || {})) q[k] = extra[k];
+    return q;
+  }
+  function hatWert(id, v) { var a = A[id]; return Array.isArray(a) && a.indexOf(v) >= 0; }
+  function sgb5() { return A.leistungen === "w" || hatWert("leistungen", "sgb5"); }
+  function haushalt() { return A.leistungen === "w" || hatWert("leistungen", "hauswirtschaft"); }
+  function mitSoftware() { var s = A.software; return typeof s === "string" && s !== "keine" && s !== "w"; }
+  function mitAblauf() { var s = A.schwerpunkt; return typeof s === "string" && s !== "keinen" && s !== "w"; }
+
+  var SOFT = [["medifox", "MEDIFOX DAN"], ["snap", ".snap"], ["vivendi", "Vivendi"], ["myneva", "myneva"], ["opta", "opta data"], ["dmrz", "DMRZ"], ["andere", "Eine andere"], ["keine", "Keine"]];
+  var KI_ZEILEN = {
+    medifox: [["ki_tour", "KI-Tourenplanung"]],
+    snap: [["ki_assist", ".snap Assist (Tourenvorschläge und Umplanung)"], ["ki_speech", ".snap speech (KI-Spracheingabe)"], ["ki_sis", "SIS mit KI"]],
+    vivendi: [["ki_viva", "VIVA (KI-Assistent für Sprache und Tourenhilfe)"]],
+    myneva: [["ki_sprache", "KI-Spracheingabe"]],
+    dmrz: [["ki_texterkennung", "Texterkennung für Verordnungen"]],
+    standard: [["ki_planung", "Planung"], ["ki_sprachassistenz", "Sprachassistenz"], ["ki_doku", "Dokumentationsvorschläge"]]
+  };
+  function kiZeilen() {
+    var l = KI_ZEILEN[A.software] || KI_ZEILEN.standard;
+    return l.concat([["ki_weitere", "Weitere KI-Funktionen"]]).map(function (x) { return { id: x[0], t: x[1] }; });
+  }
+  function softName() { var n = ""; SOFT.forEach(function (s) { if (s[0] === A.software) n = s[1]; }); return n; }
+
+  function ab(id, name, bsp) { return { id: id, name: name, bsp: bsp, einheit: " Std.", min: 0, max: 40 }; }
+  var R2 = [
+    [ab("a_rueckfragen", "Allgemeine Rückfragen von Klienten und Angehörigen", "Eine Tochter fragt, wann die Pflegekraft kommt, oder warum die Rechnung höher ist."),
+     ab("a_neuanfragen", "Neuanfragen bis zur Aufnahmeentscheidung", "Eine Familie fragt nach einem Platz. Sie klären Gebiet, Leistung und Termin und entscheiden.")],
+    [ab("a_ausfall", "Kurzfristige Ausfälle am Einsatztag", "Krankmeldung um fünf Uhr, Ersatz anfragen, Besuche neu verteilen."),
+     ab("a_nachweise", "Fehlende Nachweise bis zum Rechnungsversand", "Unterschriften und Einträge nachfordern, bis die Rechnung raus kann.")],
+    [ab("a_verordnung", "Verordnungen und Genehmigungen", "Folgeverordnung bei der Praxis anfordern, bei der Kasse nach der Genehmigung fragen."),
+     ab("a_kuerzungen", "Kürzungen und offene Zahlungen nach dem Versand", "Die Kasse kürzt eine Position, Sie klären und korrigieren.")],
+    [ab("a_post", "Eingangspost bis zur Zuordnung", "Fax, Mail, KIM, Klinikbrief lesen und der richtigen Akte zuordnen."),
+     ab("a_tourinfo", "Rückfragen von Pflegekräften unterwegs", "Anrufe wegen Änderungen, Schlüssel, Touren, Material.")]
+  ];
+
+  var QS = [
+    /* Teil 1 */
+    { id: "rolle", teil: 1, typ: "einzel", keinW: true, frage: "Aus welcher Rolle antworten Sie?",
+      opt: O([["inhaber", "Inhaber oder Geschäftsführung"], ["pdl", "Pflegedienstleitung"], ["stv", "Stellvertretung"], ["buero", "Büro oder Verwaltung"], ["abrechnung", "Abrechnung"], ["tour", "Tourenplanung"]]) },
+    { id: "leistungen", teil: 1, typ: "multi", frage: "Was bieten Sie an?", hilfe: "Mehrfach möglich. Tippen Sie alles an, was zutrifft.",
+      opt: O([["sgb11", "Pflege nach SGB XI"], ["sgb5", "Häusliche Krankenpflege nach SGB V"], ["hauswirtschaft", "Hauswirtschaft und Entlastung"], ["betreuung", "Betreuung"], ["beratung", "Beratungsbesuche"], ["intensiv", "Intensivpflege"], ["tages", "Tagespflege oder WG"]]) },
+    { id: "klienten", teil: 1, typ: "regler", frage: "Wie viele Klienten betreuen Sie?", hilfe: "Schätzen reicht.",
+      items: [{ id: "klienten", name: "Klienten", min: 20, max: 400, step: 5, einheit: "" }] },
+    { id: "buero_stellen", teil: 1, typ: "regler", frage: "Wie viele volle Stellen ergibt die Büroarbeit zusammen, mit dem Büroanteil der Leitung?", hilfe: "Zwei halbe Stellen zählen als eine Stelle. Die Leitung zählt mit dem Anteil, den sie im Büro sitzt.",
+      items: [{ id: "buero_stellen", name: "Stellen im Büro", min: 0.5, max: 30, step: 0.5, einheit: " Stellen" }] },
+    { id: "leitung_std", teil: 1, typ: "regler", frage: "Wie viele Stunden pro Woche sitzt die Leitung an Büroarbeit?", hilfe: "Stunden pro Woche am Schreibtisch statt in Führung und Pflege. Schätzen reicht.",
+      items: [{ id: "leitung_std", name: "Stunden der Leitung", min: 0, max: 40, step: 1, einheit: " Std." }] },
+    { id: "neuanfragen", teil: 1, typ: "einzel", frage: "Was passiert mit den meisten Neuanfragen?",
+      opt: O([["aufnehmen", "Wir nehmen die meisten auf"], ["warteliste", "Viele kommen auf die Warteliste"], ["absagen", "Wir müssen die meisten absagen"]]) },
+
+    /* Teil 2 */
+    szene("s_ausfall", "Krankmeldung um 5 Uhr, Tour neu besetzen", "Krankmeldung um 5 Uhr. Wie viel Aufwand ist es, die Tour neu zu besetzen?",
+      "Kaum Aufwand: eine Nachricht, die erste Zusage übernimmt", "Spürbarer Aufwand: die Leitung telefoniert und plant um", "Großer Aufwand: mehrere telefonieren und planen den halben Vormittag um",
+      { hilfe: "Denken Sie bei den Fragen an die letzten vier Wochen." }),
+    szene("s_anfrage", "Neuanfrage und klare Antwort", "Eine Familie fragt nach einem Platz. Wie viel Aufwand ist es, bis sie eine klare Antwort hat?",
+      "Kaum Aufwand: Gebiet, freie Zeit und Leistung sind auf einen Blick klar", "Spürbarer Aufwand: mehrere Rückrufe und Nachfragen bei der Tourenplanung", "Großer Aufwand: die Anfrage wandert tagelang zwischen Büro und Leitung"),
+    szene("s_nachweise", "Fehlende Nachweise vor dem Versand", "Zwei Tage vor dem Abrechnungsversand fehlen Nachweise und Unterschriften. Wie viel Aufwand ist das?",
+      "Kaum Aufwand: eine Liste zeigt, was fehlt, eine Erinnerung reicht", "Spürbarer Aufwand: das Büro sucht einen halben Tag und telefoniert hinterher", "Großer Aufwand: mehrere Tage Nachlaufen, der Versand wackelt"),
+    szene("s_verordnung", "Fehlende Folgeverordnung", "Die Folgeverordnung fehlt, die alte läuft Freitag aus. Wie viel Aufwand ist es, sie rechtzeitig zu bekommen?",
+      "Kaum Aufwand: die Praxis schickt sie nach einer Erinnerung", "Spürbarer Aufwand: mehrere Anrufe oder Faxe", "Großer Aufwand: jemand fährt in die Praxis, oder die Genehmigung hängt wochenlang", { wenn: sgb5 }),
+    szene("s_rechnung", "Zurückgewiesene oder gekürzte Rechnung", "Die Kasse weist eine Rechnung zurück oder kürzt sie. Wie viel Aufwand ist es, bis das geklärt ist?",
+      "Kaum Aufwand: Grund und Beleg sind sofort zur Hand", "Spürbarer Aufwand: ein halber Tag Suchen und Rückfragen", "Großer Aufwand: mehrere Anläufe über Wochen"),
+    szene("s_post", "Post, Fax, Mail und KIM zuordnen", "Post, Fax, Mail und KIM an einem üblichen Tag: Wie lange bindet das Zuordnen das Büro?",
+      "Etwa zehn Minuten", "Rund eine Stunde", "Einen halben Arbeitstag"),
+    szene("s_termin", "Verschobener Besuch", "Ein Besuch verschiebt sich um eine Stunde. Wie viel Aufwand ist es, alle zu informieren?",
+      "Kaum Aufwand: Zeit ändern, die Nachricht geht von selbst raus", "Spürbarer Aufwand: das Büro ruft Klient, Angehörige und Pflegekraft einzeln an", "Großer Aufwand: dazu kommen den Vormittag über Rückfragen"),
+    { id: "k_telefonieren", teil: 2, typ: "regler", frage: "Wie viele Stunden pro Woche gehen in Ihrem Büro für Hinterhertelefonieren, Umplanen und Nachfragen drauf?", hilfe: "Alle Personen im Büro zusammen, die Leitung eingerechnet. Schätzen reicht.",
+      items: [{ id: "k_telefonieren", name: "Stunden pro Woche", min: 0, max: 80, step: 1, einheit: " Std." }] },
+    szene("s_angehoerige", "Anrufe von Angehörigen", "Angehörige rufen an und fragen nach einem Termin oder einer Rechnung. Wie viel Aufwand ist die Antwort?",
+      "Kaum Aufwand: die Antwort steht auf einen Blick bereit", "Spürbarer Aufwand: das Büro sucht nach und ruft zurück", "Großer Aufwand: mehrere Rückrufe, bis die Antwort stimmt"),
+    szene("s_krankenhaus", "Rückkehr aus dem Krankenhaus", "Ein Klient kommt morgen aus dem Krankenhaus. Wie viel Aufwand ist es, bis Medikamente, Verordnungen und Hilfsmittel geklärt sind?",
+      "Kaum Aufwand: die Klinik schickt alles, wir gleichen nur ab", "Spürbarer Aufwand: das Büro telefoniert Klinik, Hausarzt und Apotheke ab", "Großer Aufwand: es zieht sich über Tage, der erste Besuch läuft mit Lücken"),
+    szene("s_tourinfo", "Fehlende Information unterwegs", "Einer Pflegekraft fehlt unterwegs eine Information, etwa zum Schlüssel. Wie viel Aufwand entsteht im Büro?",
+      "Kaum Aufwand: sie findet es in der App", "Spürbarer Aufwand: ein Anruf, jemand sucht nach", "Großer Aufwand: mehrere Rückrufe, die Tour verschiebt sich"),
+    szene("s_hauswirtschaft", "Pause in der Hauswirtschaft", "Ein Haushalt pausiert ab morgen. Wie viel Aufwand ist es, Plan und Abrechnung anzupassen?",
+      "Kaum Aufwand: eine Meldung ändert Plan und Abrechnung zugleich", "Spürbarer Aufwand: Plan und Abrechnung werden getrennt nachgetragen", "Großer Aufwand: die Pause fällt erst bei der Rechnung auf und wird korrigiert", { wenn: haushalt }),
+    szene("s_pruefung", "Prüfung des Medizinischen Dienstes", "Der Medizinische Dienst kündigt eine Prüfung an. Was bindet die Vorbereitung?",
+      "Wir sehen die vorhandenen Unterlagen kurz durch", "Eine Person sucht einen halben Tag zusammen", "Andere Büroaufgaben bleiben bis zur Prüfung liegen"),
+    szene("s_vertretung", "Vertretung der Abrechnungskraft", "Die Abrechnungskraft hat Urlaub. Was kann die Vertretung erledigen?",
+      "Sie führt den Monatslauf mit Anleitung durch", "Sie bereitet vor, der Versand wartet auf die Rückkehr", "Der ganze Monatslauf wartet"),
+    szene("s_morgen", "Morgenüberblick der Leitung", "Wie bekommt die Leitung morgens den Überblick über offene Punkte?",
+      "Eine fertige Liste zeigt alles auf einen Blick", "Die Leitung sammelt es aus Software, Mails und Zetteln zusammen", "Einen Überblick gibt es nicht, Vorgänge fallen erst beim Nachfragen auf"),
+    { id: "a_1", teil: 2, typ: "r2", frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?", hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Durchschnitt der letzten vier Wochen, schätzen reicht.", items: R2[0] },
+    { id: "a_2", teil: 2, typ: "r2", frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?", hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Durchschnitt der letzten vier Wochen, schätzen reicht.", items: R2[1] },
+    { id: "a_3", teil: 2, typ: "r2", frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?", hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Durchschnitt der letzten vier Wochen, schätzen reicht.", items: R2[2] },
+    { id: "a_4", teil: 2, typ: "r2", frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?", hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Durchschnitt der letzten vier Wochen, schätzen reicht.", items: R2[3] },
+
+    /* Teil 3 */
+    { id: "schwerpunkt", teil: 3, typ: "einzel", kompakt: true, frage: "Welchen Ablauf würden Sie als ersten abgeben?", opt: function () {
+        var l = [];
+        QS.forEach(function (q) { if (q.typ === "szene" && (!q.wenn || q.wenn())) l.push({ id: q.id, t: q.kurz }); });
+        l.push({ id: "keinen", t: "Zurzeit keinen" });
+        return l;
+      } },
+    { id: "sp_zeit", teil: 3, typ: "einzel", wenn: mitAblauf, frage: "Was kostet dabei die meiste Zeit?", ablauf: true,
+      opt: O([["suchen", "Suchen"], ["doppelt", "Doppelt eingeben"], ["erinnern", "Erinnern und hinterhertelefonieren"], ["umplanen", "Umplanen"], ["abwaegen", "Fachlich abwägen"]]) },
+    { id: "sp_stand", teil: 3, typ: "einzel", wenn: mitAblauf, frage: "Wo steht der aktuelle Stand?", ablauf: true,
+      opt: O([["software", "In der Pflegesoftware"], ["excel", "In Excel oder verteilten Dateien"], ["papier", "Auf Papier"], ["kopf", "Nur im Kopf oder im Gespräch"]]) },
+    { id: "sp_entscheidet", teil: 3, typ: "einzel", wenn: mitAblauf, frage: "Wer entscheidet dort im Zweifel?", ablauf: true,
+      opt: O([["buero", "Büro"], ["tour", "Tourenplanung"], ["abrechnung", "Abrechnung"], ["pfk", "Pflegefachkraft"], ["leitung", "Leitung"], ["ungeklaert", "Ungeklärt"]]) },
+    { id: "sp_freigabe", teil: 3, typ: "multi", wenn: mitAblauf, ablauf: true, frage: "Was dürfte ein digitaler Mitarbeiter dort tun, ohne dass vorher jemand freigibt?", hilfe: "Mehrfach möglich.",
+      opt: O([["eingaenge", "Eingänge lesen und vorsortieren"], ["erinnern", "An fehlende Nachweise erinnern"], ["nachfassen", "Bei Praxen nachfassen"], ["ersatz", "Ersatzanfragen verschicken"], ["angehoerige", "Angehörige über Änderungen informieren"], ["bestaetigen", "Anfragen mit erster Antwort bestätigen"]]),
+      keine: "Nichts, alles nur als Vorschlag" },
+
+    /* Teil 4 */
+    { id: "software", teil: 4, typ: "einzel", kompakt: true, frage: "Mit welcher Pflegesoftware arbeiten Sie?", opt: O(SOFT) },
+    { id: "sw_funktionen", teil: 4, typ: "matrix", wenn: mitSoftware, frage: "Wie nutzen Sie diese Funktionen?", hilfe: function () { return "Gemeint ist Ihre Pflegesoftware: " + softName() + "."; },
+      zeilen: O([["f_handy", "Leistungen am Handy erfassen"], ["f_unterschrift", "Unterschrift am Gerät"], ["f_tour", "Tourenvorschlag"], ["f_app", "App für Mitarbeitende"], ["f_portal", "Portal für Angehörige"], ["f_verordnung", "Verordnungsfristen"], ["f_offen", "Offene Posten"], ["f_lohn", "Übergabe an Lohn oder Buchhaltung"]]) },
+    { id: "sw_ki", teil: 4, typ: "matrix", wenn: mitSoftware, frage: "Wie nutzen Sie die KI-Funktionen Ihres Anbieters?", hilfe: function () { return "Gemeint ist Ihre Pflegesoftware: " + softName() + "."; }, zeilen: kiZeilen },
+    { id: "abrechnung_wer", teil: 4, typ: "einzel", frage: "Wer rechnet mit den Kassen ab?", opt: O([["selbst", "Wir selbst"], ["zentrum", "Ein Abrechnungszentrum"], ["beides", "Beides"]]) },
+    { id: "anfragewege", teil: 4, typ: "multi", max: 2, frage: "Über welche zwei Wege kommen die meisten Anfragen?", hilfe: "Bis zu zwei.",
+      opt: O([["telefon", "Telefon"], ["ab", "Anrufbeantworter"], ["email", "E-Mail"], ["formular", "Formular"], ["whatsapp", "WhatsApp"], ["fax", "Fax"], ["persoenlich", "Persönlich"]]) },
+    { id: "erreichen", teil: 4, typ: "multi", frage: "Wie erreichen Sie Pflegekräfte kurzfristig?", hilfe: "Mehrfach möglich.",
+      opt: O([["anruf", "Anruf"], ["wa_privat", "Private WhatsApp-Gruppe"], ["messenger", "Dienstlicher Messenger"], ["app", "App der Software"], ["sms", "SMS"]]) },
+    { id: "mail", teil: 4, typ: "einzel", frage: "Worüber laufen Ihre E-Mails?",
+      opt: O([["m365", "Microsoft 365"], ["google", "Google"], ["telekom", "Telekom, GMX oder IONOS"], ["it", "Regelt der IT-Dienstleister"]]) },
+    { id: "austausch", teil: 4, typ: "multi", frage: "Wie tauschen Sie sich mit Praxen und Kliniken aus?", hilfe: "Mehrfach möglich.",
+      opt: O([["kim", "KIM"], ["fax", "Fax"], ["telefon", "Telefon"], ["post", "Post"], ["portal", "Portal"]]) },
+    { id: "papier", teil: 4, typ: "multi", frage: "Was läuft noch über Papier, Fax oder Zettel?", hilfe: "Mehrfach möglich. Tippen Sie alles an, was zutrifft.",
+      opt: O([["p_nachweis", "Leistungsnachweise auf Papier"], ["p_fax", "Verordnungen und Anfragen per Fax"], ["p_plan", "Dienstplan auf Zettel oder in Excel"], ["p_post", "Post wird ausgedruckt und abgeheftet"], ["p_notiz", "Anfragen landen auf Notizzetteln"], ["p_excel", "Rückläufer und offene Posten in Excel"]]), keine: "Nichts davon" },
+    { id: "it", teil: 4, typ: "einzel", frage: "Wer kümmert sich um Ihre IT?",
+      opt: O([["dienstleister", "IT-Dienstleister"], ["nebenbei", "Jemand im Haus nebenbei"], ["hersteller", "Der Softwarehersteller"], ["niemand", "Niemand fest"]]) },
+
+    /* Teil 5 */
+    { id: "ki_werkzeuge", teil: 5, typ: "multi", frage: "Welche KI-Werkzeuge nutzen Sie oder Ihr Team?", hilfe: "Mehrfach möglich.",
+      opt: O([["chatgpt", "ChatGPT"], ["copilot", "Copilot"], ["gemini", "Gemini"], ["sw_ki", "KI der Pflegesoftware"], ["telefon_ki", "KI-Telefonassistent"]]), keine: "Nichts davon" },
+    { id: "ki_regel", teil: 5, typ: "einzel", frage: "Eine Bürokraft lässt einen Brief an die Kasse von ChatGPT schreiben. Wie ist das geregelt?",
+      opt: O([["regel", "Freigegebenes Werkzeug und klare Regel"], ["ohne", "Passiert, ohne Regel"], ["untersagt", "Ausdrücklich untersagt"]]) },
+    { id: "ki_bedingungen", teil: 5, typ: "multi", max: 3, frage: "Was müsste erfüllt sein, damit Sie einen digitalen Mitarbeiter testen?", hilfe: "Bis zu drei.",
+      opt: O([["daten_de", "Daten bleiben in Deutschland"], ["mensch", "Ein Mensch gibt frei, was rausgeht"], ["software", "Passt zu unserer Software"], ["dsb", "Datenschutzbeauftragter stimmt zu"], ["anderer", "Ein anderer Dienst nutzt es schon"], ["team", "Team zieht mit"], ["foerderung", "Förderung"]]) },
+    { id: "foerderung", teil: 5, typ: "einzel", frage: "Haben Sie die Förderung für Digitalisierung (bis 12.000 €) schon genutzt?",
+      opt: O([["ja", "Ja, ausgeschöpft"], ["teil", "Zum Teil"], ["nein", "Noch nicht"]]) },
+    { id: "wechsel", teil: 5, typ: "einzel", frage: "Steht ein Wechsel der Pflegesoftware an?",
+      opt: O([["nein", "Nein"], ["denken", "Wir denken darüber nach"], ["ja", "Ja, in den nächsten zwölf Monaten"]]) },
+    { id: "entscheidet_neu", teil: 5, typ: "einzel", frage: "Wer entscheidet über neue Werkzeuge?",
+      opt: O([["inhaber", "Inhaber"], ["gf", "Geschäftsführung"], ["traeger", "Träger oder Zentrale"], ["gemeinsam", "Gemeinsam mit Leitung"]]) },
+    { id: "luft", teil: 5, typ: "multi", frage: "Zehn Stunden mehr Luft im Büro: Was hätte Vorrang?", hilfe: "Mehrfach möglich.",
+      opt: O([["c_pers", "Personalgespräche"], ["c_einarb", "Einarbeitung"], ["c_qual", "Qualität und Pflegevisiten"], ["c_neu", "Neue Klienten"], ["c_koop", "Kooperationen"], ["c_feier", "Feierabend"]]) }
+  ];
+  var KURZ = ["rolle", "klienten", "buero_stellen", "s_ausfall", "s_nachweise", "s_post", "s_termin", "k_telefonieren", "schwerpunkt", "software", "ki_werkzeuge"];
+  var MITTEL = KURZ.concat(["leistungen", "leitung_std", "s_anfrage", "s_verordnung", "s_angehoerige", "s_tourinfo", "s_morgen", "sw_funktionen", "abrechnung_wer", "anfragewege", "ki_bedingungen"]);
+  var LAENGEN = {
+    kurz: { name: "Kurz", min: "3", fragen: "11 Fragen", text: "Die wichtigsten Punkte zu Ihrem Büroalltag und Ihrer Software.", ids: KURZ },
+    mittel: { name: "Mittel", min: "6", fragen: "22 Fragen", text: "Dazu mehr Alltagssituationen und Ihre Werkzeuge im Detail.", ids: MITTEL },
+    lang: { name: "Ausführlich", min: "12", fragen: "Alle Fragen", text: "Das ganze Bild: jede Situation, jede Funktion, alle fünf Teile." }
+  };
+  var LAENGE = "lang";
+  function inVar(q) { return LAENGE === "lang" ? q.id !== "k_telefonieren" : LAENGEN[LAENGE].ids.indexOf(q.id) >= 0; }
+  var Q = {};
+  QS.forEach(function (q) { Q[q.id] = q; });
+
+  var MX = O([["im_alltag", "Im Alltag"], ["kaum", "Vorhanden, kaum genutzt"], ["nein", "Haben wir nicht"]]);
+  function optionen(q) { return typeof q.opt === "function" ? q.opt() : q.opt; }
+  function zeilen(q) { return typeof q.zeilen === "function" ? q.zeilen() : q.zeilen; }
+  function hilfeText(q) { return typeof q.hilfe === "function" ? q.hilfe() : (q.hilfe || ""); }
+
+  /* ---------- Stand ---------- */
+  var R, S, A;
+  var cur = null;
+  var sperre = false;
+  var SEND = {};
+  var kette = Promise.resolve();
+  function leerV() { return { A: {}, pos: null, done: {}, sent: {}, fertig: false }; }
+  function waehle(l) { LAENGE = l; if (!R.V[l]) R.V[l] = leerV(); S = R.V[l]; A = S.A; }
+  function mit(l, fn) {
+    var s0 = S, a0 = A, l0 = LAENGE;
+    LAENGE = l; S = R.V[l]; A = S.A;
+    try { return fn(); } finally { LAENGE = l0; S = s0; A = a0; }
+  }
+  function leer() { R = { v: 2, sid: neueSid(), V: {} }; waehle("lang"); }
+  function speichern() {
+    if (DEMO) return;
+    try { localStorage.setItem(SPEICHER, JSON.stringify(R)); } catch (e) { /* kein Speicher, kein Problem */ }
+  }
+  function laden() {
+    try {
+      var t = localStorage.getItem(SPEICHER);
+      if (!t) return null;
+      var o = JSON.parse(t);
+      if (o && o.v === 2 && typeof o.sid === "string" && o.V && typeof o.V === "object" && !Array.isArray(o.V)) {
+        var ok = true;
+        Object.keys(o.V).forEach(function (l) {
+          var v = o.V[l];
+          if (!LAENGEN[l] || !v || !v.A || typeof v.A !== "object" || Array.isArray(v.A)) { ok = false; return; }
+          v.done = v.done || {}; v.sent = v.sent || {}; v.fertig = !!v.fertig;
+          v.pos = (typeof v.pos === "string" && Q[v.pos]) ? v.pos : null;
+        });
+        if (ok) return o;
       }
-      z.push("");
-    });
-    z.push("Diesen Bericht würde ich einer Kollegin weiterleiten: " + (S.weiter ? AN[S.weiter].buch : "keine Angabe"));
-    z.push("Dieser wichtige Vorgang kam gar nicht vor: " + (S.vorgang || "keine Angabe"));
-    z.push("", "Viele Grüße");
-    var t = z.join("\n");
-    if (kurz && t.length > 1800) {
-      var cut = t.lastIndexOf("\n", 1700);
-      t = t.slice(0, cut > 0 ? cut : 1700) + "\n\n[Gekürzt. Bitte im Test auf „Rückmeldung kopieren“ tippen und den vollständigen Text hier einfügen.]";
-    }
+    } catch (e) { /* ignorieren */ }
+    return null;
+  }
+  function loeschen() { try { localStorage.removeItem(SPEICHER); } catch (e) { /* ignorieren */ } }
+
+  function sichtbar() { return QS.filter(function (q) { return inVar(q) && (!q.wenn || q.wenn()); }); }
+  function teile() { var v = sichtbar(); return [1, 2, 3, 4, 5].filter(function (t) { return v.some(function (q) { return q.teil === t; }); }); }
+  function hatAntworten() { return Object.keys(R.V).some(function (l) { return Object.keys(R.V[l].A).length > 0; }); }
+
+  /* ---------- Klartext und Paket ---------- */
+  function optText(q, id) {
+    var t = id;
+    (optionen(q) || []).forEach(function (o) { if (o.id === id) t = o.t; });
+    if (id === "nichts") t = q.keine || "Nichts davon";
     return t;
   }
-  function mailHref() {
-    return "mailto:ts@curaflow.de?subject=" + encodeURIComponent("Rückmeldung KI-Check Pflegedienst, drei Ansätze") + "&body=" + encodeURIComponent(mailText(true));
+  function wertText(v, q, einheit) {
+    if (v === "w") return "Weiß ich nicht";
+    if (v === "n") return "Kommt bei uns nicht vor";
+    if (v === null) return "nicht gesetzt";
+    if (typeof v === "number") return halb(v) + (einheit || "");
+    return String(v);
   }
-  function kopierText() {
-    var teile = IDS.filter(function (x) { return S[x].fertig; }).map(function (x) { return bauePaket(x, "antworten").lesbar; });
-    return (teile.length ? teile.join("\n\n----\n\n") + "\n\n====\n\n" : "") + mailText(false);
+  function zeilenText(q) {
+    var out = [], v = A[q.id], q2;
+    if (q.typ === "r2" || q.typ === "regler") {
+      q.items.forEach(function (it) { if (A[it.id] !== undefined) out.push(it.name + ": " + (A[it.id] === "w" ? "Kann ich nicht schätzen" : wertText(A[it.id], q, it.einheit))); });
+      return out;
+    }
+    if (v === undefined) return out;
+    if (v === "w" || v === "n") { out.push(q.frage + ": " + wertText(v, q)); return out; }
+    if (q.typ === "szene") out.push(q.frage + ": " + q.antw[v]);
+    else if (q.typ === "einzel") out.push(q.frage + ": " + optText(q, v));
+    else if (q.typ === "multi") out.push(q.frage + ": " + (v.length ? v.map(function (id) { return optText(q, id); }).join("; ") : "keine Angabe"));
+    else if (q.typ === "matrix") {
+      zeilen(q).forEach(function (z) {
+        var x = v[z.id];
+        out.push(q.frage + " (" + z.t + "): " + (x === undefined || x === null ? "keine Angabe" : x === "w" ? "Weiß ich nicht" : (MX.filter(function (m) { return m.id === x; })[0] || { t: x }).t));
+      });
+    }
+    return out;
+  }
+  function lesbarAlle() {
+    var l = [];
+    sichtbar().forEach(function (q) { zeilenText(q).forEach(function (z) { l.push(z); }); });
+    return l;
+  }
+  function person() {
+    var t = "";
+    (Q.rolle.opt).forEach(function (o) { if (o.id === A.rolle) t = o.t; });
+    return t.length >= 2 ? t : "unbekannt";
+  }
+  function paket(n) {
+    var ant = {};
+    QS.forEach(function (q) {
+      if (q.teil !== n || !inVar(q) || (q.wenn && !q.wenn())) return;
+      if (q.typ === "r2" || q.typ === "regler") q.items.forEach(function (it) { if (A[it.id] !== undefined) ant[it.id] = A[it.id]; });
+      else if (A[q.id] !== undefined) ant[q.id] = A[q.id];
+    });
+    var tl = teile();
+    return { sid: R.sid, person: person(), ansatz: "bogen", phase: "teil" + n, version: VERSION, laenge: LAENGE, fertig: !!(S.fertig && tl[tl.length - 1] === n), einstieg: null, antworten: ant, lesbar: lesbarAlle().join("\n").slice(0, 12000) };
+  }
+  function hash(n) { var p = paket(n); return JSON.stringify([p.person, p.antworten]); }
+
+  /* ---------- Senden: nach jedem Teil, Offenes wird nachgeholt ---------- */
+  function sendeOffene() {
+    if (DEMO) return;
+    Object.keys(R.V).forEach(function (l) {
+      mit(l, function () {
+        for (var n = 1; n <= 5; n++) {
+          if (S.done[n] && S.sent[n] !== hash(n) && SEND[l + n] !== "laeuft" && SEND[l + n] !== "wartet") einreihen(n);
+        }
+      });
+    });
+  }
+  function einreihen(n) {
+    var l = LAENGE, key = l + n;
+    SEND[key] = "wartet";
+    kette = kette.then(function () {
+      var pk = mit(l, function () { return { h: hash(n), p: paket(n) }; });
+      SEND[key] = "laeuft"; statusZeigen();
+      return sendeAn(pk.p).then(function () { R.V[l].sent[n] = pk.h; speichern(); SEND[key] = "ok"; }, function () { SEND[key] = "fehler"; }).then(statusZeigen);
+    });
+  }
+  function statusZeigen() {
+    var el = $("sendebox");
+    if (!el || $("danke").hidden) return;
+    if (DEMO) { el.innerHTML = ""; return; }
+    var laeuft = false, fehler = false, offen = false;
+    for (var n = 1; n <= 5; n++) {
+      if (!S.done[n]) continue;
+      var st = SEND[LAENGE + n];
+      if (st === "laeuft" || st === "wartet") laeuft = true;
+      else if (st === "fehler") fehler = true;
+      else if (S.sent[n] !== hash(n)) offen = true;
+    }
+    if (fehler) el.innerHTML = '<span class="sendstatus fehler" role="alert">Senden hat nicht geklappt.</span><button class="knopf knopf-blau" type="button" data-erneut="1">Erneut senden</button><span class="klein-hinweis">Rückfall: „Rückmeldung kopieren“ und uns den Text schicken.</span><button class="knopf knopf-hell" type="button" data-kopieren>Rückmeldung kopieren</button>';
+    else if (laeuft || offen) el.innerHTML = '<span class="sendstatus" role="status">Ihre Antworten werden gesendet …</span>';
+    else el.innerHTML = '<span class="sendstatus ok" role="status">Ihre Antworten sind bei uns angekommen.</span>';
   }
   function kopieren(knopf) {
-    var t = kopierText();
+    var t = lesbarAlle().join("\n");
     var fertig = function () { knopf.textContent = "Kopiert"; setTimeout(function () { knopf.textContent = "Rückmeldung kopieren"; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(fertig, function () { alt(); });
-    } else alt();
     function alt() {
       var ta = document.createElement("textarea");
       ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -1250,595 +917,292 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
       try { document.execCommand("copy"); fertig(); } catch (e) { knopf.textContent = "Kopieren nicht möglich"; }
       document.body.removeChild(ta);
     }
-  }
-  function mailNeu() {
-    var l = document.querySelectorAll("a[data-mail]");
-    for (var i = 0; i < l.length; i++) l[i].href = mailHref();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fertig, function () { alt(); });
+    else alt();
   }
 
-  /* ---------- Startseite ---------- */
+  /* ---------- Zeichnen ---------- */
+  function zeigen(id) {
+    ["start", "check", "danke"].forEach(function (x) { $(x).hidden = x !== id; });
+    document.body.setAttribute("data-ansicht", id);
+    try { window.dispatchEvent(new Event("resize")); } catch (e) { /* ignorieren */ }
+  }
+  var PFEIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var PFEIL_ZURUECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 
-  function einstiegHtml() {
-    var e = E(), h = '<span class="tag">Schritt 1</span>';
-    if (S.e.fertig) {
-      h += '<p class="stand-zeile">' + nf(e.klienten, 0) + ' Klienten · ' + halb(e.buero) + ' Personen im Büro · ' + (e.sw ? esc(SOFTNAME[e.sw]) : "Software offen") + ' · ' + nf(e.satz, 0) + ' € Stundensatz · Leitung ' + nf(e.leitung, 0) + ' Std. pro Woche am Schreibtisch</p>';
-      h += '<p>Diese Angaben gelten für alle drei Checks.</p><div><button class="textknopf" type="button" data-einstieg="1">Angaben ändern</button></div>';
-    } else {
-      h += '<h3>Ihr Dienst in drei kurzen Bildschirmen</h3><p>Klienten, Büro, Software, Stundensatz und die Büroarbeit der Leitung. Einmal ausfüllen, gilt für alle drei Checks. Etwa eine Minute, nur schieben und tippen.</p>';
-      h += '<div><button class="knopf knopf-blau gross" type="button" data-einstieg="1">Einstieg starten</button></div>';
+  function skalaMarken(mn, mx) {
+    var st = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500], out = [];
+    for (var k = 0; k < st.length; k++) {
+      out = [];
+      for (var t = Math.ceil((mn + 0.4 * st[k]) / st[k]) * st[k]; t < mx - 0.4 * st[k]; t += st[k]) out.push(t);
+      if (out.length <= 3) break;
+    }
+    return out;
+  }
+  function reglerHtml(it, sub, v) {
+    var gesetzt = typeof v === "number", kann = v === "w";
+    var skala = "";
+    [it.min].concat(skalaMarken(it.min, it.max), [it.max]).forEach(function (x) {
+      skala += '<span style="left:' + ((x - it.min) / (it.max - it.min) * 100).toFixed(2) + '%">' + halb(x) + it.einheit + '</span>';
+    });
+    var p = gesetzt ? ((v - it.min) / (it.max - it.min)).toFixed(4) : "0";
+    return '<div class="feld"><div class="regler-block"><span>' + esc(it.name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+      '<b id="w-' + it.id + '" class="' + (gesetzt ? "" : "leer") + '">' + (gesetzt ? halb(v) + it.einheit : kann ? "Kann ich nicht schätzen" : "noch nicht gesetzt") + '</b>' +
+      '<input class="regler' + (gesetzt ? "" : " leer") + '" type="range" data-r="' + it.id + '" data-einheit="' + it.einheit + '" min="' + it.min + '" max="' + it.max + '" step="' + (it.step || 1) + '" value="' + (gesetzt ? v : it.min) + '" style="--p:' + p + '" aria-label="' + esc(it.name) + '">' +
+      '<div class="regler-skala" aria-hidden="true">' + skala + '</div></div>' +
+      '<button type="button" class="textlink" data-kann="' + it.id + '" aria-pressed="' + kann + '">Kann ich nicht schätzen</button></div>';
+  }
+  function navZeile(weiter) {
+    return '<div class="nav"><button type="button" class="zurueck" data-zurueck>' + PFEIL_ZURUECK + 'Zurück</button>' + (weiter ? '<button type="button" class="knopf knopf-blau gross pfeil" data-weiter-btn>' + esc(weiter) + '</button>' : '') + '</div>';
+  }
+  function letzte(q) { var v = sichtbar(); return v[v.length - 1] === q; }
+
+  function frageHtml(q) {
+    var v = A[q.id], h = "", hilfe = hilfeText(q);
+    h += '<h2 id="frage-titel" tabindex="-1">' + esc(q.frage) + '</h2>';
+    if (q.ablauf && mitAblauf()) { var nm = ""; QS.forEach(function (x) { if (x.id === A.schwerpunkt) nm = x.kurz; }); hilfe = "Ihr Ablauf: " + nm + (hilfe ? ". " + hilfe : "") ; }
+    h += '<p class="hilfe">' + esc(hilfe) + '</p>';
+    var weiterText = letzte(q) ? "Fertig" : "Weiter";
+    var beantwortet = v !== undefined;
+    if (q.typ === "szene") {
+      h += '<div class="antw" role="group" aria-labelledby="frage-titel">';
+      q.antw.forEach(function (t, i) { h += '<button type="button" data-s="' + i + '" aria-pressed="' + (v === i) + '">' + esc(t) + '</button>'; });
+      h += '</div><div class="klein-w"><button type="button" data-sonder="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button><button type="button" data-sonder="n" aria-pressed="' + (v === "n") + '">Kommt bei uns nicht vor</button></div>';
+      h += navZeile(beantwortet ? weiterText : "");
+    } else if (q.typ === "einzel") {
+      h += '<div class="antw' + (q.kompakt ? " kompakt" : "") + '" role="radiogroup" aria-labelledby="frage-titel">';
+      optionen(q).forEach(function (o) { h += '<button type="button" role="radio" data-o="' + o.id + '" aria-pressed="' + (v === o.id) + '" aria-checked="' + (v === o.id) + '">' + esc(o.t) + '</button>'; });
+      h += '</div>';
+      if (!q.keinW) h += '<div class="klein-w"><button type="button" data-sonder="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button></div>';
+      h += navZeile(beantwortet ? weiterText : "");
+    } else if (q.typ === "multi") {
+      var sel = Array.isArray(v) ? v : [];
+      h += '<div class="eingabe"><div class="wahl" role="group" aria-labelledby="frage-titel">';
+      optionen(q).forEach(function (o) { h += '<button type="button" data-c="' + o.id + '" aria-pressed="' + (sel.indexOf(o.id) >= 0) + '">' + esc(o.t) + '</button>'; });
+      if (q.keine) h += '<button type="button" class="nichts" data-c="nichts" aria-pressed="' + (sel.indexOf("nichts") >= 0) + '">' + esc(q.keine) + '</button>';
+      h += '</div></div><div class="klein-w"><button type="button" data-sonder="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button></div>';
+      h += navZeile(weiterText);
+    } else if (q.typ === "regler" || q.typ === "r2") {
+      h += '<div class="kasten">';
+      q.items.forEach(function (it) { h += reglerHtml(it, q.typ === "r2" ? it.bsp : "", A[it.id]); });
+      h += '</div>' + navZeile(weiterText);
+    } else if (q.typ === "matrix") {
+      var m = (v && typeof v === "object") ? v : {};
+      h += '<div class="kasten">';
+      zeilen(q).forEach(function (z) {
+        h += '<div class="feld mrow"><span class="fl">' + esc(z.t) + '</span><div class="mx" role="radiogroup" aria-label="' + esc(z.t) + '">';
+        MX.forEach(function (o) { h += '<button type="button" role="radio" data-m="' + z.id + '" data-v="' + o.id + '" aria-checked="' + (m[z.id] === o.id) + '" aria-pressed="' + (m[z.id] === o.id) + '">' + esc(o.t) + '</button>'; });
+        h += '</div></div>';
+      });
+      h += '</div><div class="klein-w"><button type="button" data-sonder="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button></div>';
+      h += navZeile(weiterText);
     }
     return h;
   }
 
-  function abschlussHtml() {
-    var h = '<span class="tag">Zum Schluss</span><h3>Ihre Gesamtrückmeldung</h3>';
-    h += '<p>Welchen Bericht würden Sie einer Kollegin weiterleiten?</p><div class="chips" role="group" aria-label="Welchen Bericht würden Sie einer Kollegin weiterleiten?">';
-    IDS.forEach(function (id) {
-      h += '<button class="chip" type="button" data-weiter="' + id + '" aria-pressed="' + (S.weiter === id) + '">' + esc(AN[id].buch) + '</button>';
-    });
-    h += '</div><label class="fl">Welcher wichtige Vorgang kam gar nicht vor?<textarea data-f="vorgang" rows="3" maxlength="1000">' + esc(S.vorgang) + '</textarea></label>';
-    h += '<div class="aktionen"><button class="knopf knopf-blau gross" type="button" data-senden="abschluss">Rückmeldung senden</button><button class="knopf knopf-hell" type="button" data-kopieren>Rückmeldung kopieren</button></div>' + statusHtml("abschluss");
-    h += '<p class="klein-hinweis">Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
-    return h;
+  function frageZeichnen() {
+    var q = Q[cur], vis = sichtbar();
+    var teil = vis.filter(function (x) { return x.teil === q.teil; });
+    // Teil 3: Bis der Ablauf gewählt ist, zählt der Fortschritt die möglichen Fragen mit
+    if (q.teil === 3 && A.schwerpunkt === undefined) teil = QS.filter(function (x) { return x.teil === 3 && inVar(x); });
+    var n = teil.indexOf(q) + 1, h = "", tl = teile(), ti = tl.indexOf(q.teil) + 1;
+    $("fortschritt").style.gridTemplateColumns = "repeat(" + tl.length + ", minmax(0, 1fr))";
+    for (var i = 1; i <= tl.length; i++) h += '<i class="' + (i === ti ? "jetzt" : "") + '" style="--f:' + (i < ti ? 100 : i === ti ? Math.round(n / teil.length * 100) : 0) + '%"></i>';
+    $("fortschritt").innerHTML = h;
+    $("zaehler").textContent = "Teil " + ti + " von " + tl.length + " \u00b7 " + TEILE[q.teil];
+    $("fz").textContent = "Frage " + n + " von " + teil.length;
+    var el = $("frage");
+    el.innerHTML = frageHtml(q);
+    el.className = "frage" + (reduziert() ? "" : " rein");
+    el.querySelectorAll("input[type=range]").forEach(function (r) { if (typeof A[r.getAttribute("data-r")] === "number") r.classList.remove("leer"); });
+    var t = $("frage-titel");
+    if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
   }
 
-  function startZeichnen() {
-    $("einstieg").innerHTML = einstiegHtml();
-    var h = "";
-    IDS.forEach(function (id) {
-      var a = AN[id], s = S[id];
-      var begonnen = s.ant.some(function (x) { return x !== null; });
-      h += '<button type="button" class="kachel' + (s.fertig ? " fertig" : "") + '" data-ansatz="' + id + '">';
-      h += '<span class="buch">' + esc(a.buch) + '</span><h3>' + esc(a.titel) + '</h3><p>' + esc(a.kachel) + '</p>';
-      if (s.fertig) h += '<span class="stand"><span class="pille blau">Erledigt</span>Ergebnis ansehen</span>';
-      else if (begonnen) h += '<span class="stand"><span class="pille">Angefangen</span>Weitermachen</span>';
-      else h += '<span class="dauer">' + esc(a.dauer) + '</span>';
-      h += '</button>';
-    });
-    $("kacheln").innerHTML = h;
-    var einer = IDS.some(function (id) { return S[id].fertig; });
-    $("abschluss").hidden = !einer;
-    if (einer) $("abschluss").innerHTML = abschlussHtml();
-    $("loeschen").hidden = !hatAntworten(S);
-  }
-
-  function startZeigen() {
-    $("person").value = S.person || "";
-    startZeichnen();
-    zeigen("start");
-    window.scrollTo(0, 0);
-  }
-
-  /* ---------- Bausteine des Ergebnisses ---------- */
-
-  function kopfB(id, titel, text) {
-    return '<div class="kopf-b"><div class="oben"><button class="zurueck" data-akt="start" type="button">&larr; Zur Startseite</button><button class="zurueck" data-akt="aendern" type="button">Antworten ändern</button></div>' +
-      '<p class="dach">' + esc(AN[id].buch) + ' · Ihr Ergebnis · Dieser Bericht beantwortet: ' + esc(AN[id].frage) + '</p><h1>' + esc(titel) + '</h1>' + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>';
-  }
-
-  function blickeC() {
-    var blick = BLICKE.map(function () { return null; }), n = 0;
-    AN.c.fragen.forEach(function (f, i) {
-      var st = stufe("c", i);
-      if (st === null) return;
-      n++;
-      if (blick[f.blick] === null || st > blick[f.blick].st) blick[f.blick] = { st: st, i: i };
-    });
-    return { blick: blick, n: n };
-  }
-
-  function skalaHtml(score) {
-    var h = '<div class="skala"><div class="teile">';
-    [30, 25, 25, 20].forEach(function (b, i) {
-      var von = [0, 30, 55, 80][i];
-      h += '<i class="' + (score >= von ? "an" : "") + '" style="flex:' + b + '"></i>';
-    });
-    h += '</div><span class="marke" style="left:' + score + '%"></span><div class="namen">';
-    [["Viel Handarbeit", 30], ["Teilweise digital", 25], ["Gut organisiert", 25], ["Weit vorne", 20]].forEach(function (x) { h += '<span style="flex:' + x[1] + '">' + x[0] + '</span>'; });
-    return h + '</div></div>';
-  }
-
-  function kostenHtml(M) {
-    var e = M.e;
-    var h = '<section class="abschnitt"><h2>Was Ihr Büro heute kostet</h2><div class="zahlen" style="grid-template-columns:repeat(3,1fr)">';
-    h += '<div class="zahl zelle"><small>Bürostunden im Monat</small><b>' + nf(M.gesamt, 0) + ' Std.</b><span>' + halb(e.buero) + (e.buero === 1 ? ' Person' : ' Personen') + ' mal ' + WOCHE + ' Stunden</span></div>';
-    h += '<div class="zahl zelle"><small>Davon Routine</small><b>' + nf(M.routine, 0) + ' Std.</b><span>' + nf(M.ratio * 100, 0) + ' Prozent, nach Ihren Angaben</span></div>';
-    h += '<div class="zahl zelle"><small>Euro im Jahr</small><b>' + euro100(M.gesamt * 12 * e.satz) + '</b><span>davon Routine ' + euro100(M.routine * 12 * e.satz) + '</span></div></div>';
-    if (M.faktor < 1) h += '<p class="vorspann" style="margin-top:12px">Ihre Angaben lagen bei ' + nf(M.roh, 0) + ' Stunden, mehr als Ihr Büro im Monat leisten kann. Wir haben alle Bereiche anteilig auf höchstens ' + nf(KAPPE * 100, 0) + ' Prozent der Bürostunden gekürzt.</p>';
-    return h + '</section>';
-  }
-
-  function balkenHtml(M) {
-    var l = M.B.filter(function (x) { return x.h >= 0.5; });
-    if (!l.length) return "";
-    var max = l[0].h;
-    var h = '<section class="abschnitt"><h2>Wo das Potenzial liegt</h2><div class="legende"><span>Aufwand heute im Monat</span><span class="f">davon übernehmbar (Spanne)</span></div><ul class="balkenzeilen">';
-    l.forEach(function (x) {
-      var lo = x.h * ANTEIL[0] * FAKTOR[0], hi = x.h * ANTEIL[1] * FAKTOR[1];
-      h += '<li><span class="nm">' + esc(BER[x.key].name) + '</span><span class="dop"><i class="heute" style="width:' + Math.max(2, x.h / max * 100) + '%"></i><i class="frei" style="width:' + Math.max(1, hi / max * 100) + '%"></i></span>' +
-        '<span class="zahlen2">' + nf(x.h, 0) + ' Std. · frei ' + nf(lo, 0) + ' bis ' + nf(hi, 0) + '</span></li>';
-    });
-    return h + '</ul></section>';
-  }
-
-  function besserHtml(M) {
-    var keys = [], seen = {}, gut = false;
-    M.B.slice().sort(function (p, q) { return q.st - p.st || q.h - p.h; }).forEach(function (x) {
-      var z = BER[x.key].ziel;
-      if (x.st >= 1 && z && !seen[z] && keys.length < 6) { seen[z] = 1; keys.push(z); }
-    });
-    if (!keys.length) { keys = ["klienten", "anfragen", "pruefung"]; gut = true; }
-    var h = '<section class="abschnitt"><h2>Was besser wird</h2><p class="vorspann">' + (gut ? "Bei Ihnen läuft vieles gut. Das sind Ziele, damit es so bleibt. " : "Die Ziele, die zu Ihren Antworten passen, zuerst. ") + esc(ZIELSTATUS) + '</p><div class="karten">';
-    keys.forEach(function (k) {
-      var z = ZIEL[k];
-      h += '<article class="karte zelle"><span class="tag">' + esc(z.team) + ' · ' + esc(z.name) + '</span><p class="zielsatz">' + esc(z.text) + '</p><span class="wie"><b>Wie wir es erreichen:</b> ' + esc(z.wie) + '</span></article>';
-    });
-    h += '</div><div class="rechtstext" style="margin-top:14px">' + esc(DATENHINWEIS) + '</div></section>';
-    return h;
-  }
-
-  function nichtHtml(M) {
-    var l = M.B.filter(function (x) { return x.st >= 2; });
-    if (!l.length) l = M.B.filter(function (x) { return x.st >= 1; });
-    l = l.sort(function (p, q) { return q.st - p.st || q.h - p.h; }).slice(0, 6);
-    var h = '<section class="abschnitt"><h2>Was nicht mehr passieren soll</h2>';
-    if (!l.length) return h + '<div class="gutbild zelle"><b>Das ist ein gutes Bild.</b><span>In Ihren Antworten kam nichts vor, das schlecht läuft. Wir erfinden keinen Handlungsbedarf.</span></div></section>';
-    h += '<p class="vorspann">Aus Ihren schwächeren Antworten, als Ziel formuliert.</p><ul class="zeilen">';
-    l.forEach(function (x) { h += '<li><b>' + esc(BER[x.key].name) + '</b><span>' + esc(BER[x.key].nicht) + '</span></li>'; });
-    return h + '</ul></section>';
-  }
-
-  function szeneText(id, ber) {
-    var r = null;
-    AN[id].fragen.forEach(function (f, i) {
-      var v = S[id].ant[i];
-      if (f.typ === "szene" && f.ber === ber && zahl(v) && !r) r = f.satz ? f.satz[v] : f.antw[v];
-    });
-    return r;
-  }
-
-
-  function morgenHtml(M) {
-    var K = M.e.klienten;
-    // Beispielzahlen: Größenordnungen, auf die Klientenzahl skaliert, keine Messwerte (siehe Hinweis im Ergebnis)
-    var z = [
-      [Math.max(1, Math.round(K / 120)), "Krankmeldung", "Ersatz ist angefragt, Ihre Leitung bestätigt"],
-      [Math.round(K * 0.08), "Verordnungen laufen in 14 Tagen aus", "Offene Praxen werden nachgefasst"],
-      [Math.max(1, Math.round(K / 60)), "Anfragen warten auf Antwort", "mit nächstem Schritt, binnen 24 Stunden an Werktagen"],
-      [Math.round(K * 0.06), "Leistungsnachweise fehlen vor dem Versand", "Die Betroffenen sind erinnert"],
-      [Math.round(K / 40), "Rückfragen von Angehörigen offen", "Antworten liegen als Entwurf bereit"]
-    ];
-    var h = '<section class="abschnitt"><h2>Ihr Überblick jeden Morgen</h2><p class="vorspann">So könnte die Morgenübersicht Ihrer Leitung aussehen. Das Beispiel nutzt Größenordnungen für Ihre ' + nf(K, 0) + ' Klienten, keine Messwerte.</p><div class="morgen zelle"><div class="kopf"><b>Guten Morgen, Ihre Übersicht</b><span class="pille blau">Beispiel</span></div><ul>';
-    z.forEach(function (x) { h += '<li><b>' + x[0] + '</b><span>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></span></li>'; });
-    return h + '</ul></div></section>';
-  }
-
-  function engpaesse(id, M) {
-    var l = [];
-    AN[id].fragen.forEach(function (f, i) {
-      var st = stufe(id, i);
-      if (st === null || st < 1 || !f.ist) return;
-      var b = M.B.filter(function (x) { return x.key === f.ber; })[0];
-      l.push({ f: f, st: st, h: b ? b.h : 0, nr: i });
-    });
-    return l.sort(function (p, q) { return q.st - p.st || q.h - p.h || p.nr - q.nr; });
-  }
-
-  function titelFor(id, M) {
-    if (!M.einst) return "Für eine Einstufung fehlen Angaben.";
-    var nm = function (l) { return l.slice(0, 2).map(function (x) { return BER[x.key].name; }).join(" sowie "); };
-    if (id === "a") {
-      var t = M.B.filter(function (x) { return x.h > 0; });
-      return t.length ? "Am meisten Büroarbeit binden bei Ihnen: " + nm(t) + "." : "In diesen Abläufen bindet Ihr Büro kaum Zeit.";
-    }
-    if (id === "b") {
-      var q = engpaesse("b", M);
-      return q.length ? "Zuerst verbessern: " + q.slice(0, 2).map(function (x) { return BER[x.f.ber].name; }).join(" sowie ") + "." : "Ein Ablauf, der zuerst verbessert werden müsste, ist nicht zu erkennen.";
-    }
-    var bc = blickeC(), w = [];
-    bc.blick.forEach(function (b, i) { if (b && b.st >= 1) w.push({ n: BLICKE[i], st: b.st }); });
-    w.sort(function (p, r) { return r.st - p.st; });
-    return w.length ? "Am meisten merken würden: " + w.slice(0, 2).map(function (x) { return x.n; }).join(" und ") + "." : "Klienten, Mitarbeitende und Leitung würden kaum Reibung merken.";
-  }
-
-  function kopf2Html(M) {
-    var e = M.e, top = M.B.filter(function (x) { return x.h > 0; })[0];
-    var viel = M.hi >= 1;
-    var h = '<div class="kopf2"><div class="seite zelle"><span class="tag">So ist Ihr Büro aufgestellt</span>';
-    if (!M.einst) {
-      h += '<h3>Keine Einstufung</h3><p>Für eine Einstufung fehlen Angaben. ' + (M.id === "a" ? 'Sie haben für keinen Ablauf Stunden genannt.' : 'Mindestens die Hälfte der Situationen müsste beantwortet sein, und „Weiß ich nicht“ zählt nicht. Gerechnet sind nur die Stunden, die Sie genannt haben.') + '</p></div>';
-    } else {
-      var satz;
-      if (M.routine < 1) satz = "Nach Ihren Angaben bindet Routine kaum Bürozeit.";
-      else satz = "Nach Ihren Angaben gehen rund " + nf(M.ratio * 100, 0) + " Prozent Ihrer Bürostunden in Routine, am meisten in „" + BER[top.key].name + "“.";
-      if (M.papier > 0) satz += " " + M.papier + (M.papier === 1 ? " Ablauf läuft" : " Abläufe laufen") + " noch über Papier, Fax oder Zettel.";
-      if (e.sw === "keine") satz += " Ohne Pflegesoftware fehlt die Grundlage für Automatik.";
-      h += '<div class="score"><b>' + M.score + '</b><span>von 100</span></div><h3>' + einstufung(M.score) + '</h3>' + skalaHtml(M.score) + '<p>' + esc(satz) + '</p></div>';
-    }
-    h += '<div class="seite zelle"><span class="tag">Ihr Potenzial</span>';
-    if (viel) {
-      h += '<b class="potenzial-zahl">' + nf(M.lo, 0) + ' bis ' + nf(M.hi, 0) + ' Std.</b><p>im Monat, die frei werden können. Schätzung aus Ihren Angaben, als Spanne.' + (M.einst ? "" : " Nur die genannten Stunden sind gerechnet.") + '</p>';
-    } else if (M.einst) {
-      h += '<b class="potenzial-zahl">Kaum</b><p>Ihr Büro ist nach Ihren Angaben bereits gut organisiert. Der Wert liegt dann eher in Qualität und Überblick als in Stunden.</p>';
-    } else {
-      h += '<b class="potenzial-zahl">Offen</b><p>Aus den genannten Stunden lässt sich noch kein Potenzial ableiten. Mit mehr Antworten wird die Schätzung genauer.</p>';
-    }
-    h += '<div class="paar"><div><b>' + nf(M.lo / STD_MONAT, 2) + ' bis ' + nf(M.hi / STD_MONAT, 2) + '</b><small>Stellen Bürozeit</small></div><div><b>' + euro100(M.lo * 12 * e.satz) + ' bis ' + euro100(M.hi * 12 * e.satz) + '</b><small>im Jahr, bei ' + nf(e.satz, 0) + ' € je Stunde</small></div></div></div></div>';
-    return h;
-  }
-
-  function warnungHtml(M) {
-    if (!M.zuviel) return "";
-    return '<div class="warnung zelle"><p>Ihre Angaben ergeben mehr Arbeit, als Ihr Büro Stunden hat. Bitte prüfen Sie Klientenzahl und Büropersonen.</p><button class="textknopf" type="button" data-einstieg="1">Zum Einstieg</button></div>';
-  }
-
-  function wegeHtml(M) {
-    var e = M.e, pro = M.gesamt / Math.max(1, e.klienten);
-    var chips = [];
-    AN.c.fragen.forEach(function (f, i) {
-      if (f.leitung && Array.isArray(S.c.ant[i])) f.chips.forEach(function (c) { if (S.c.ant[i].indexOf(c.id) >= 0) chips.push(c.t); });
-    });
-    var wofuer = chips.length ? chips.join(", ") : "Führung, Personalgespräche und Pflege";
-    // Weg 2: höchstens die Hälfte der heutigen Klientenzahl, vorsichtig gerechnet
-    var gh = Math.min(M.hi / pro, e.klienten * 0.5), gl = Math.min(M.lo / pro, gh);
-    // Weg 3: Anteil der Leitung an den frei werdenden Stunden, nie mehr als das Gesamtpotenzial pro Woche
-    var wk = M.gesamt ? e.leitung / (M.gesamt / MONAT) : 0;
-    var ll = Math.min(M.lo / MONAT * wk, M.lo / MONAT), lh = Math.min(M.hi / MONAT * wk, M.hi / MONAT);
-    var h = '<section class="abschnitt"><h2>Was Sie mit der frei werdenden Zeit machen können</h2><p class="vorspann">Drei Wege. Sie können einen wählen oder mischen. Die Zahlen sind eine Spanne aus Ihren Angaben, keine Zusage.</p><div class="drei">';
-    h += '<article class="karte zelle"><span class="tag">Weg 1</span><h3>Kosten senken</h3><b class="gr">' + euro100(M.lo * 12 * e.satz) + ' bis ' + euro100(M.hi * 12 * e.satz) + '</b><p>im Jahr. Frei werdende Stunden nicht nachbesetzen und Überstunden abbauen.</p></article>';
-    if (gh >= 1) h += '<article class="karte zelle"><span class="tag">Weg 2</span><h3>Wachsen ohne neue Bürokraft</h3><b class="gr">rund ' + nf(Math.floor(gl), 0) + ' bis ' + nf(Math.round(gh), 0) + ' Klienten mehr</b><p>ohne neue Bürokraft, sofern die Touren Platz haben. Ihr Büro setzt heute rund ' + nf(pro, 1) + ' Stunden je Klient und Monat ein. Höchstens die Hälfte Ihrer heutigen Klientenzahl gerechnet.</p></article>';
-    else h += '<article class="karte zelle"><span class="tag">Weg 2</span><h3>Wachsen ohne neue Bürokraft</h3><b class="gr">Kaum Spielraum</b><p>Die frei werdende Zeit reicht nach Ihren Angaben nicht für einen weiteren Klienten.</p></article>';
-    if (lh >= 0.5) h += '<article class="karte zelle"><span class="tag">Weg 3</span><h3>Leitung entlasten</h3><b class="gr">' + nf(ll, 1) + ' bis ' + nf(lh, 1) + ' Std. pro Woche</b><p>zurück für: ' + esc(wofuer) + '.</p></article>';
-    else h += '<article class="karte zelle"><span class="tag">Weg 3</span><h3>Leitung entlasten</h3><b class="gr">Kaum Entlastung</b><p>Aus Ihren Angaben werden für die Leitung kaum Stunden frei.</p></article>';
-    h += '</div>';
-    if (M.hi < 5) h += '<p class="vorspann" style="margin-top:12px">Bei Ihrem Stand ist der Zeitgewinn klein. Der Wert liegt eher in Überblick und Verlässlichkeit.</p>';
-    return h + '</section>';
-  }
-
-  function montagHtml(id, M) {
-    var heute = [], neu = [];
-    if (id === "a") {
-      // Nur aus den eingegebenen Stunden, Abläufe mit 0 Stunden und ohne Zielbild entfallen
-      var rows = [];
-      AN.a.fragen.forEach(function (f, i) {
-        if (f.typ !== "r2" || !Array.isArray(S.a.ant[i])) return;
-        f.items.forEach(function (it, j) { var h = S.a.ant[i][j]; if (h > 0 && BER[it.ber].ziel) rows.push({ h: h, ber: it.ber }); });
-      });
-      rows.sort(function (p, q) { return q.h - p.h; });
-      var used = {};
-      rows.forEach(function (r) {
-        var z = BER[r.ber].ziel;
-        if (used[z] || heute.length >= 5) return;
-        used[z] = 1;
-        heute.push([nf(r.h, 0) + " Std.", "Rund " + nf(r.h, 0) + " Std. pro Woche gehen in " + BER[r.ber].name + "."]);
-        neu.push([nf(r.h, 0) + " Std.", ZIEL[z].text]);
-      });
-    } else {
-      var slots = id === "b" ? [["05:30", "ausfall"], ["08:30", "anfragen"], ["10:00", "post"], ["11:30", "verordnung"], ["14:00", "abrechnung"]] :
-        [["07:30", "tourinfo"], ["09:00", "klienten"], ["10:30", "anfragen"], ["13:00", "wissen"], ["15:00", "leitung"]];
-      slots.forEach(function (s) {
-        var t = szeneText(id, s[1]);
-        if (!t) return;
-        heute.push([s[0], t]);
-        neu.push([s[0], ZIEL[BER[s[1]].ziel].text]);
-      });
-    }
-    if (!heute.length) return "";
-    var li = function (l) { return l.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></li>'; }).join(""); };
-    return '<section class="abschnitt"><h2>Ein Montag, heute und mit digitalen Mitarbeitern</h2><p class="vorspann">' + (id === "a" ? "Links der Aufwand, den Sie genannt haben, rechts das Ziel, das wir mit Ihnen im Pilot aufbauen." : "Links Ihre Antworten, rechts das Ziel, das wir mit Ihnen im Pilot aufbauen.") + '</p><div class="montag"><div class="sp zelle"><h3>Heute</h3><ul>' + li(heute) + '</ul></div><div class="sp zelle neu"><h3>Mit digitalen Mitarbeitern</h3><ul>' + li(neu) + '</ul></div></div></section>';
-  }
-
-  function detailHtml(id, M) {
-    var h = "";
-    if (id === "a") {
-      var pap = [];
-      AN.a.fragen.forEach(function (f, i) {
-        if (f.papier && Array.isArray(S.a.ant[i])) f.chips.forEach(function (c) { if (S.a.ant[i].indexOf(c.id) >= 0) pap.push(c); });
-      });
-      if (!pap.length) return "";
-      h += '<section class="abschnitt"><h2>Was noch über Papier, Fax oder Zettel läuft</h2><ul class="zeilen">';
-      pap.forEach(function (c) { h += '<li><b>' + esc(c.t) + '</b><span>' + esc(c.pruef) + '</span></li>'; });
-      h += '</ul>';
-      if (M.e.sw && M.e.sw !== "keine") h += '<p class="vorspann" style="margin-top:12px">Ihre Software (' + esc(SOFTNAME[M.e.sw]) + ') ist dafür der erste Ort zum Nachsehen.</p>';
-      return h + '</section>';
-    }
-    if (id === "b") {
-      var k2 = engpaesse("b", M).slice(0, 2);
-      if (!k2.length) return "";
-      h += '<section class="abschnitt"><h2>Fangen Sie hier an</h2><p class="vorspann">Die zwei größten Engpässe aus Ihren Szenen, in derselben Reihenfolge wie oben. Im Gespräch prüfen wir, was sich mit Ihrer Einrichtung und Ihrer Software umsetzen lässt.</p><div class="karten' + (k2.length === 1 ? " eine" : "") + '">';
-      k2.forEach(function (k) {
-        h += '<article class="karte zelle"><span class="tag">' + esc(k.f.team) + ' · ' + esc(k.f.ablauf) + '</span><h3>' + esc(k.f.ist[k.st]) + '</h3>';
-        h += '<div class="z"><b>Zuerst prüfen</b><span>' + esc(k.f.soft) + '</span></div>';
-        h += '<div class="z"><b>Was danach bei Ihnen bleibt</b><span>' + esc(k.f.bleibt) + '</span></div></article>';
-      });
-      return h + '</div></section>';
-    }
-    // C: Ampel, der nächste Schritt steht direkt an der Zeile
-    var NAMEN = ["Grün", "Gelb", "Rot"];
-    h += '<section class="abschnitt"><h2>Ihre Ampel und der nächste Schritt</h2><ul class="zeilen">';
-    BLICKE.forEach(function (n, bi) {
-      var befunde = [], best = null, stmax = null;
-      AN.c.fragen.forEach(function (f, i) {
-        var st = stufe("c", i);
-        if (st === null || f.blick !== bi) return;
-        if (stmax === null || st > stmax) stmax = st;
-        if (st >= 1) befunde.push({ f: f, st: st });
-        else if (!best) best = f;
-      });
-      if (stmax === null) { h += '<li><b>' + esc(n) + '<br><span class="ampel gx">Nicht beantwortet</span></b><span>Hier fehlt eine auswertbare Antwort. Bei „Weiß ich nicht“ lohnt sich oft der erste Blick.</span></li>'; return; }
-      var t = "";
-      if (befunde.length) {
-        befunde.sort(function (p, q) { return q.st - p.st; });
-        befunde.forEach(function (b) { t += '<span class="befund">' + esc(b.f.satz[b.st]) + '<small><b>Nächster Schritt:</b> ' + esc(b.f.schritt) + '</small></span>'; });
-      } else t = esc(best.satz[0]);
-      h += '<li><b>' + esc(n) + '<br><span class="ampel g' + stmax + '">' + NAMEN[stmax] + '</span></b><span>' + t + '</span></li>';
-    });
-    return h + '</ul></section>';
-  }
-
-  function gutHtml(id) {
-    var h = '<section class="abschnitt"><h2>Gut zu wissen</h2><div class="gut zelle"><ul>';
-    AN[id].gut.forEach(function (k) { h += '<li>' + esc(GUT[k]) + '</li>'; });
-    h += '</ul><small>' + esc(QUELLEN) + '</small></div></section>';
-    return h;
-  }
-
-  function rechnungHtml(M) {
-    var e = M.e;
-    var h = '<section class="abschnitt"><details class="rechnung"><summary>So rechnen wir</summary><div class="innen">';
-    h += '<span><b>Bürostunden:</b> Personen im Büro (' + halb(e.buero) + ') mal ' + WOCHE + ' Stunden mal ' + MONAT + ' Wochen je Monat. Die Leitung zählt anteilig mit.</span>';
-    h += '<span><b>Routine:</b> ' + (S && cur === "a" ? 'Ihre Stunden je Ablauf und Woche mal ' + MONAT + '.' : 'Hinterlegte Stundenwerte je Szenenantwort (Monat, je 100 Klienten, gut 0, mittel und schlecht gestuft), mal Ihre Klientenzahl durch 100, dazu Ihre Vorfälle und Schätzfragen. Das sind Annahmen, keine Messwerte. Die Frage zur Eingangspost nennt feste Zeiten pro Tag und ist deshalb nicht mit der Klientenzahl hochgerechnet (halber Arbeitstag = 4 Stunden mal rund 21 Arbeitstage). Die Schätzfragen zum Nachfassen und zu Rückfragen von Pflegekräften werden um das gekürzt, was in den Situationsfragen schon gezählt ist.') + ' Höchstens ' + nf(KAPPE * 100, 0) + ' Prozent der Bürostunden.</span>';
-    h += '<span><b>Übernehmbar:</b> je Bereich ' + nf(ANTEIL[0] * 100, 0) + ' bis ' + nf(ANTEIL[1] * 100, 0) + ' Prozent der Zeit, danach Abzug für Kontrolle und Nacharbeit (Faktor ' + nf(FAKTOR[0], 2) + ' bis ' + nf(FAKTOR[1], 2) + '). Das ergibt ' + nf(ANTEIL[0] * FAKTOR[0] * 100, 1) + ' bis ' + nf(ANTEIL[1] * FAKTOR[1] * 100, 0) + ' Prozent der Routine.</span>';
-    h += '<span><b>Stellen:</b> Stunden im Monat geteilt durch ' + nf(STD_MONAT, 1) + ' (eine Stelle mit ' + WOCHE + ' Stunden pro Woche). <b>Euro:</b> Stunden mal 12 mal Stundensatz, gerundet auf 100 Euro.</span>';
-    h += '<span><b>Einstufung (0 bis 100):</b> 100 minus 100 mal (Routineanteil geteilt durch ' + nf(AUSLASTUNG, 1) + ', höchstens 1), minus 3 Punkte je Ablauf auf Papier (höchstens 18), minus 8 Punkte ohne Pflegesoftware. Nur auswertbare Antworten zählen: Sind weniger als die Hälfte der Situationen beantwortet (ohne „Weiß ich nicht“), gibt es keine Einstufung. Stufen: unter 30 Viel Handarbeit, 30 bis 54 Teilweise digital, 55 bis 79 Gut organisiert, ab 80 Weit vorne.</span>';
-    h += '<span><b>Weg 2:</b> frei werdende Stunden geteilt durch Ihre Bürostunden je Klient, höchstens die Hälfte Ihrer heutigen Klientenzahl. <b>Weg 3:</b> Büroarbeit der Leitung mal dem Anteil, der in Ihrem Büro insgesamt frei wird, nie mehr als die frei werdenden Stunden insgesamt.</span>';
-    h += '<span><b>Nicht mitgerechnet:</b> „Weiß ich nicht“ und die Telefonannahme.</span>';
-    h += '<span><b>Im Pilot messen wir, wie viel Zeit nach Kontrolle und Nacharbeit tatsächlich frei wird.</b></span>';
-    h += '<div class="annahmen"><label>Stundensatz in Euro <input type="number" id="satz-neu" min="10" max="200" step="1" value="' + nf(e.satz, 0).replace(/\./g, "") + '"></label></div>';
-    return h + '</div></details></section>';
-  }
-
-  function testHtml(id) {
-    var s = S[id], a = AN[id];
-    var h = '<span class="tag">Nur in der Testfassung</span><h3>Hat dieser Check Ihren Alltag getroffen?</h3>';
-    h += '<div class="chips" role="group" aria-label="Hat dieser Check Ihren Alltag getroffen?">';
-    [["ja", "Ja"], ["teil", "Teilweise"], ["nein", "Nein"]].forEach(function (c) {
-      h += '<button class="chip" type="button" data-tr="' + c[0] + '" aria-pressed="' + (s.tr === c[0]) + '">' + c[1] + '</button>';
-    });
-    h += '</div><p>Und die einzelnen Fragen? Daumen hoch, wenn die Frage Sinn ergibt und Ihren Alltag trifft. Daumen runter, wenn nicht.</p><ol class="dl">';
-    a.fragen.forEach(function (f, i) {
-      var u = s.dau[i] === "u", d = s.dau[i] === "d";
-      h += '<li><span class="nr">' + (i + 1) + '</span><span>' + esc(f.kurz) + '</span><span class="d">' +
-        '<button type="button" class="auf" data-dau="' + i + '" data-v="u" aria-pressed="' + u + '" aria-label="Frage ' + (i + 1) + ' ergibt Sinn">' + DAUMEN + '</button>' +
-        '<button type="button" class="ab" data-dau="' + i + '" data-v="d" aria-pressed="' + d + '" aria-label="Frage ' + (i + 1) + ' ergibt keinen Sinn">' + DAUMEN + '</button></span></li>';
-    });
-    h += '</ol>';
-    h += '<label class="fl">Welche Frage traf Ihren Alltag am besten?<textarea data-f="best" rows="2" maxlength="1000">' + esc(s.best) + '</textarea></label>';
-    h += '<label class="fl">Bei welcher Frage fehlte eine passende Antwort?<textarea data-f="fehlt" rows="2" maxlength="1000">' + esc(s.fehlt) + '</textarea></label>';
-    h += '<div class="aktionen"><button class="knopf knopf-blau gross" type="button" data-senden="test">Rückmeldung senden</button>' +
-      '<button class="knopf knopf-hell" type="button" data-kopieren>Rückmeldung kopieren</button>' +
-      '<button class="knopf knopf-hell" type="button" data-akt="start">Zur Startseite, nächsten Ansatz wählen</button></div>' + statusHtml("test");
-    h += '<p class="klein-hinweis">Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
-    return h;
-  }
-
-  function naechsterSchritt(id, M) {
-    return "";
-    var top = M.B.filter(function (x) { return x.h > 0; }).slice(0, 2).map(function (x) { return BER[x.key].name; });
-    var body = "Guten Tag,\n\nich habe den KI-Check (" + AN[id].buch + ") gemacht und möchte das Ergebnis gemeinsam besprechen.\n\nEinstufung: " + einstufung(M.score) + " (" + M.score + " von 100)\nPotenzial: " + nf(M.lo, 0) + " bis " + nf(M.hi, 0) + " Stunden im Monat" + (top.length ? "\nGrößte Bereiche: " + top.join(", ") : "") + "\n\nViele Grüße";
-    var href = "mailto:ts@curaflow.de?subject=" + encodeURIComponent("KI-Check Pflegedienst: Ergebnis gemeinsam besprechen") + "&body=" + encodeURIComponent(body);
-    return '<section class="abschnitt"><div class="nach zelle"><h3>Nächster Schritt</h3><p>Das Ergebnis in 30 Minuten gemeinsam durchgehen: Welche Annahmen stimmen bei Ihnen, was würden wir zuerst im Pilot aufbauen. Freiwillig, ohne Verpflichtung.</p><div class="aktionen"><a class="knopf knopf-blau gross" href="' + href + '">Ergebnis gemeinsam besprechen</a></div></div></section>';
-  }
-
-  function berichtRahmen(inhalt, id) {
-    return '<div class="sendebox" id="sendebox"></div><div id="b-inhalt">' + inhalt + '</div>' +
-      '<section class="abschnitt"><div class="test zelle" id="testblock">' + testHtml(id) + '</div></section>' +
-      '<section class="abschnitt" style="margin-top:20px"><div class="aktionen"><button class="knopf knopf-hell" type="button" data-akt="pdf">Ergebnis als PDF sichern</button></div></section>';
-  }
-
-  function ergebnis(id) {
-    var M = modell(id);
-    var anz = M.B.length;
-    if (!anz) return berichtRahmen(kopfB(id, "Zu wenig beantwortet für ein Bild.", "Es liegt noch keine auswertbare Antwort vor. Sie können Ihre Antworten ändern."), id);
-    var h = kopfB(id, titelFor(id, M), "");
-    h += warnungHtml(M) + kopf2Html(M) + kostenHtml(M) + balkenHtml(M) + detailHtml(id, M) + (M.einst || M.hi >= 1 ? wegeHtml(M) : "");
-    if (M.einst) h += besserHtml(M) + nichtHtml(M) + morgenHtml(M) + montagHtml(id, M);
-    h += rechnungHtml(M) + gutHtml(id) + naechsterSchritt(id, M);
-    return berichtRahmen(h, id);
-  }
-
-  /* ---------- Ergebnis zeigen ---------- */
-
-  function berichtZeigen() {
-    zeigen("bericht");
-    var b = $("bericht");
-    b.innerHTML = ergebnis(cur);
-    window.scrollTo(0, 0);
-    var h1 = b.querySelector("h1");
-    if (h1) { h1.setAttribute("tabindex", "-1"); try { h1.focus({ preventScroll: true }); } catch (e) { /* ignorieren */ } }
-    autoSenden(cur);
-    sendeboxZeigen(cur);
-  }
-
-  function berichtNeu() {
-    var y = window.scrollY;
-    $("bericht").innerHTML = ergebnis(cur);
-    sendeboxZeigen(cur);
-    window.scrollTo(0, y);
-  }
-
-  function testNeu(fokus) {
-    $("testblock").innerHTML = testHtml(cur);
-    if (fokus) { var el = $("testblock").querySelector(fokus); if (el) try { el.focus({ preventScroll: true }); } catch (e) { /* ignorieren */ } }
-  }
-
-  /* ---------- Ablauf ---------- */
-
-  function personPruefen() {
-    var ok = personOk();
-    $("person-fehler").hidden = ok;
-    $("person").setAttribute("aria-invalid", String(!ok));
-    if (!ok) { try { $("person").focus(); } catch (e) { /* ignorieren */ } }
-    return ok;
-  }
-  $("person").addEventListener("input", function () {
-    S.person = $("person").value;
-    if ((S.person || "").trim().length >= 2) { $("person-fehler").hidden = true; $("person").setAttribute("aria-invalid", "false"); }
-    speichern();
-  });
-  $("kacheln").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-ansatz]");
-    if (b && personPruefen()) ansatzOeffnen(b.getAttribute("data-ansatz"));
-  });
-  $("einstieg").addEventListener("click", function (e) {
-    if (e.target.closest("[data-einstieg]") && personPruefen()) { wartend = null; starten("e", 0); }
-  });
-  $("abschluss").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-weiter]");
-    if (!b) return;
-    var v = b.getAttribute("data-weiter");
-    S.weiter = (S.weiter === v) ? null : v;
-    statusLoeschen("abschluss");
-    speichern();
-    $("abschluss").innerHTML = abschlussHtml();
-    var n = $("abschluss").querySelector('[data-weiter="' + v + '"]');
-    if (n) n.focus({ preventScroll: true });
-  });
-  $("neuePerson").addEventListener("click", function () { leer(); loeschen(); STATUS = {}; SEND = {}; startZeigen(); try { $("person").focus(); } catch (e) { /* ignorieren */ } });
-  $("loeschen").addEventListener("click", function () { var p = S.person; leer(); S.person = p; loeschen(); startZeigen(); });
-  $("zurueck").addEventListener("click", function () {
+  function gehe(ziel) {
     if (sperre) return;
-    if (schritt === 0) { startZeigen(); return; }
-    wechseln(schritt - 1);
-  });
-  $("frage").addEventListener("click", function (e) {
-    var t = e.target;
-    var b = t.closest("button[data-w]");
-    if (b) { antworten(b.getAttribute("data-w")); return; }
-    if (t.closest("[data-weiter-btn]")) { weiterKnopf(); return; }
-    var st = t.closest("[data-step]");
-    if (st) {
-      var el = $("st-b"), v = Math.max(0.5, Math.min(30, +el.getAttribute("data-val") + parseFloat(st.getAttribute("data-step"))));
-      el.setAttribute("data-val", v);
-      el.textContent = halb(v);
-      entwurf();
-      return;
+    sperre = true;
+    var t0 = Date.now(), el = $("frage");
+    var los = function () {
+      if (ziel === "danke") dankeZeigen();
+      else if (ziel === "start") startZeigen();
+      else { cur = ziel; S.pos = ziel; speichern(); zeigen("check"); frageZeichnen(); window.scrollTo(0, 0); }
+      setTimeout(function () { sperre = false; }, Math.max(0, 380 - (Date.now() - t0)));
+    };
+    if (reduziert() || $("check").hidden) { los(); return; }
+    el.classList.remove("rein"); el.classList.add("raus");
+    setTimeout(los, 190);
+  }
+  function weiter() {
+    var q = Q[cur], vis = sichtbar(), i = vis.indexOf(q), next = vis[i + 1];
+    if (!next) S.fertig = true;
+    if (!next || next.teil !== q.teil) { S.done[q.teil] = true; speichern(); sendeOffene(); }
+    gehe(next ? next.id : "danke");
+  }
+  function zurueck() {
+    var q = Q[cur], vis = sichtbar(), i = vis.indexOf(q);
+    if (i <= 0) gehe("start"); else gehe(vis[i - 1].id);
+  }
+  function abschliessenAntwort(q) {
+    // Mehrfach, Regler und Matrix: Unberührtes wird zur null-Antwort
+    if (q.typ === "multi" && A[q.id] === undefined) A[q.id] = [];
+    if (q.typ === "regler" || q.typ === "r2") q.items.forEach(function (it) { if (A[it.id] === undefined) A[it.id] = null; });
+    if (q.typ === "matrix") {
+      if (A[q.id] === undefined) A[q.id] = {};
+      if (typeof A[q.id] === "object") zeilen(q).forEach(function (z) { if (A[q.id][z.id] === undefined) A[q.id][z.id] = null; });
     }
-    var sw = t.closest("[data-sw]");
-    if (sw) {
-      var an = sw.getAttribute("aria-pressed") === "true";
-      $("frage").querySelectorAll("[data-sw]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-      sw.setAttribute("aria-pressed", String(!an));
-      entwurf();
-      return;
-    }
-    var c = t.closest("[data-id]");
-    if (c) {
-      var id = c.getAttribute("data-id"), an2 = c.getAttribute("aria-pressed") === "true";
-      if (id === "nichts" && !an2) $("frage").querySelectorAll("[data-id]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-      else if (id !== "nichts") { var n = $("frage").querySelector('[data-id="nichts"]'); if (n) n.setAttribute("aria-pressed", "false"); }
-      c.setAttribute("aria-pressed", String(!an2));
-      entwurf();
-    }
-  });
-  $("bericht").addEventListener("click", function (e) {
-    if (e.target.closest("[data-einstieg]")) { wartend = cur; starten("e", 0); return; }
-    var akt = e.target.closest("[data-akt]");
-    if (akt) {
-      var w = akt.getAttribute("data-akt");
-      if (w === "start") startZeigen();
-      else if (w === "aendern") starten(cur, 0);
-      else if (w === "pdf") window.print();
-      return;
-    }
-    var tr = e.target.closest("[data-tr]");
-    if (tr) {
-      var v = tr.getAttribute("data-tr");
-      S[cur].tr = (S[cur].tr === v) ? null : v;
-      statusLoeschen("test-" + cur);
-      speichern();
-      testNeu('[data-tr="' + v + '"]');
-      return;
-    }
-    var d = e.target.closest("[data-dau]");
-    if (d) {
-      var i = d.getAttribute("data-dau"), val = d.getAttribute("data-v");
-      if (S[cur].dau[i] === val) delete S[cur].dau[i]; else S[cur].dau[i] = val;
-      statusLoeschen("test-" + cur);
-      speichern();
-      testNeu('[data-dau="' + i + '"][data-v="' + val + '"]');
-    }
-  });
-  $("bericht").addEventListener("change", function (e) {
-    if (e.target.id !== "satz-neu") return;
-    var n = parseFloat(String(e.target.value).replace(",", "."));
-    if (!(n >= 1 && n <= 500)) return;
-    S.satzOv = n;
     speichern();
-    berichtNeu();
+  }
+
+  function dankeZeigen() {
+    zeigen("danke");
+    window.scrollTo(0, 0);
+    var t = $("danke-titel");
+    if (t) { try { t.focus({ preventScroll: true }); } catch (e) { /* ignorieren */ } }
+    sendeOffene();
+    statusZeigen();
+  }
+  function startZeigen() {
+    zeigen("start");
+    var h = "";
+    ["kurz", "mittel", "lang"].forEach(function (l) {
+      var d = LAENGEN[l], v = R.V[l], fertig = !!(v && v.fertig), angef = !!(v && Object.keys(v.A).length > 0);
+      var knopf = fertig ? '<span class="knopf knopf-hell v-go">Erledigt</span>' : '<span class="knopf knopf-blau pfeil v-go">' + (angef ? "Weitermachen" : "Starten") + '</span>';
+      h += '<button type="button" class="v-karte' + (fertig ? " erledigt" : "") + '" data-l="' + l + '"><span class="v-tag">Etwa ' + d.min + ' Minuten</span><span class="v-name">' + d.name + '</span><span class="v-fragen">' + d.fragen + '</span><span class="v-text">' + d.text + '</span>' + knopf + '</button>';
+    });
+    $("varianten").innerHTML = h;
+    $("neustart").hidden = DEMO || !hatAntworten();
+    window.scrollTo(0, 0);
+  }
+  function beginnen(l) {
+    waehle(l);
+    var vis = sichtbar(), z = vis[0].id;
+    if (!DEMO && S.pos && Q[S.pos] && vis.indexOf(Q[S.pos]) >= 0) z = S.pos;
+    cur = z; S.pos = z; speichern();
+    zeigen("check"); frageZeichnen(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- Eingaben ---------- */
+  function regelrUpdate(el) {
+    var id = el.getAttribute("data-r"), v = +el.value, mn = +el.min, mx = +el.max;
+    A[id] = v;
+    el.classList.remove("leer");
+    el.style.setProperty("--p", ((v - mn) / (mx - mn)).toFixed(4));
+    var w = $("w-" + id);
+    if (w) { w.classList.remove("leer"); w.textContent = halb(v) + el.getAttribute("data-einheit"); }
+    var k = $("frage").querySelector('[data-kann="' + id + '"]');
+    if (k) k.setAttribute("aria-pressed", "false");
+    speichern();
+  }
+  $("frage").addEventListener("click", function (e) {
+    var t = e.target, q = Q[cur];
+    if (!q) return;
+    if (t.closest("[data-zurueck]")) { zurueck(); return; }
+    if (t.closest("[data-weiter-btn]")) { if (!sperre) { abschliessenAntwort(q); weiter(); } return; }
+    var b = t.closest("[data-sonder]");
+    if (b) { if (sperre) return; A[q.id] = b.getAttribute("data-sonder"); speichern(); weiter(); return; }
+    b = t.closest("[data-s]");
+    if (b) { if (sperre) return; A[q.id] = parseInt(b.getAttribute("data-s"), 10); speichern(); weiter(); return; }
+    b = t.closest("[data-o]");
+    if (b) { if (sperre) return; A[q.id] = b.getAttribute("data-o"); speichern(); weiter(); return; }
+    b = t.closest("[data-c]");
+    if (b) {
+      var id = b.getAttribute("data-c"), sel = Array.isArray(A[q.id]) ? A[q.id].slice() : [], i = sel.indexOf(id);
+      if (i >= 0) sel.splice(i, 1);
+      else if (id === "nichts") sel = ["nichts"];
+      else {
+        sel = sel.filter(function (x) { return x !== "nichts"; });
+        if (q.max && sel.length >= q.max) return;
+        sel.push(id);
+      }
+      A[q.id] = sel; speichern();
+      $("frage").querySelectorAll("[data-c]").forEach(function (x) { x.setAttribute("aria-pressed", String(sel.indexOf(x.getAttribute("data-c")) >= 0)); });
+      $("frage").querySelectorAll('[data-sonder]').forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      return;
+    }
+    b = t.closest("[data-m]");
+    if (b) {
+      var m = (A[q.id] && typeof A[q.id] === "object") ? A[q.id] : {};
+      var zid = b.getAttribute("data-m");
+      m[zid] = b.getAttribute("data-v"); A[q.id] = m; speichern();
+      $("frage").querySelectorAll('[data-m="' + zid + '"]').forEach(function (x) { var an = x === b; x.setAttribute("aria-pressed", String(an)); x.setAttribute("aria-checked", String(an)); });
+      $("frage").querySelectorAll('[data-sonder]').forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      return;
+    }
+    b = t.closest("[data-kann]");
+    if (b) {
+      var rid = b.getAttribute("data-kann"), an = A[rid] === "w";
+      var r = $("frage").querySelector('[data-r="' + rid + '"]'), w = $("w-" + rid);
+      if (an) { delete A[rid]; } else { A[rid] = "w"; }
+      b.setAttribute("aria-pressed", String(!an));
+      if (r) { r.classList.add("leer"); r.style.setProperty("--p", "0"); r.value = r.min; }
+      if (w) { w.classList.add("leer"); w.textContent = an ? "noch nicht gesetzt" : "Kann ich nicht schätzen"; }
+      speichern();
+    }
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
-    if (t.matches && t.matches("input[type=range]")) { setzeRegler(t); if ($("frage").contains(t)) entwurf(); return; }
-    var f = t.getAttribute && t.getAttribute("data-f");
-    if (!f) return;
-    if (f === "vorgang") { S.vorgang = t.value; statusLoeschen("abschluss"); } else { S[cur][f] = t.value; statusLoeschen("test-" + cur); }
-    speichern();
-    mailNeu();
+    if (t.matches && t.matches("input[type=range]") && $("frage").contains(t)) regelrUpdate(t);
   });
-  document.addEventListener("keydown", function (e) {
-    if ($("check").hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    var f = AN[cur].fragen[schritt];
-    if (f.typ === "szene" && e.key >= "1" && e.key <= String(f.antw.length)) antworten(String(parseInt(e.key, 10) - 1));
+  // Auch ein Tippen auf den Griff, ohne ihn zu bewegen, zählt als Eingabe (zum Beispiel für den kleinsten Wert)
+  $("frage").addEventListener("pointerup", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches("input[type=range].leer")) regelrUpdate(t);
+  });
+  $("frage").addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches("input[type=range].leer") && /^(Arrow|Home|End|Page)/.test(e.key)) setTimeout(function () { regelrUpdate(t); }, 0);
+  });
+  $("varianten").addEventListener("click", function (e) {
+    var k = e.target.closest("[data-l]");
+    if (!k) return;
+    var l = k.getAttribute("data-l");
+    waehle(l);
+    if (S.fertig && !DEMO) dankeZeigen(); else beginnen(l);
+  });
+  $("neustart").addEventListener("click", function () { leer(); loeschen(); SEND = {}; startZeigen(); });
+  $("danke").addEventListener("click", function (e) {
+    var akt = e.target.closest("[data-akt]");
+    if (!akt) return;
+    if (akt.getAttribute("data-akt") === "start") startZeigen();
+    else if (akt.getAttribute("data-akt") === "aendern") { var z = sichtbar()[0].id; cur = z; S.pos = z; speichern(); zeigen("check"); frageZeichnen(); window.scrollTo(0, 0); }
   });
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-erneut]")) { autoSenden(cur, true); return; }
-    var sd = e.target.closest("[data-senden]");
-    if (sd) { sendeKnopf(sd); return; }
-    if (e.target.closest("a[data-mail]")) mailNeu();
+    if (e.target.closest("[data-erneut]")) { sendeOffene(); statusZeigen(); return; }
     var k = e.target.closest("[data-kopieren]");
     if (k) kopieren(k);
   });
 
-  // Im Druck immer mit Rechenannahmen: die aufklappbare Box vor dem Drucken öffnen, danach wieder zurücksetzen
-  var offeneBoxen = [];
-  window.addEventListener("beforeprint", function () {
-    offeneBoxen = [];
-    document.querySelectorAll("details.rechnung").forEach(function (d) { if (!d.open) { offeneBoxen.push(d); d.open = true; } });
-  });
-  window.addEventListener("afterprint", function () { offeneBoxen.forEach(function (d) { d.open = false; }); offeneBoxen = []; });
+  /* ---------- Demo ---------- */
+  function demoFuellen() {
+    var z = 0;
+    QS.forEach(function (q) {
+      if (!inVar(q) || (q.wenn && !q.wenn())) return;
+      if (q.typ === "szene") A[q.id] = (z++) % 3;
+      else if (q.typ === "einzel") { var o = optionen(q); A[q.id] = q.id === "software" ? "medifox" : o[Math.min(1, o.length - 1)].id; }
+      else if (q.typ === "multi") { var l = optionen(q).map(function (x) { return x.id; }); A[q.id] = q.id === "leistungen" ? ["sgb11", "sgb5", "hauswirtschaft"] : l.slice(0, q.max || 2); }
+      else if (q.typ === "regler" || q.typ === "r2") q.items.forEach(function (it) { var st = it.step || 1; A[it.id] = Math.min(it.max, Math.max(it.min, it.min + Math.round((it.max - it.min) * 0.3 / st) * st)); });
+      else if (q.typ === "matrix") { var m = {}, i = 0; zeilen(q).forEach(function (zz) { m[zz.id] = MX[(i++) % 3].id; }); A[q.id] = m; }
+    });
+    teile().forEach(function (n) { S.done[n] = true; });
+  }
 
   /* ---------- Start ---------- */
-
   leer();
   if (DEMO) {
-    var ansatz = params.get("ansatz");
-    var profil = params.get("profil") || "mittel";
-    if (!/^(gut|mittel|schlecht|null|weiss)$/.test(profil)) profil = "mittel";
-    var nn = parseInt(params.get("schritt"), 10);
-    if (params.get("einstieg") === "1") {
-      // Einstieg zuerst: fehlender oder ungültiger Schritt führt auf den ersten Bildschirm
-      IDS.forEach(function (id) { demoFuellen(id, profil); });
-      S.e.ant = [null, null, null]; S.e.fertig = false;
-      starten("e", nn >= 1 && nn <= AN.e.fragen.length ? nn - 1 : 0);
-    } else if (IDS.indexOf(ansatz) < 0) {
-      IDS.forEach(function (id) { demoFuellen(id, profil); });
-      startZeigen();
-    } else {
-      demoFuellen(ansatz, profil);
-      cur = ansatz;
-      var max = AN[ansatz].fragen.length;
-      if (nn >= 1 && nn <= max) {
-        for (var i = nn - 1; i < max; i++) S[ansatz].ant[i] = null;
-        S[ansatz].fertig = false;
-        starten(ansatz, nn - 1);
-      } else {
-        berichtZeigen();
-      }
-    }
+    var lp = params.get("laenge");
+    waehle(LAENGEN[lp] ? lp : "lang");
+    demoFuellen();
+    var tl = params.get("teil"), sc = parseInt(params.get("schritt"), 10);
+    if (tl === "danke" || tl === "6") dankeZeigen();
+    else if (/^[1-5]$/.test(tl || "")) {
+      var liste = sichtbar().filter(function (x) { return x.teil === +tl; });
+      var ziel = liste[Math.max(0, Math.min(liste.length - 1, (sc || 1) - 1))];
+      cur = ziel.id; zeigen("check"); frageZeichnen();
+    } else startZeigen();
   } else {
     var alt = laden();
-    if (alt) S = alt;
+    if (alt) { R = alt; waehle("lang"); }
     startZeigen();
   }
 })();
