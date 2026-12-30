@@ -413,7 +413,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
 
 </main>
 
-<footer class="fuss"><a href="https://curaflow.de/impressum/">Impressum</a><a href="https://curaflow.de/datenschutz/">Datenschutz</a></footer>
+
 
 <script>
 (function () {
@@ -1086,7 +1086,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
   }
 
 
-  /* ---------- Senden an Curaflow ---------- */
+  /* ---------- Senden ---------- */
 
   var TRT = { ja: "Ja", teil: "Teilweise", nein: "Nein" };
   function antwortText(id, i) {
@@ -1155,7 +1155,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
     if (DEMO || !st) { el.innerHTML = ""; return; }
     if (st === "ok") el.innerHTML = '<span class="sendstatus ok" role="status">Ihre Antworten sind bei uns angekommen.</span>';
     else if (st === "laeuft") el.innerHTML = '<span class="sendstatus" role="status">Ihre Antworten werden gesendet …</span>';
-    else el.innerHTML = '<span class="sendstatus fehler" role="alert">Senden hat nicht geklappt.</span><button class="knopf knopf-blau" type="button" data-erneut="1">Erneut senden</button><span class="klein-hinweis">Rückfall: „Rückmeldung kopieren“ und per Mail an ts@curaflow.de.</span>';
+    else el.innerHTML = '<span class="sendstatus fehler" role="alert">Senden hat nicht geklappt.</span><button class="knopf knopf-blau" type="button" data-erneut="1">Erneut senden</button><span class="klein-hinweis">Rückfall: „Rückmeldung kopieren“ und uns den Text schicken.</span>';
   }
   function autoSenden(id, erzwingen) {
     if (DEMO || !personOk() || !S[id].fertig) return;
@@ -1165,7 +1165,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
     SEND[id] = "laeuft"; sendeboxZeigen(id);
     sendeAn(p).then(function () { S.sent[id] = h; speichern(); SEND[id] = "ok"; sendeboxZeigen(id); }, function () { SEND[id] = "fehler"; sendeboxZeigen(id); });
   }
-  var FEHLERTEXT = "Das Senden hat nicht geklappt. Bitte tippen Sie auf „Rückmeldung kopieren“ und schicken Sie uns den Text per Mail an ts@curaflow.de.";
+  var FEHLERTEXT = "Das Senden hat nicht geklappt. Bitte tippen Sie auf „Rückmeldung kopieren“ und schicken Sie uns den Text.";
   function sendeKnopf(knopf) {
     var art0 = knopf.getAttribute("data-senden"), art = art0 === "test" ? "test-" + cur : art0;
     if (DEMO) { STATUS[art] = ["ok", "Demo-Modus: es wird nichts gesendet."]; statusZeigen(art); return; }
@@ -1613,6 +1613,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
   }
 
   function naechsterSchritt(id, M) {
+    return "";
     var top = M.B.filter(function (x) { return x.h > 0; }).slice(0, 2).map(function (x) { return BER[x.key].name; });
     var body = "Guten Tag,\n\nich habe den KI-Check (" + AN[id].buch + ") gemacht und möchte das Ergebnis gemeinsam besprechen.\n\nEinstufung: " + einstufung(M.score) + " (" + M.score + " von 100)\nPotenzial: " + nf(M.lo, 0) + " bis " + nf(M.hi, 0) + " Stunden im Monat" + (top.length ? "\nGrößte Bereiche: " + top.join(", ") : "") + "\n\nViele Grüße";
     var href = "mailto:ts@curaflow.de?subject=" + encodeURIComponent("KI-Check Pflegedienst: Ergebnis gemeinsam besprechen") + "&body=" + encodeURIComponent(body);
