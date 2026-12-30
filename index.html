@@ -521,6 +521,8 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   .fz { font-size: 12.5px; }
   .frage h2 { }
 }
+/* Runde 6: Sendehinweis */
+.sende-hinweis { margin: -8px 0 0; font-size: 13.5px; color: #AEB6C2; }
 /* Runde 5: drei Längen */
 .s-text { flex: 1 1 100%; }
 .v-reihe { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -572,6 +574,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   <div class="kopf-f"><div class="f-zeile"><span class="zaehler" id="zaehler"></span><span class="fz" id="fz"></span></div>
   <div class="fortschritt" id="fortschritt" aria-hidden="true"></div></div>
   <div class="frage" id="frage" aria-live="polite"></div>
+  <p class="sende-hinweis" id="sendehinweis" role="status" hidden>Antworten noch nicht gesendet, wir versuchen es erneut.</p>
 </section>
 
 <section id="danke" hidden>
@@ -708,7 +711,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     /* Teil 3 */
     { id: "schwerpunkt", teil: 3, typ: "einzel", kompakt: true, frage: "Welchen Ablauf würden Sie als ersten abgeben?", opt: function () {
         var l = [];
-        QS.forEach(function (q) { if (q.typ === "szene" && (!q.wenn || q.wenn())) l.push({ id: q.id, t: q.kurz }); });
+        QS.forEach(function (q) { if (q.typ === "szene" && inVar(q) && (!q.wenn || q.wenn())) l.push({ id: q.id, t: q.kurz }); });
         l.push({ id: "keinen", t: "Zurzeit keinen" });
         return l;
       } },
@@ -782,10 +785,11 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   var kette = Promise.resolve();
   function leerV() { return { A: {}, pos: null, done: {}, sent: {}, fertig: false }; }
   function waehle(l) { LAENGE = l; if (!R.V[l]) R.V[l] = leerV(); S = R.V[l]; A = S.A; }
-  function mit(l, fn) {
-    var s0 = S, a0 = A, l0 = LAENGE;
+  function mit(l, fn, rs) {
+    var r0 = R, s0 = S, a0 = A, l0 = LAENGE;
+    if (rs) R = rs;
     LAENGE = l; S = R.V[l]; A = S.A;
-    try { return fn(); } finally { LAENGE = l0; S = s0; A = a0; }
+    try { return fn(); } finally { R = r0; LAENGE = l0; S = s0; A = a0; }
   }
   function leer() { R = { v: 2, sid: neueSid(), V: {} }; waehle("lang"); }
   function speichern() {
@@ -859,7 +863,29 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     (Q.rolle.opt).forEach(function (o) { if (o.id === A.rolle) t = o.t; });
     return t.length >= 2 ? t : "unbekannt";
   }
+  function szeneVersteckt(q) { return !(inVar(q) && (!q.wenn || q.wenn())); }
+  function qIds(q) { return (q.typ === "r2" || q.typ === "regler") ? q.items.map(function (it) { return it.id; }) : [q.id]; }
+  function versteckteWeg() {
+    var ch = false;
+    QS.forEach(function (q) { if (szeneVersteckt(q)) qIds(q).forEach(function (id) { if (A[id] !== undefined) { delete A[id]; ch = true; } }); });
+    return ch;
+  }
+  // Abhängige Werte, die nicht mehr gelten, werden entfernt (Schwerpunkt, KI-Zeilen, ausgeblendete Fragen)
+  function bereinigen() {
+    var ch = versteckteWeg();
+    var sp = A.schwerpunkt;
+    if (typeof sp === "string" && sp !== "w") {
+      var gueltig = optionen(Q.schwerpunkt).some(function (o) { return o.id === sp; });
+      if (!gueltig) { delete A.schwerpunkt; ch = true; if (versteckteWeg()) ch = true; }
+    }
+    if (A.sw_ki && typeof A.sw_ki === "object" && mitSoftware()) {
+      var ok = {}; zeilen(Q.sw_ki).forEach(function (z) { ok[z.id] = true; });
+      Object.keys(A.sw_ki).forEach(function (k) { if (!ok[k]) { delete A.sw_ki[k]; ch = true; } });
+    }
+    return ch;
+  }
   function paket(n) {
+    bereinigen();
     var ant = {};
     QS.forEach(function (q) {
       if (q.teil !== n || !inVar(q) || (q.wenn && !q.wenn())) return;
@@ -869,27 +895,49 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     var tl = teile();
     return { sid: R.sid, person: person(), ansatz: "bogen", phase: "teil" + n, version: VERSION, laenge: LAENGE, fertig: !!(S.fertig && tl[tl.length - 1] === n), einstieg: null, antworten: ant, lesbar: lesbarAlle().join("\n").slice(0, 12000) };
   }
-  function hash(n) { var p = paket(n); return JSON.stringify([p.person, p.antworten]); }
+  function hash(n) { var p = paket(n); return JSON.stringify([p.person, p.antworten, p.fertig]); }
 
   /* ---------- Senden: nach jedem Teil, Offenes wird nachgeholt ---------- */
+  var KETTEN = {}, retryTimer = null, versuche = 0, fehlerSid = null;
+  function sk(sid, l, n) { return sid + "|" + l + "|" + n; }
   function sendeOffene() {
     if (DEMO) return;
     Object.keys(R.V).forEach(function (l) {
       mit(l, function () {
         for (var n = 1; n <= 5; n++) {
-          if (S.done[n] && S.sent[n] !== hash(n) && SEND[l + n] !== "laeuft" && SEND[l + n] !== "wartet") einreihen(n);
+          var st = SEND[sk(R.sid, l, n)];
+          if (S.done[n] && S.sent[n] !== hash(n) && st !== "laeuft" && st !== "wartet") einreihen(n);
         }
       });
     });
   }
+  function fehlerPlanen() {
+    if (retryTimer) return;
+    var d = Math.min(60000, 8000 * Math.pow(2, versuche));
+    versuche++;
+    retryTimer = setTimeout(function () { retryTimer = null; sendeOffene(); }, d);
+  }
+  function hinweisZeigen() {
+    var el = $("sendehinweis");
+    if (el) el.hidden = !(fehlerSid && fehlerSid === R.sid);
+  }
+  // Jede Sitzung (sid) und Variante hat eine eigene Warteschlange. Rückmeldungen ändern nur den Stand, zu dem sie gehören.
   function einreihen(n) {
-    var l = LAENGE, key = l + n;
+    var rs = R, l = LAENGE, key = sk(rs.sid, l, n), qk = rs.sid + "|" + l;
     SEND[key] = "wartet";
-    kette = kette.then(function () {
-      var pk = mit(l, function () { return { h: hash(n), p: paket(n) }; });
-      SEND[key] = "laeuft"; statusZeigen();
-      return sendeAn(pk.p).then(function () { R.V[l].sent[n] = pk.h; speichern(); SEND[key] = "ok"; }, function () { SEND[key] = "fehler"; }).then(statusZeigen);
-    });
+    KETTEN[qk] = (KETTEN[qk] || Promise.resolve()).then(function () {
+      var pk = mit(l, function () { return { h: hash(n), p: paket(n) }; }, rs);
+      SEND[key] = "laeuft"; if (rs === R) statusZeigen();
+      var pr;
+      try { pr = sendeAn(pk.p); } catch (e) { pr = Promise.reject(e); }
+      return Promise.resolve(pr).then(function () {
+        rs.V[l].sent[n] = pk.h; SEND[key] = "ok"; versuche = 0;
+        var offen = Object.keys(SEND).some(function (k) { return k.indexOf(rs.sid + "|") === 0 && SEND[k] === "fehler"; });
+        if (!offen && fehlerSid === rs.sid) fehlerSid = null;
+        if (rs === R) speichern();
+      }, function () { SEND[key] = "fehler"; fehlerSid = rs.sid; if (rs === R) fehlerPlanen(); })
+        .then(function () { if (rs === R) { statusZeigen(); hinweisZeigen(); } });
+    }).catch(function () { SEND[key] = "fehler"; }).then(function () { if (rs === R) { try { statusZeigen(); hinweisZeigen(); } catch (e) { /* ignorieren */ } } });
   }
   function statusZeigen() {
     var el = $("sendebox");
@@ -898,7 +946,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     var laeuft = false, fehler = false, offen = false;
     for (var n = 1; n <= 5; n++) {
       if (!S.done[n]) continue;
-      var st = SEND[LAENGE + n];
+      var st = SEND[sk(R.sid, LAENGE, n)];
       if (st === "laeuft" || st === "wartet") laeuft = true;
       else if (st === "fehler") fehler = true;
       else if (S.sent[n] !== hash(n)) offen = true;
@@ -1001,6 +1049,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   }
 
   function frageZeichnen() {
+    if (bereinigen()) speichern();
     var q = Q[cur], vis = sichtbar();
     var teil = vis.filter(function (x) { return x.teil === q.teil; });
     // Teil 3: Bis der Ablauf gewählt ist, zählt der Fortschritt die möglichen Fragen mit
@@ -1011,6 +1060,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     $("fortschritt").innerHTML = h;
     $("zaehler").textContent = "Teil " + ti + " von " + tl.length + " \u00b7 " + TEILE[q.teil];
     $("fz").textContent = "Frage " + n + " von " + teil.length;
+    hinweisZeigen();
     var el = $("frage");
     el.innerHTML = frageHtml(q);
     el.className = "frage" + (reduziert() ? "" : " rein");
@@ -1035,7 +1085,11 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   }
   function weiter() {
     var q = Q[cur], vis = sichtbar(), i = vis.indexOf(q), next = vis[i + 1];
-    if (!next) S.fertig = true;
+    if (!next) {
+      var tl = teile(), last = tl[tl.length - 1];
+      if (S.base !== undefined && JSON.stringify(A) !== S.base) delete S.sent[last];
+      S.base = undefined; S.fertig = true;
+    }
     if (!next || next.teil !== q.teil) { S.done[q.teil] = true; speichern(); sendeOffene(); }
     gehe(next ? next.id : "danke");
   }
@@ -1165,13 +1219,15 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     var akt = e.target.closest("[data-akt]");
     if (!akt) return;
     if (akt.getAttribute("data-akt") === "start") startZeigen();
-    else if (akt.getAttribute("data-akt") === "aendern") { var z = sichtbar()[0].id; cur = z; S.pos = z; speichern(); zeigen("check"); frageZeichnen(); window.scrollTo(0, 0); }
+    else if (akt.getAttribute("data-akt") === "aendern") { S.fertig = false; S.done = {}; bereinigen(); S.base = JSON.stringify(A); var z = sichtbar()[0].id; cur = z; S.pos = z; speichern(); zeigen("check"); frageZeichnen(); window.scrollTo(0, 0); }
   });
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-erneut]")) { sendeOffene(); statusZeigen(); return; }
     var k = e.target.closest("[data-kopieren]");
     if (k) kopieren(k);
   });
+
+  window.addEventListener("online", function () { versuche = 0; sendeOffene(); });
 
   /* ---------- Demo ---------- */
   function demoFuellen() {
@@ -1204,6 +1260,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     var alt = laden();
     if (alt) { R = alt; waehle("lang"); }
     startZeigen();
+    sendeOffene();
   }
 })();
 </script>
