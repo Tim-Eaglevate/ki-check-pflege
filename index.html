@@ -381,7 +381,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
 </style>
 </head>
 <body>
-<header class="kopfzeile"><div><span class="wort"><i></i>Curaflow</span><small>KI-Check Pflegedienst · Testfassung mit drei Ansätzen</small></div></header>
+<header class="kopfzeile"><div><span class="wort">KI-Check Pflegedienst</span><small>Testfassung mit drei Ansätzen</small></div></header>
 
 <main class="rahmen">
 
@@ -392,7 +392,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
   <div class="person-feld"><label for="person">Ihr Vorname oder Ihre Rolle</label><input id="person" type="text" maxlength="60" autocomplete="off" placeholder="zum Beispiel Leitung oder Büro" aria-describedby="person-hilfe"><p class="hinweis-klein" id="person-hilfe">Pflichtfeld, damit wir die Rückmeldungen von zwei Personen auseinanderhalten. Kein Nachname, keine Mailadresse nötig.</p><p class="fehler" id="person-fehler" role="alert" hidden>Bitte tragen Sie zuerst Ihren Vornamen oder Ihre Rolle ein.</p></div>
   <div class="einstieg zelle" id="einstieg"></div>
   <div class="kacheln" id="kacheln"></div>
-  <p class="hinweis klein-text">Das ist eine Testfassung. Vorab kommt ein kurzer Einstieg (etwa eine Minute), dann dauert jeder Check etwa 3 Minuten, nur tippen und schieben. Sagen Sie uns am Ende jedes Berichts, ob der Check Ihren Alltag getroffen hat und welche Fragen Sinn ergeben. Gefragt wird nach Abläufen, nicht nach Klienten: Es werden keine Patientendaten abgefragt. Ihre Antworten werden an Curaflow übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen.</p>
+  <p class="hinweis klein-text">Das ist eine Testfassung. Vorab kommt ein kurzer Einstieg (etwa eine Minute), dann dauert jeder Check etwa 3 Minuten, nur tippen und schieben. Sagen Sie uns am Ende jedes Berichts, ob der Check Ihren Alltag getroffen hat und welche Fragen Sinn ergeben. Gefragt wird nach Abläufen, nicht nach Klienten: Es werden keine Patientendaten abgefragt. Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen.</p>
   <div class="abschluss zelle" id="abschluss" hidden></div>
   <div class="klein-reihe">
     <button class="textknopf" id="loeschen" type="button" hidden>Alle Antworten löschen</button>
@@ -1268,7 +1268,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
     });
     h += '</div><label class="fl">Welcher wichtige Vorgang kam gar nicht vor?<textarea data-f="vorgang" rows="3" maxlength="1000">' + esc(S.vorgang) + '</textarea></label>';
     h += '<div class="aktionen"><button class="knopf knopf-blau gross" type="button" data-senden="abschluss">Rückmeldung senden</button><button class="knopf knopf-hell" type="button" data-kopieren>Rückmeldung kopieren</button></div>' + statusHtml("abschluss");
-    h += '<p class="klein-hinweis">Ihre Antworten werden an Curaflow übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
+    h += '<p class="klein-hinweis">Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
     return h;
   }
 
@@ -1608,7 +1608,7 @@ details.rechnung .innen b { color: var(--tinte); font-weight: 500; }
     h += '<div class="aktionen"><button class="knopf knopf-blau gross" type="button" data-senden="test">Rückmeldung senden</button>' +
       '<button class="knopf knopf-hell" type="button" data-kopieren>Rückmeldung kopieren</button>' +
       '<button class="knopf knopf-hell" type="button" data-akt="start">Zur Startseite, nächsten Ansatz wählen</button></div>' + statusHtml("test");
-    h += '<p class="klein-hinweis">Ihre Antworten werden an Curaflow übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
+    h += '<p class="klein-hinweis">Ihre Antworten werden an uns übermittelt, damit wir den Check auswerten und verbessern. Bitte keine Namen von Klienten oder Patientendaten eintragen. „Rückmeldung kopieren“ liefert den vollständigen Text, falls das Senden nicht klappt.</p>';
     return h;
   }
 
