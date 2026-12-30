@@ -419,6 +419,9 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
 
 .kasten { background: #fff; border-radius: 18px; color: var(--tinte); }
 .kasten > .feld { padding: 26px 28px 28px; display: grid; gap: 14px; }
+.freitext { width: 100%; min-height: 132px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--linie-2); background: var(--flaeche); color: var(--tinte); resize: vertical; font-weight: 400; font-size: 16px; line-height: 1.5; }
+.freitext::placeholder { color: var(--grau); }
+.freitext:focus { outline: 2px solid var(--sel); outline-offset: 1px; border-color: var(--sel); }
 .kasten > .feld + .feld { border-top: 1px solid var(--linie); }
 .feld > .fl { display: block; margin: 0; line-height: 1.3; font-size: 17px; font-weight: 500; max-width: 26ch; }
 .feld .hinweis-klein { margin: 0; max-width: none; font-size: 14px; line-height: 1.5; color: var(--grau); }
@@ -603,7 +606,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       .then(function (j) { if (!j || j.ok !== true) throw new Error("Antwort"); return true; });
   }
 
-  var VERSION = "bogen-1";
+  var VERSION = "bogen-2";
   var SPEICHER = "ecomno-ki-check-pflege-bogen-v2";
   var params = new URLSearchParams(location.search);
   var DEMO = params.get("demo") === "1";
@@ -627,7 +630,8 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   function sgb5() { return A.leistungen === "w" || hatWert("leistungen", "sgb5"); }
   function haushalt() { return A.leistungen === "w" || hatWert("leistungen", "hauswirtschaft"); }
   function mitSoftware() { var s = A.software; return typeof s === "string" && s !== "keine" && s !== "w"; }
-  function mitAblauf() { var s = A.schwerpunkt; return typeof s === "string" && s !== "keinen" && s !== "w"; }
+  function mitAblauf() { var s = A.schwerpunkt_frei; return typeof s === "string" && s.trim().length > 0; }
+  var MAXTEXT = 600;
 
   var SOFT = [["medifox", "MEDIFOX DAN"], ["snap", ".snap"], ["vivendi", "Vivendi"], ["myneva", "myneva"], ["opta", "opta data"], ["dmrz", "DMRZ"], ["andere", "Eine andere"], ["keine", "Keine"]];
   var KI_ZEILEN = {
@@ -677,18 +681,23 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       { hilfe: "Denken Sie bei den Fragen an die letzten vier Wochen." }),
     szene("s_anfrage", "Neuanfrage und klare Antwort", "Eine Familie fragt nach einem Platz. Wie viel Aufwand ist es, bis sie eine klare Antwort hat?",
       "Kaum Aufwand: Gebiet, freie Zeit und Leistung sind auf einen Blick klar", "Spürbarer Aufwand: mehrere Rückrufe und Nachfragen bei der Tourenplanung", "Großer Aufwand: die Anfrage wandert tagelang zwischen Büro und Leitung"),
-    szene("s_nachweise", "Fehlende Nachweise vor dem Versand", "Zwei Tage vor dem Abrechnungsversand fehlen Nachweise und Unterschriften. Wie viel Aufwand ist das?",
-      "Kaum Aufwand: eine Liste zeigt, was fehlt, eine Erinnerung reicht", "Spürbarer Aufwand: das Büro sucht einen halben Tag und telefoniert hinterher", "Großer Aufwand: mehrere Tage Nachlaufen, der Versand wackelt"),
+    { id: "f_nachweise", teil: 2, typ: "text", frage: "Was passiert bei Ihnen, wenn ein Leistungsnachweis nicht vollständig ist, etwa weil eine Unterschrift fehlt?",
+      hilfe: "Freiwillig. Bitte keine Namen von Klienten eintragen.",
+      platzhalter: "Zum Beispiel: Wir sprechen die Pflegekraft an, die Leitung oder die Pflegekraft fährt noch einmal hin, bis dahin wartet der Versand." },
     szene("s_verordnung", "Fehlende Folgeverordnung", "Die Folgeverordnung fehlt, die alte läuft Freitag aus. Wie viel Aufwand ist es, sie rechtzeitig zu bekommen?",
       "Kaum Aufwand: die Praxis schickt sie nach einer Erinnerung", "Spürbarer Aufwand: mehrere Anrufe oder Faxe", "Großer Aufwand: jemand fährt in die Praxis, oder die Genehmigung hängt wochenlang", { wenn: sgb5 }),
     szene("s_rechnung", "Zurückgewiesene oder gekürzte Rechnung", "Die Kasse weist eine Rechnung zurück oder kürzt sie. Wie viel Aufwand ist es, bis das geklärt ist?",
       "Kaum Aufwand: Grund und Beleg sind sofort zur Hand", "Spürbarer Aufwand: ein halber Tag Suchen und Rückfragen", "Großer Aufwand: mehrere Anläufe über Wochen"),
-    szene("s_post", "Post, Fax, Mail und KIM zuordnen", "Post, Fax, Mail und KIM an einem üblichen Tag: Wie lange bindet das Zuordnen das Büro?",
+    szene("s_post", "Post, Fax, Mail und KIM zuordnen", "Wie viel Zeit geht bei Ihnen an einem üblichen Tag dafür drauf, Post, Fax, Mail und KIM zu sortieren und der richtigen Akte zuzuordnen?",
       "Etwa zehn Minuten", "Rund eine Stunde", "Einen halben Arbeitstag"),
     szene("s_termin", "Verschobener Besuch", "Ein Besuch verschiebt sich um eine Stunde. Wie viel Aufwand ist es, alle zu informieren?",
       "Kaum Aufwand: Zeit ändern, die Nachricht geht von selbst raus", "Spürbarer Aufwand: das Büro ruft Klient, Angehörige und Pflegekraft einzeln an", "Großer Aufwand: dazu kommen den Vormittag über Rückfragen"),
-    { id: "k_telefonieren", teil: 2, typ: "regler", frage: "Wie viele Stunden pro Woche gehen in Ihrem Büro für Hinterhertelefonieren, Umplanen und Nachfragen drauf?", hilfe: "Alle Personen im Büro zusammen, die Leitung eingerechnet. Schätzen reicht.",
-      items: [{ id: "k_telefonieren", name: "Stunden pro Woche", min: 0, max: 80, step: 1, einheit: " Std." }] },
+    { id: "k_telefonieren", teil: 2, typ: "regler", frage: "Wie viele Stunden pro Woche gehen in Ihrem Büro für diese Anlässe drauf?", hilfe: "Alle Personen im Büro zusammen, die Leitung eingerechnet. Jeder Anlass für sich, schätzen reicht.",
+      items: [
+        { id: "k_tel_ausfall", name: "Krankmeldungen und Ausfälle neu verteilen", bsp: "Ersatz anfragen, Besuche auf andere Pflegekräfte verteilen.", min: 0, max: 40, step: 1, einheit: " Std." },
+        { id: "k_tel_touren", name: "Touren umstellen", bsp: "Reihenfolge und Zeiten ändern, wenn sich etwas verschiebt.", min: 0, max: 40, step: 1, einheit: " Std." },
+        { id: "k_tel_termine", name: "Terminänderungen von Klienten und Praxen", bsp: "Ein Klient sagt ab oder verschiebt, eine Praxis ändert einen Termin.", min: 0, max: 40, step: 1, einheit: " Std." },
+        { id: "k_tel_nachfragen", name: "Hinterhertelefonieren und Nachfragen", bsp: "Fehlende Unterlagen, Rückmeldungen und Antworten einholen.", min: 0, max: 40, step: 1, einheit: " Std." }] },
     szene("s_angehoerige", "Anrufe von Angehörigen", "Angehörige rufen an und fragen nach einem Termin oder einer Rechnung. Wie viel Aufwand ist die Antwort?",
       "Kaum Aufwand: die Antwort steht auf einen Blick bereit", "Spürbarer Aufwand: das Büro sucht nach und ruft zurück", "Großer Aufwand: mehrere Rückrufe, bis die Antwort stimmt"),
     szene("s_krankenhaus", "Rückkehr aus dem Krankenhaus", "Ein Klient kommt morgen aus dem Krankenhaus. Wie viel Aufwand ist es, bis Medikamente, Verordnungen und Hilfsmittel geklärt sind?",
@@ -697,7 +706,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       "Kaum Aufwand: sie findet es in der App", "Spürbarer Aufwand: ein Anruf, jemand sucht nach", "Großer Aufwand: mehrere Rückrufe, die Tour verschiebt sich"),
     szene("s_hauswirtschaft", "Pause in der Hauswirtschaft", "Ein Haushalt pausiert ab morgen. Wie viel Aufwand ist es, Plan und Abrechnung anzupassen?",
       "Kaum Aufwand: eine Meldung ändert Plan und Abrechnung zugleich", "Spürbarer Aufwand: Plan und Abrechnung werden getrennt nachgetragen", "Großer Aufwand: die Pause fällt erst bei der Rechnung auf und wird korrigiert", { wenn: haushalt }),
-    szene("s_pruefung", "Prüfung des Medizinischen Dienstes", "Der Medizinische Dienst kündigt eine Prüfung an. Was bindet die Vorbereitung?",
+    szene("s_pruefung", "Prüfung des Medizinischen Dienstes", "Der Medizinische Dienst kündigt eine Prüfung an. Wie läuft die Vorbereitung bei Ihnen ab?",
       "Wir sehen die vorhandenen Unterlagen kurz durch", "Eine Person sucht einen halben Tag zusammen", "Andere Büroaufgaben bleiben bis zur Prüfung liegen"),
     szene("s_vertretung", "Vertretung der Abrechnungskraft", "Die Abrechnungskraft hat Urlaub. Was kann die Vertretung erledigen?",
       "Sie führt den Monatslauf mit Anleitung durch", "Sie bereitet vor, der Versand wartet auf die Rückkehr", "Der ganze Monatslauf wartet"),
@@ -709,12 +718,9 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     { id: "a_4", teil: 2, typ: "r2", frage: "Wie viele Stunden pro Woche gehen dafür bei Ihnen drauf?", hilfe: "Stunden pro Woche für das ganze Büro, alle Personen zusammen, ohne Telefonannahme. Durchschnitt der letzten vier Wochen, schätzen reicht.", items: R2[3] },
 
     /* Teil 3 */
-    { id: "schwerpunkt", teil: 3, typ: "einzel", kompakt: true, frage: "Welchen Ablauf würden Sie als ersten abgeben?", opt: function () {
-        var l = [];
-        QS.forEach(function (q) { if (q.typ === "szene" && inVar(q) && (!q.wenn || q.wenn())) l.push({ id: q.id, t: q.kurz }); });
-        l.push({ id: "keinen", t: "Zurzeit keinen" });
-        return l;
-      } },
+    { id: "schwerpunkt_frei", teil: 3, typ: "text", frage: "Welchen Ablauf würden Sie als ersten abgeben?",
+      hilfe: "Freiwillig. Beschreiben Sie in ein, zwei Sätzen, was Ihnen am meisten Zeit nimmt. Bitte keine Namen von Klienten eintragen.",
+      platzhalter: "Zum Beispiel: Das Sortieren der Post und Faxe, weil dafür jeden Morgen jemand fast eine Stunde braucht." },
     { id: "sp_zeit", teil: 3, typ: "einzel", wenn: mitAblauf, frage: "Was kostet dabei die meiste Zeit?", ablauf: true,
       opt: O([["suchen", "Suchen"], ["doppelt", "Doppelt eingeben"], ["erinnern", "Erinnern und hinterhertelefonieren"], ["umplanen", "Umplanen"], ["abwaegen", "Fachlich abwägen"]]) },
     { id: "sp_stand", teil: 3, typ: "einzel", wenn: mitAblauf, frage: "Wo steht der aktuelle Stand?", ablauf: true,
@@ -760,11 +766,11 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     { id: "luft", teil: 5, typ: "multi", frage: "Zehn Stunden mehr Luft im Büro: Was hätte Vorrang?", hilfe: "Mehrfach möglich.",
       opt: O([["c_pers", "Personalgespräche"], ["c_einarb", "Einarbeitung"], ["c_qual", "Qualität und Pflegevisiten"], ["c_neu", "Neue Klienten"], ["c_koop", "Kooperationen"], ["c_feier", "Feierabend"]]) }
   ];
-  var KURZ = ["rolle", "klienten", "buero_stellen", "s_ausfall", "s_nachweise", "s_post", "s_termin", "k_telefonieren", "schwerpunkt", "software", "ki_werkzeuge"];
+  var KURZ = ["rolle", "klienten", "buero_stellen", "s_ausfall", "f_nachweise", "s_post", "s_termin", "k_telefonieren", "schwerpunkt_frei", "software", "ki_werkzeuge"];
   var MITTEL = KURZ.concat(["leistungen", "leitung_std", "s_anfrage", "s_verordnung", "s_angehoerige", "s_tourinfo", "s_morgen", "sw_funktionen", "abrechnung_wer", "anfragewege", "ki_bedingungen"]);
   var LAENGEN = {
-    kurz: { name: "Kurz", min: "3", fragen: "11 Fragen", text: "Die wichtigsten Punkte zu Ihrem Büroalltag und Ihrer Software.", ids: KURZ },
-    mittel: { name: "Mittel", min: "6", fragen: "22 Fragen", text: "Dazu mehr Alltagssituationen und Ihre Werkzeuge im Detail.", ids: MITTEL },
+    kurz: { name: "Kurz", min: "4", fragen: "11 Fragen", text: "Die wichtigsten Punkte zu Ihrem Büroalltag und Ihrer Software.", ids: KURZ },
+    mittel: { name: "Mittel", min: "7", fragen: "22 Fragen", text: "Dazu mehr Alltagssituationen und Ihre Werkzeuge im Detail.", ids: MITTEL },
     lang: { name: "Ausführlich", min: "12", fragen: "Alle Fragen", text: "Das ganze Bild: jede Situation, jede Funktion, alle fünf Teile." }
   };
   var LAENGE = "lang";
@@ -840,6 +846,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       q.items.forEach(function (it) { if (A[it.id] !== undefined) out.push(it.name + ": " + (A[it.id] === "w" ? "Kann ich nicht schätzen" : wertText(A[it.id], q, it.einheit))); });
       return out;
     }
+    if (q.typ === "text") { out.push(q.frage + ": " + (typeof v === "string" && v.trim() ? v.trim().replace(/\s+/g, " ") : "keine Angabe")); return out; }
     if (v === undefined) return out;
     if (v === "w" || v === "n") { out.push(q.frage + ": " + wertText(v, q)); return out; }
     if (q.typ === "szene") out.push(q.frage + ": " + q.antw[v]);
@@ -873,11 +880,11 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   // Abhängige Werte, die nicht mehr gelten, werden entfernt (Schwerpunkt, KI-Zeilen, ausgeblendete Fragen)
   function bereinigen() {
     var ch = versteckteWeg();
-    var sp = A.schwerpunkt;
-    if (typeof sp === "string" && sp !== "w") {
-      var gueltig = optionen(Q.schwerpunkt).some(function (o) { return o.id === sp; });
-      if (!gueltig) { delete A.schwerpunkt; ch = true; if (versteckteWeg()) ch = true; }
-    }
+    ["f_nachweise", "schwerpunkt_frei"].forEach(function (k) {
+      if (A[k] !== undefined && typeof A[k] !== "string") { delete A[k]; ch = true; }
+      else if (typeof A[k] === "string" && A[k].length > MAXTEXT) { A[k] = A[k].slice(0, MAXTEXT); ch = true; }
+    });
+    if (!mitAblauf() && versteckteWeg()) ch = true;
     if (A.sw_ki && typeof A.sw_ki === "object" && mitSoftware()) {
       var ok = {}; zeilen(Q.sw_ki).forEach(function (z) { ok[z.id] = true; });
       Object.keys(A.sw_ki).forEach(function (k) { if (!ok[k]) { delete A.sw_ki[k]; ch = true; } });
@@ -892,6 +899,11 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       if (q.typ === "r2" || q.typ === "regler") q.items.forEach(function (it) { if (A[it.id] !== undefined) ant[it.id] = A[it.id]; });
       else if (A[q.id] !== undefined) ant[q.id] = A[q.id];
     });
+    if (n === 2 && inVar(Q.k_telefonieren)) {
+      var sm = null;
+      Q.k_telefonieren.items.forEach(function (it) { if (typeof A[it.id] === "number") sm = (sm || 0) + A[it.id]; });
+      if (sm !== null) ant.k_telefonieren = sm;
+    }
     var tl = teile();
     return { sid: R.sid, person: person(), ansatz: "bogen", phase: "teil" + n, version: VERSION, laenge: LAENGE, fertig: !!(S.fertig && tl[tl.length - 1] === n), einstieg: null, antworten: ant, lesbar: lesbarAlle().join("\n").slice(0, 12000) };
   }
@@ -1008,7 +1020,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   function frageHtml(q) {
     var v = A[q.id], h = "", hilfe = hilfeText(q);
     h += '<h2 id="frage-titel" tabindex="-1">' + esc(q.frage) + '</h2>';
-    if (q.ablauf && mitAblauf()) { var nm = ""; QS.forEach(function (x) { if (x.id === A.schwerpunkt) nm = x.kurz; }); hilfe = "Ihr Ablauf: " + nm + (hilfe ? ". " + hilfe : "") ; }
+    if (q.ablauf && mitAblauf()) { var nm = A.schwerpunkt_frei.trim().replace(/\s+/g, " "); if (nm.length > 90) nm = nm.slice(0, 87) + "…"; hilfe = "Ihr Ablauf: „" + nm + "“" + (hilfe ? ". " + hilfe : "") ; }
     h += '<p class="hilfe">' + esc(hilfe) + '</p>';
     var weiterText = letzte(q) ? "Fertig" : "Weiter";
     var beantwortet = v !== undefined;
@@ -1030,9 +1042,12 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       if (q.keine) h += '<button type="button" class="nichts" data-c="nichts" aria-pressed="' + (sel.indexOf("nichts") >= 0) + '">' + esc(q.keine) + '</button>';
       h += '</div></div><div class="klein-w"><button type="button" data-sonder="w" aria-pressed="' + (v === "w") + '">Weiß ich nicht</button></div>';
       h += navZeile(weiterText);
+    } else if (q.typ === "text") {
+      h += '<div class="kasten"><div class="feld"><textarea class="freitext" data-t="1" maxlength="' + MAXTEXT + '" rows="5" placeholder="' + esc(q.platzhalter || "") + '" aria-labelledby="frage-titel">' + esc(typeof v === "string" ? v : "") + '</textarea></div></div>';
+      h += navZeile(weiterText);
     } else if (q.typ === "regler" || q.typ === "r2") {
       h += '<div class="kasten">';
-      q.items.forEach(function (it) { h += reglerHtml(it, q.typ === "r2" ? it.bsp : "", A[it.id]); });
+      q.items.forEach(function (it) { h += reglerHtml(it, it.bsp || "", A[it.id]); });
       h += '</div>' + navZeile(weiterText);
     } else if (q.typ === "matrix") {
       var m = (v && typeof v === "object") ? v : {};
@@ -1053,7 +1068,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
     var q = Q[cur], vis = sichtbar();
     var teil = vis.filter(function (x) { return x.teil === q.teil; });
     // Teil 3: Bis der Ablauf gewählt ist, zählt der Fortschritt die möglichen Fragen mit
-    if (q.teil === 3 && A.schwerpunkt === undefined) teil = QS.filter(function (x) { return x.teil === 3 && inVar(x); });
+    if (q.teil === 3 && A.schwerpunkt_frei === undefined) teil = QS.filter(function (x) { return x.teil === 3 && inVar(x); });
     var n = teil.indexOf(q) + 1, h = "", tl = teile(), ti = tl.indexOf(q.teil) + 1;
     $("fortschritt").style.gridTemplateColumns = "repeat(" + tl.length + ", minmax(0, 1fr))";
     for (var i = 1; i <= tl.length; i++) h += '<i class="' + (i === ti ? "jetzt" : "") + '" style="--f:' + (i < ti ? 100 : i === ti ? Math.round(n / teil.length * 100) : 0) + '%"></i>';
@@ -1100,6 +1115,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   function abschliessenAntwort(q) {
     // Mehrfach, Regler und Matrix: Unberührtes wird zur null-Antwort
     if (q.typ === "multi" && A[q.id] === undefined) A[q.id] = [];
+    if (q.typ === "text") A[q.id] = (typeof A[q.id] === "string" ? A[q.id] : "").trim();
     if (q.typ === "regler" || q.typ === "r2") q.items.forEach(function (it) { if (A[it.id] === undefined) A[it.id] = null; });
     if (q.typ === "matrix") {
       if (A[q.id] === undefined) A[q.id] = {};
@@ -1196,6 +1212,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
+    if (t.matches && t.matches("textarea[data-t]") && $("frage").contains(t) && Q[cur] && Q[cur].typ === "text") { A[cur] = t.value.slice(0, MAXTEXT); speichern(); return; }
     if (t.matches && t.matches("input[type=range]") && $("frage").contains(t)) regelrUpdate(t);
   });
   // Auch ein Tippen auf den Griff, ohne ihn zu bewegen, zählt als Eingabe (zum Beispiel für den kleinsten Wert)
@@ -1238,6 +1255,7 @@ body[data-ansicht="bericht"] .rahmen { display: block; max-width: var(--breite);
       else if (q.typ === "einzel") { var o = optionen(q); A[q.id] = q.id === "software" ? "medifox" : o[Math.min(1, o.length - 1)].id; }
       else if (q.typ === "multi") { var l = optionen(q).map(function (x) { return x.id; }); A[q.id] = q.id === "leistungen" ? ["sgb11", "sgb5", "hauswirtschaft"] : l.slice(0, q.max || 2); }
       else if (q.typ === "regler" || q.typ === "r2") q.items.forEach(function (it) { var st = it.step || 1; A[it.id] = Math.min(it.max, Math.max(it.min, it.min + Math.round((it.max - it.min) * 0.3 / st) * st)); });
+      else if (q.typ === "text") A[q.id] = "Beispieltext";
       else if (q.typ === "matrix") { var m = {}, i = 0; zeilen(q).forEach(function (zz) { m[zz.id] = MX[(i++) % 3].id; }); A[q.id] = m; }
     });
     teile().forEach(function (n) { S.done[n] = true; });
